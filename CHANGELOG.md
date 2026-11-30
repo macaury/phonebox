@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Settings: the index has one group, Layout, and its branch "Panel setup" holds the five areas of settings as branches
+  of their own: Widgets & data, Connections, Device, AI agents and System. Everything starts closed except Widgets &
+  data (so the first click shows the widgets' settings); a setting that is open, or a filter that matches inside a
+  branch, opens it by itself, and the breadcrumb reads Layout › Panel setup › area › setting. The addresses
+  (`#s/<area>/<setting>`) are unchanged.
 - Equalizer widget (Linux, PipeWire): a ten-band graphic equalizer (31 Hz to 16 kHz, ±12 dB in half-dB steps) for
   everything the computer plays. Turning it on starts a PipeWire filter chain as an output named "PhoneBox EQ", plays
   it into the output that was the default and makes it the default; turning it off gives that output back. A fader

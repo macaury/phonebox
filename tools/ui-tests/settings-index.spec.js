@@ -5,18 +5,69 @@ const { test, expect } = require('@playwright/test');
 
 const generalCards = (page) => page.locator('#nav a[data-slug]');
 const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`);
+// "Panel setup" and the areas inside it start closed (Widgets & data aside): a test that needs every row opens them all first
+async function expandAll(page) {
+  const panel = page.locator('#nav .idx-panel > .idx-parent');
+  if ((await panel.getAttribute('aria-expanded')) !== 'true') await panel.click();
+  for (const head of await page.locator('#nav .idx-sub > .idx-parent').all()) {
+    if ((await head.getAttribute('aria-expanded')) !== 'true') await head.click();
+  }
+}
 
 test('the index groups every general setting under its area', async ({ page }) => {
   await page.goto('/settings/#s/layout');
-  const groups = page.locator('#nav .idx-group');
-  await expect(groups).toHaveCount(6);
-  await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
+  // Layout is the one group: Pages, Shortcuts, Rules and the branch "Panel setup", which holds the five areas of settings
+  await expect(page.locator('#nav .idx-group')).toHaveCount(1);
+  await expect(page.locator('#nav .idx-title')).toHaveText(['Layout']);
+  const subs = page.locator('#nav .idx-panel > .idx-kids > .idx-sub');
+  await expect(subs).toHaveCount(5);
+  await expect(subs.locator(':scope > .idx-parent')).toHaveText([
+    'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
   ]);
   await expect(generalCards(page)).toHaveCount(36);
   // One row per card in the DOM, and each row sits in the area its card declares.
-  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(9);
+  await expect(page.locator('#nav .idx-kids[data-area="device"] a[data-slug]')).toHaveCount(9);
+});
+
+test('Panel setup opens on click, with Widgets & data open and the other areas closed', async ({ page }) => {
+  await page.goto('/settings/#s/layout');
+  const parent = page.locator('#nav .idx-panel > .idx-parent');
+  const box = page.locator('#idxPanelKids');
+  await expect(parent).toHaveText('Panel setup');
+  await expect(parent).toHaveAttribute('aria-expanded', 'false');
+  await expect(box).toBeHidden();
+  await parent.click();
+  await expect(parent).toHaveAttribute('aria-expanded', 'true');
+  await expect(box).toBeVisible();
+  // the widgets' settings show at once, and their addresses are unchanged
+  await expect(page.locator('#nav a[data-slug="weather"]')).toBeVisible();
+  await expect(page.locator('#nav a[data-slug="weather"]')).toHaveAttribute('href', '#s/data/weather');
+  // the other four areas are rows that open on click
+  const device = page.locator('#nav .idx-sub[data-area="device"] > .idx-parent');
+  await expect(device).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#nav a[data-slug="night"]')).toBeHidden();
+  await device.click();
+  await expect(device).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#nav a[data-slug="night"]')).toBeVisible();
+  await parent.click();
+  await expect(box).toBeHidden();
+});
+
+test('a setting inside Panel setup opens its branches, and the filter opens them on a match', async ({ page }) => {
+  await page.goto('/settings/#s/device/display');
+  await expect(page.locator('#nav .idx-panel > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#nav .idx-sub[data-area="device"] > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#nav a[data-slug="display"]')).toHaveClass(/\bon\b/);
+  await expect(page.locator('#crumb')).toContainText('Panel setup');
+  await expect(page.locator('#crumb')).toContainText('Device');
+  await page.goto('/settings/#s/layout');
+  await page.locator('#idxFilter').fill('weather');
+  await expect(page.locator('#nav .idx-panel > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#nav .idx-kids a:visible')).toHaveCount(1);
+  await page.locator('#idxFilter').fill('connections');
+  await expect(page.locator('#nav .idx-sub[data-area="connections"] a:visible').first()).toBeVisible();
+  await page.locator('#idxFilter').fill('zzzz');
+  await expect(page.locator('#nav .idx-panel')).toBeHidden();
 });
 
 test('every card declares its area, so a new card cannot drop out of the index', async ({ page }) => {
@@ -38,7 +89,7 @@ test('choosing a setting opens only that setting, under a breadcrumb', async ({ 
   await expect(page.locator('#general .card:visible')).toHaveCount(1);
   await expect(card(page, 'night')).toBeHidden();
   await expect(card(page, 'kiosk')).toBeHidden();
-  await expect(page.locator('#crumb')).toHaveText('Device › Display');
+  await expect(page.locator('#crumb')).toHaveText('Layout › Panel setup › Device › Display');
   await expect(page.locator('#nav a[data-slug="display"]')).toHaveClass(/on/);
 });
 
@@ -141,7 +192,7 @@ test('a locale that has no translation for the new strings keeps the English one
     window.PhoneBoxI18n.applyDom();
     buildIndex();
   });
-  await expect(page.locator('#nav .idx-title').nth(3)).toHaveText('Device');
+  await expect(page.locator('#nav .idx-sub[data-area="device"] > .idx-parent')).toHaveText('Device');
   await expect(page.locator('#idxFilter')).toHaveAttribute('placeholder', 'Filter settings');
   await expect(page.locator('#nav')).not.toContainText('s.area.');
   await expect(page.locator('#nav')).not.toContainText('s.idx.');
@@ -290,6 +341,7 @@ test('an index row carries no icon box, and the open entry stays in the column',
   await page.goto('/settings/#s/layout');
   const box = await page.evaluate(() => getComputedStyle(document.querySelector('#nav a[href^="#s/"]'), '::before').content);
   expect(box, 'a setting row is a name and a value, not an empty icon box').toBe('none');
+  await expandAll(page);
   const tall = await page.evaluate(() => { const n = document.getElementById('nav'); return n.scrollHeight > n.clientHeight + 1; });
   expect(tall, 'the index is taller than the window at this size, or this test says nothing').toBe(true);
   const row = page.locator('#nav a[data-slug]').last();
@@ -417,6 +469,7 @@ test('a save keeps the focused index link and the index scroll', async ({ page }
   await page.goto('/settings/#s/connections/mqtt');
   await settled(page);
   await page.locator('#general .card[data-slug="mqtt"] input[data-bind="mqtt.host"]').fill('broker.local');
+  await expandAll(page);
   // a link far from the open one, focused, with the list scrolled to it
   const link = page.locator('#nav a[data-slug]').last();
   const href = await link.getAttribute('href');

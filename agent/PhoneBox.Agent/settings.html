@@ -462,6 +462,24 @@ nav a.on::before { color: var(--accent); }
 .idx-group a .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .idx-group a .st { flex: none; font-size: 11px; color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .idx-group a[hidden], .idx-group[hidden], .idx-rest[hidden], .idx-rest a[hidden] { display: none; }
+/* the branch "Panel setup" under Layout: a row that opens the five areas of settings, each a branch of its own, indented under it */
+.idx-branch[hidden], .idx-kids[hidden] { display: none; }
+.idx-parent { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 5px 10px; font-size: 13px; text-align: start;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 500; cursor: pointer; }
+.idx-parent:hover { background: var(--panel-2); color: var(--text); }
+.idx-parent:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.idx-parent .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idx-parent.has-current { color: var(--text); font-weight: 650; }
+.idx-caret { flex: none; width: 14px; height: 14px; background: currentColor; transition: transform .15s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[dir="rtl"] .idx-caret { transform: scaleX(-1); }
+.idx-parent[aria-expanded="true"] .idx-caret, html[dir="rtl"] .idx-parent[aria-expanded="true"] .idx-caret { transform: rotate(90deg); }
+.idx-kids { margin: 2px 0 4px 14px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); }
+.idx-kids .idx-kids { margin-left: 8px; }
+.idx-sub > .idx-parent { font-size: 12.5px; }
+@media (pointer: coarse) { .idx-parent { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .idx-caret { transition: none; } }
 /* focus mode hides through a class, never the hidden attribute: loadInfo() already uses that attribute per system */
 .card.solo-off { display: none; }
 /* the breadcrumb names the area and the setting, so the section's own title and intro would only repeat it */
@@ -5239,11 +5257,13 @@ window.addEventListener('resize', fitLeads);
 // the Pages, Shortcuts and Rules editors, which stay their own sections.
 const AREAS = [
   { id: 'layout', key: 's.area.layout' },
-  { id: 'data', key: 's.area.data' },
-  { id: 'connections', key: 's.area.connections' },
-  { id: 'device', key: 's.area.device' },
-  { id: 'ai', key: 's.area.ai' },
-  { id: 'system', key: 's.area.system' },
+  // Every other area keeps its id, so #s/<area>/<setting> and every bookmark still open, but is drawn inside Layout: under the
+  // branch "Panel setup", as a branch of its own (Widgets & data, Connections, Device, AI agents, System)
+  { id: 'data', key: 's.area.data', branch: 'layout' },
+  { id: 'connections', key: 's.area.connections', branch: 'layout' },
+  { id: 'device', key: 's.area.device', branch: 'layout' },
+  { id: 'ai', key: 's.area.ai', branch: 'layout' },
+  { id: 'system', key: 's.area.system', branch: 'layout' },
 ];
 const LAYOUT_ROWS = ['pages', 'shortcuts', 'rules'];
 // Kept reachable from the index: these are not areas, and their links are what old bookmarks and the tests use.
@@ -5288,7 +5308,37 @@ function refreshIndexStatus() {
   filterIndex($('idxFilter')?.value || ''); // a value that just changed can decide whether its row still matches
 }
 function cardBySlug(slug) { return generalCards().find((c) => c.dataset.slug === slug) || null; }
-function areaTitle(id) { const area = AREAS.find((a) => a.id === id); return area ? t(area.key) : ''; }
+// "Panel setup" is a new string: a language that has no word for it yet shows it in English (t() falls back to it)
+function panelTitle() { return t('s.area.panel'); }
+function areaTitle(id) {
+  const area = AREAS.find((a) => a.id === id);
+  if (!area) return '';
+  return area.branch ? [areaTitle(area.branch), panelTitle(), t(area.key)].join(' › ') : t(area.key);
+}
+// The branch "Panel setup" under Layout holds the other five areas, each a branch of its own. Everything starts closed
+// except Widgets & data, so the first click on "Panel setup" shows the widgets' settings; a setting that is open, or a
+// filter that matches inside a branch, opens it by itself.
+let panelOpen = false;
+const subOpen = new Set(['data']);
+function redrawBranches() { filterIndex($('idxFilter')?.value || ''); } // draws them from the state above, or from the filter
+function branchHead(label, controls, onClick) {
+  const head = h('button', { type: 'button', class: 'idx-parent', 'aria-expanded': 'false', 'aria-controls': controls },
+    h('span', { class: 'nm' }, label), h('span', { class: 'idx-caret', 'aria-hidden': 'true' }));
+  head.addEventListener('click', onClick);
+  return head;
+}
+function panelBranch() {
+  const subs = h('div', { class: 'idx-kids', id: 'idxPanelKids', role: 'group', 'aria-label': panelTitle() });
+  for (const area of AREAS.filter((a) => a.branch === 'layout')) {
+    const rows = h('div', { class: 'idx-kids', id: 'idxArea-' + area.id, role: 'group', 'aria-label': t(area.key) });
+    rows.dataset.area = area.id;
+    for (const card of generalCards().filter((c) => c.dataset.area === area.id)) rows.append(indexRow('#s/' + area.id + '/' + card.dataset.slug, card.dataset.slug, cardTitle(card)));
+    const sub = h('div', { class: 'idx-branch idx-sub' }, branchHead(t(area.key), rows.id, () => { if (!subOpen.delete(area.id)) subOpen.add(area.id); redrawBranches(); }), rows);
+    sub.dataset.area = area.id;
+    subs.append(sub);
+  }
+  return h('div', { class: 'idx-branch idx-panel' }, branchHead(panelTitle(), 'idxPanelKids', () => { panelOpen = !panelOpen; redrawBranches(); }), subs);
+}
 
 // #s/<area>/<setting> is one setting, #s/<area> its first one, and every other hash a whole section (as before)
 function currentRoute() {
@@ -5320,10 +5370,12 @@ function buildIndex({ keepView = false } = {}) {
   for (const card of generalCards()) card.dataset.slug = slugOf(card);
   host.textContent = '';
   for (const area of AREAS) {
+    if (area.branch) continue; // drawn inside its parent area
     const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, t(area.key)));
     group.dataset.area = area.id;
     if (area.id === 'layout') {
       for (const id of LAYOUT_ROWS) group.append(indexRow('#' + id, '', t('s.nav.' + id)));
+      group.append(panelBranch());
     } else {
       for (const card of generalCards().filter((c) => c.dataset.area === area.id)) {
         group.append(indexRow('#s/' + area.id + '/' + card.dataset.slug, card.dataset.slug, cardTitle(card)));
@@ -5360,6 +5412,12 @@ function applyFocus(route, keepFocus) {
 
 function markIndex({ reveal = true } = {}) {
   const r = currentRoute();
+  const inPanel = !r.legacy && r.area !== 'layout';
+  if (inPanel && (!panelOpen || !subOpen.has(r.area))) { panelOpen = true; subOpen.add(r.area); redrawBranches(); }
+  document.querySelectorAll('#idxList .idx-parent').forEach((b) => {
+    const sub = b.closest('.idx-sub');
+    b.classList.toggle('has-current', inPanel && (!sub || sub.dataset.area === r.area));
+  });
   const open = !r.legacy && r.area !== 'layout' ? r.slug : (r.legacy || 'pages');
   let row = null;
   document.querySelectorAll('#nav a').forEach((a) => {
@@ -5397,8 +5455,32 @@ function filterIndex(query) {
     group.hidden = visible === 0;
     shown += visible;
   });
+  // the branch "Panel setup" and the five inside it: with a filter they open on what matches (a branch's own name shows all of
+  // its settings) and hide when nothing inside matches; without one they are as the reader left them
+  const panel = document.querySelector('#idxList .idx-panel');
+  if (panel) {
+    const head = panel.querySelector(':scope > .idx-parent'), box = panel.querySelector(':scope > .idx-kids');
+    const panelHit = !!needle && (head.textContent || '').toLowerCase().includes(needle);
+    let anySub = false;
+    for (const sub of box.querySelectorAll(':scope > .idx-sub')) {
+      const subHead = sub.querySelector(':scope > .idx-parent'), rows = sub.querySelector(':scope > .idx-kids');
+      const kids = [...rows.querySelectorAll('a')];
+      if (panelHit || (!!needle && (subHead.textContent || '').toLowerCase().includes(needle))) for (const a of kids) a.hidden = a.classList.contains('idx-off');
+      const any = kids.some((a) => !a.hidden);
+      sub.hidden = !any; // nothing to show: no match, or every setting of it is one this system does not have
+      rows.hidden = needle ? false : !subOpen.has(sub.dataset.area);
+      subHead.setAttribute('aria-expanded', String(!rows.hidden));
+      anySub = anySub || any;
+    }
+    panel.hidden = !!needle && !anySub;
+    box.hidden = needle ? !anySub : !panelOpen;
+    head.setAttribute('aria-expanded', String(!box.hidden));
+    // Layout's own rows are not a reason to keep its group when a filter hides all of them and the branch
+    const layout = panel.closest('.idx-group');
+    if (layout) layout.hidden = ![...layout.querySelectorAll(':scope > a')].some((a) => !a.hidden) && panel.hidden;
+  }
   const empty = $('idxEmpty');
-  if (empty) empty.hidden = shown > 0 || !needle;
+  if (empty) empty.hidden = (shown > 0 || (panel && !panel.hidden)) || !needle;
 }
 
 function bindIndex() {

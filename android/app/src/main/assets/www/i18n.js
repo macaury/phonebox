@@ -449,6 +449,7 @@
       's.area.device': 'Device',
       's.area.ai': 'AI agents',
       's.area.system': 'System',
+      's.area.panel': 'Panel setup',
       's.idx.more': 'All sections',
       's.idx.nav': 'Settings', // names the list of settings for a screen reader
       's.idx.filter': 'Filter settings',
