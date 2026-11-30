@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Equalizer widget (Linux, PipeWire): a ten-band graphic equalizer (31 Hz to 16 kHz, ±12 dB in half-dB steps) for
+  everything the computer plays. Turning it on starts a PipeWire filter chain as an output named "PhoneBox EQ", plays
+  it into the output that was the default and makes it the default; turning it off gives that output back. A fader
+  changes its band while the sound plays and the curve is kept across restarts. The widget is in the Control Deck
+  group; on Windows and macOS it says it is unavailable.
 - Home Assistant dashboard: an open dashboard no longer loads again every few minutes, nor when the phone turns upright
   or back. With a `.local` address the agent asked Windows for any address of the name, which often answered with its
   IPv6 addresses alone; the IPv4 address to try then came and went, and each change built the panel's pages again. The
