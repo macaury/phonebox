@@ -23,7 +23,8 @@ public sealed record DiskInfo(string Name, double UsedGb, double TotalGb);
 
 public sealed record PcSnapshot(double? Cpu, double? CpuTemp, string CpuName, double RamUsedGb, double RamTotalGb,
     GpuInfo? Gpu, double NetDownBps, double NetUpBps, IReadOnlyList<DiskInfo> Disks, long UptimeSec,
-    IReadOnlyList<GpuInfo>? Gpus = null, double? CpuPower = null, long Seq = 0, string? RunId = null);
+    IReadOnlyList<GpuInfo>? Gpus = null, double? CpuPower = null, long Seq = 0, string? RunId = null,
+    double? SwapUsedGb = null, double? SwapTotalGb = null);
 
 /// <summary>Samples CPU, RAM, network, disk and GPU metrics once a second.</summary>
 public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStore? config = null) : BackgroundService
@@ -83,6 +84,7 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
             if (tick++ % 15 == 0) _disks = ReadDisks();
 
             var (memUsed, memTotal) = Memory();
+            var (swapUsed, swapTotal) = Swap();
             const double Gb = 1024d * 1024 * 1024;
             var gpus = Gpus.Compose(_nvidia, _lhmGpus, _osGpus);
 
@@ -98,7 +100,9 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
                 Disks: _disks,
                 UptimeSec: Environment.TickCount64 / 1000,
                 Gpus: gpus,
-                CpuPower: _cpuPower));
+                CpuPower: _cpuPower,
+                SwapUsedGb: swapTotal > 0 ? Math.Round(swapUsed / Gb, 1) : null,
+                SwapTotalGb: swapTotal > 0 ? Math.Round(swapTotal / Gb, 1) : null));
         }
     }
 
@@ -774,6 +778,9 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
         return (mem.ullTotalPhys - mem.ullAvailPhys, mem.ullTotalPhys);
     }
 
+    // Windows' page file is commit charge, not swap in use: no honest figure from this call, so the panel shows none
+    private static (double Used, double Total) Swap() => (0, 0);
+
     [StructLayout(LayoutKind.Sequential)]
     private struct MEMORYSTATUSEX
     {
@@ -789,5 +796,6 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
 #else
     private static (long Idle, long Total) CpuTimes() => UnixSystem.CpuTimes();
     private static (double Used, double Total) Memory() => UnixSystem.Memory();
+    private static (double Used, double Total) Swap() => UnixSystem.Swap();
 #endif
 }
