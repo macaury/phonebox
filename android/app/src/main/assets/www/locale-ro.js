@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ro": {
     "strings": {
+      "s.area.panel": "Configurarea panoului",
       "s.llamaswap.title": "Statistici llama-swap",
       "s.llamaswap.hint": "Afișează routerul LLM local pe un widget llama-swap: ce modele sunt încărcate, cererile în curs cu durata lor, cererile și tokenii de astăzi și viteza de generare (oprit implicit). Doar contoarele, numele modelelor și id-ul și durata fiecărei cereri în curs sunt trimise pe telefon — niciodată prompturi, cereri sau răspunsuri. Se trimit și versiunea routerului și ora ultimei cereri.",
       "s.llamaswap.url": "Adresa serverului (gol = oprit)",
@@ -1205,6 +1206,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Nesetat"
     },
     "catalog": {
+      "Equalizer": "Egalizator",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Egalizator cu zece benzi pentru tot ce redă acest computer (Linux cu PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Starea conexiunii MQTT și ora ultimului său mesaj, valorile pe care abonamentele tale le pun în valori trimise și, dacă permiți, butoane, comutatoare și glisoare pentru acțiunile setate pe calculator. Brokerul, abonamentele și acțiunile se setează în Setări › General › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Acțiuni de afișat, după ID-urile lor, separate prin virgule (Setări › General › MQTT › Acțiuni)",
@@ -1962,6 +1965,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Playlisturi Plex (niciunul bifat = toate)"
     },
     "panel": {
+      "Equalizer": "Egalizator",
+      "Equalizer on": "Egalizator pornit",
+      "Equalizer off": "Egalizator oprit",
+      "Turn on": "Pornește",
+      "Turn off": "Oprește",
+      "The equalizer is available on Linux only": "Egalizatorul este disponibil doar pe Linux",
       "Last message": "Ultimul mesaj",
       "Turn on MQTT in Settings › General › MQTT.": "Activează MQTT în Setări › General › MQTT.",
       "Tap again to send": "Atinge din nou pentru a trimite",

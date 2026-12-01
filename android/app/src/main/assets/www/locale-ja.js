@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ja": {
     "strings": {
+      "s.area.panel": "パネル設定",
       "s.llamaswap.title": "llama-swap ステータス",
       "s.llamaswap.hint": "ローカル LLM ルーターを llama-swap ウィジェットに表示します：ロード済みのモデル、経過時間を付した実行中のリクエスト、本日のリクエスト数とトークン数、生成速度（デフォルトでは無効）。スマートフォンに送信されるのはカウント、モデル名、実行中リクエストの id と経過時間だけで、プロンプト・リクエスト・応答は送信されません。 ルーターのバージョンと最後のリクエストの時刻も送信されます。",
       "s.llamaswap.url": "サーバーアドレス（空欄で無効）",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "未設定"
     },
     "catalog": {
+      "Equalizer": "イコライザー",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "このコンピューターで再生されるすべての音に使える10バンドのイコライザー（PipeWire搭載のLinux）。",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "MQTT 接続の状態と最後のメッセージの時刻、購読がプッシュ値に入れた値、そして許可すれば、コンピューターで設定したアクションのボタン、トグル、スライダーを表示します。ブローカー、購読、アクションは「設定 › 一般 › MQTT」で設定します。",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "表示するアクション (ID、カンマ区切り。設定 › 一般 › MQTT › アクション)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex プレイリスト（未選択 = すべて）"
     },
     "panel": {
+      "Equalizer": "イコライザー",
+      "Equalizer on": "イコライザー オン",
+      "Equalizer off": "イコライザー オフ",
+      "Turn on": "オンにする",
+      "Turn off": "オフにする",
+      "The equalizer is available on Linux only": "イコライザーはLinuxでのみ利用できます",
       "Last message": "最後のメッセージ",
       "Turn on MQTT in Settings › General › MQTT.": "「設定 › 一般 › MQTT」で MQTT をオンにしてください。",
       "Tap again to send": "もう一度タップして送信",

@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "id": {
     "strings": {
+      "s.area.panel": "Pengaturan Panel",
       "s.llamaswap.title": "Statistik llama-swap",
       "s.llamaswap.hint": "Tampilkan router LLM lokal di widget llama-swap: model mana yang dimuat, permintaan yang berjalan beserta waktunya, permintaan dan token hari ini, serta kecepatan generasi (nonaktif secara bawaan). Hanya penghitung, nama model, serta id dan waktu berjalan setiap permintaan yang berjalan yang dikirim ke ponsel — tidak pernah prompt, permintaan, atau respons. Versi router dan waktu permintaan terakhir juga dikirim.",
       "s.llamaswap.url": "Alamat server (kosong = nonaktif)",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Belum diatur"
     },
     "catalog": {
+      "Equalizer": "Ekualiser",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ekualiser sepuluh pita untuk semua yang diputar komputer ini (Linux dengan PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Status koneksi MQTT dan waktu pesan terakhirnya, nilai yang dimasukkan langganan Anda ke nilai yang didorong, dan, jika Anda izinkan, tombol, sakelar, dan penggeser untuk tindakan yang diatur di komputer. Broker, langganan, dan tindakan diatur di Pengaturan › Umum › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Tindakan yang ditampilkan, menurut ID, dipisahkan koma (Pengaturan › Umum › MQTT › Tindakan)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Daftar putar Plex (tidak ada yang dicentang = semua)"
     },
     "panel": {
+      "Equalizer": "Ekualiser",
+      "Equalizer on": "Ekualiser aktif",
+      "Equalizer off": "Ekualiser nonaktif",
+      "Turn on": "Aktifkan",
+      "Turn off": "Nonaktifkan",
+      "The equalizer is available on Linux only": "Ekualiser hanya tersedia di Linux",
       "Last message": "Pesan terakhir",
       "Turn on MQTT in Settings › General › MQTT.": "Aktifkan MQTT di Pengaturan › Umum › MQTT.",
       "Tap again to send": "Ketuk lagi untuk mengirim",

@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ko": {
     "strings": {
+      "s.area.panel": "패널 설정",
       "s.llamaswap.title": "llama-swap 통계",
       "s.llamaswap.hint": "로컬 LLM 라우터를 llama-swap 위젯에 표시합니다: 로드된 모델, 경과 시간을 가진 진행 중인 요청, 오늘의 요청 및 토큰 수, 생성 속도 (기본값: 꺼짐). 카운터, 모델 이름, 진행 중인 요청의 id와 경과 시간만 전화로 전송되며 프롬프트, 요청, 응답은 전송되지 않습니다. 라우터 버전과 마지막 요청 시간도 전송됩니다.",
       "s.llamaswap.url": "서버 주소 (비어 있음 = 꺼짐)",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "설정 안 됨"
     },
     "catalog": {
+      "Equalizer": "이퀄라이저",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "이 컴퓨터에서 재생되는 모든 소리를 위한 10밴드 이퀄라이저(PipeWire가 있는 Linux).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "MQTT 연결 상태와 마지막 메시지 시간, 구독이 푸시 값에 넣은 값, 그리고 허용하면 컴퓨터에서 설정한 동작을 위한 버튼, 토글, 슬라이더를 보여 줍니다. 브로커, 구독, 동작은 설정 › 일반 › MQTT에서 설정합니다.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "표시할 동작, ID로, 쉼표로 구분 (설정 › 일반 › MQTT › 동작)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex 재생목록 (선택 안 함 = 전체)"
     },
     "panel": {
+      "Equalizer": "이퀄라이저",
+      "Equalizer on": "이퀄라이저 켜짐",
+      "Equalizer off": "이퀄라이저 꺼짐",
+      "Turn on": "켜기",
+      "Turn off": "끄기",
+      "The equalizer is available on Linux only": "이퀄라이저는 Linux에서만 사용할 수 있습니다",
       "Last message": "마지막 메시지",
       "Turn on MQTT in Settings › General › MQTT.": "설정 › 일반 › MQTT에서 MQTT를 켜세요.",
       "Tap again to send": "보내려면 다시 탭하세요",

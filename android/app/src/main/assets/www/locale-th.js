@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "th": {
     "strings": {
+      "s.area.panel": "การตั้งค่าแผง",
       "s.llamaswap.title": "สถิติ llama-swap",
       "s.llamaswap.hint": "แสดง LLM router บนเครื่องใน widget llama-swap: โมเดลที่โหลด คำขอที่กำลังทำงานพร้อมเวลาที่ใช้แล้ว คำขอและโทเคนวันนี้ และความเร็วในการสร้าง (ปิดตามค่าเริ่มต้น) มีเพียงตัวนับ ชื่อโมเดล และ id กับเวลาของคำขอที่กำลังทำงานที่ถูกส่งขึ้นโทรศัพท์ — ไม่เคยส่ง prompt คำขอ หรือคำตอบ. เวอร์ชันของเราเตอร์และเวลาของคำขอล่าสุดจะถูกส่งไปด้วย",
       "s.llamaswap.url": "ที่อยู่เซิร์ฟเวอร์ (ว่าง = ปิด)",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "ยังไม่ตั้งค่า"
     },
     "catalog": {
+      "Equalizer": "อีควอไลเซอร์",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "อีควอไลเซอร์ 10 แบนด์สำหรับทุกเสียงที่คอมพิวเตอร์เครื่องนี้เล่น (Linux ที่ใช้ PipeWire)",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "สถานะการเชื่อมต่อ MQTT และเวลาของข้อความล่าสุด ค่าที่การสมัครรับของคุณใส่ไว้ในค่าที่ถูกพุช และหากคุณอนุญาต ปุ่ม สวิตช์ และแถบเลื่อนสำหรับการทำงานที่ตั้งไว้ในคอมพิวเตอร์ ตั้งค่าโบรกเกอร์ การสมัครรับ และการทำงานได้ที่ การตั้งค่า › ทั่วไป › MQTT",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "การทำงานที่จะแสดง ตาม ID คั่นด้วยจุลภาค (การตั้งค่า › ทั่วไป › MQTT › การทำงาน)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "เพลย์ลิสต์ Plex (ไม่เลือกเลย = ทั้งหมด)"
     },
     "panel": {
+      "Equalizer": "อีควอไลเซอร์",
+      "Equalizer on": "อีควอไลเซอร์เปิดอยู่",
+      "Equalizer off": "อีควอไลเซอร์ปิดอยู่",
+      "Turn on": "เปิด",
+      "Turn off": "ปิด",
+      "The equalizer is available on Linux only": "อีควอไลเซอร์ใช้ได้บน Linux เท่านั้น",
       "Last message": "ข้อความล่าสุด",
       "Turn on MQTT in Settings › General › MQTT.": "เปิด MQTT ที่ การตั้งค่า › ทั่วไป › MQTT",
       "Tap again to send": "แตะอีกครั้งเพื่อส่ง",

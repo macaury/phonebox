@@ -36,6 +36,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "de": {
     "strings": {
+      "s.area.panel": "Panel-Einrichtung",
       "s.llamaswap.title": "llama-swap-Statistiken",
       "s.llamaswap.hint": "Zeigt den lokalen LLM-Router auf einem llama-swap-Widget: welche Modelle geladen sind, die laufenden Anfragen mit ihrer Dauer, heutige Anfragen und Token, sowie die Generierungsgeschwindigkeit (standardmäßig deaktiviert). Nur Zähler, Modellnamen sowie die Kennung und Laufzeit jeder laufenden Anfrage werden an das Telefon gesendet — keine Prompts, Anfragen oder Antworten. Auch die Router-Version und der Zeitpunkt der letzten Anfrage werden gesendet.",
       "s.llamaswap.url": "Serveradresse (leer = aus)",
@@ -605,6 +606,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Nicht festgelegt"
     },
     "catalog": {
+      "Equalizer": "Equalizer",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Zehnband-Equalizer für alles, was dieser Computer wiedergibt (Linux mit PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Der Zustand der MQTT-Verbindung und die Zeit ihrer letzten Nachricht, die Werte, die Ihre Abonnements als gepushte Werte ablegen, und, wenn Sie es erlauben, Tasten, Schalter und Schieberegler für die auf dem Computer eingerichteten Aktionen. Broker, Abonnements und Aktionen werden in Einstellungen › Allgemein › MQTT eingerichtet.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Anzuzeigende Aktionen, nach ihren IDs, durch Kommas getrennt (Einstellungen › Allgemein › MQTT › Aktionen)",
@@ -1347,6 +1350,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex-Playlists (keine angekreuzt = alle)"
     },
     "panel": {
+      "Equalizer": "Equalizer",
+      "Equalizer on": "Equalizer an",
+      "Equalizer off": "Equalizer aus",
+      "Turn on": "Einschalten",
+      "Turn off": "Ausschalten",
+      "The equalizer is available on Linux only": "Der Equalizer ist nur unter Linux verfügbar",
       "Last message": "Letzte Nachricht",
       "Turn on MQTT in Settings › General › MQTT.": "Schalten Sie MQTT in Einstellungen › Allgemein › MQTT ein.",
       "Tap again to send": "Zum Senden erneut tippen",
@@ -1788,6 +1797,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "fr": {
     "strings": {
+      "s.area.panel": "Configuration du panneau",
       "s.llamaswap.title": "Statistiques llama-swap",
       "s.llamaswap.hint": "Affiche le routeur LLM local dans un widget llama-swap : quels modèles sont chargés, les requêtes en cours avec leur durée, les requêtes et les jetons du jour, et la vitesse de génération (désactivé par défaut). Seuls les compteurs, les noms de modèles, ainsi que l'identifiant et la durée de chaque requête en cours sont envoyés au téléphone — jamais les invites, les requêtes ni les réponses. La version du routeur et l’heure de la dernière requête sont aussi envoyées.",
       "s.llamaswap.url": "Adresse du serveur (vide = désactivé)",
@@ -2357,6 +2367,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Non défini"
     },
     "catalog": {
+      "Equalizer": "Égaliseur",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Égaliseur à dix bandes pour tout ce que cet ordinateur lit (Linux avec PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "L'état de la connexion MQTT et l'heure de son dernier message, les valeurs que vos abonnements placent dans les valeurs poussées et, si vous l'autorisez, des boutons, interrupteurs et curseurs pour les actions définies sur l'ordinateur. Le broker, les abonnements et les actions se règlent dans Paramètres › Général › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Actions à afficher, par leurs ID, séparées par des virgules (Paramètres › Général › MQTT › Actions)",
@@ -3099,6 +3111,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Playlists Plex (aucune cochée = toutes)"
     },
     "panel": {
+      "Equalizer": "Égaliseur",
+      "Equalizer on": "Égaliseur activé",
+      "Equalizer off": "Égaliseur désactivé",
+      "Turn on": "Activer",
+      "Turn off": "Désactiver",
+      "The equalizer is available on Linux only": "L'égaliseur n'est disponible que sous Linux",
       "Last message": "Dernier message",
       "Turn on MQTT in Settings › General › MQTT.": "Activez MQTT dans Paramètres › Général › MQTT.",
       "Tap again to send": "Appuyez à nouveau pour envoyer",
@@ -3540,6 +3558,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "es": {
     "strings": {
+      "s.area.panel": "Configuración del panel",
       "s.llamaswap.title": "Estadísticas de llama-swap",
       "s.llamaswap.hint": "Muestra el router LLM local en un widget llama-swap: qué modelos están cargados, las peticiones en curso con su tiempo transcurrido, las peticiones y tokens de hoy, y la velocidad de generación (desactivado por defecto). Solo se envían al teléfono contadores, nombres de modelos y la id y el tiempo transcurrido de cada petición en curso — nunca los prompts, peticiones o respuestas. También se envían la versión del router y la hora de la última petición.",
       "s.llamaswap.url": "Dirección del servidor (vacío = desactivado)",
@@ -4109,6 +4128,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Sin definir"
     },
     "catalog": {
+      "Equalizer": "Ecualizador",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ecualizador de diez bandas para todo lo que reproduce este ordenador (Linux con PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "El estado de la conexión MQTT y la hora de su último mensaje, los valores que tus suscripciones ponen en valores enviados y, si lo permites, botones, interruptores y deslizadores para las acciones definidas en el equipo. El broker, las suscripciones y las acciones se configuran en Ajustes › General › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Acciones que se muestran, por sus ID, separadas por comas (Ajustes › General › MQTT › Acciones)",
@@ -4851,6 +4872,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Listas de Plex (ninguna marcada = todas)"
     },
     "panel": {
+      "Equalizer": "Ecualizador",
+      "Equalizer on": "Ecualizador activado",
+      "Equalizer off": "Ecualizador desactivado",
+      "Turn on": "Activar",
+      "Turn off": "Desactivar",
+      "The equalizer is available on Linux only": "El ecualizador solo está disponible en Linux",
       "Last message": "Último mensaje",
       "Turn on MQTT in Settings › General › MQTT.": "Activa MQTT en Ajustes › General › MQTT.",
       "Tap again to send": "Toca de nuevo para enviar",
@@ -5292,6 +5319,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "it": {
     "strings": {
+      "s.area.panel": "Configurazione del pannello",
       "s.llamaswap.title": "Statistiche llama-swap",
       "s.llamaswap.hint": "Mostra il router LLM locale in un widget llama-swap: quali modelli sono caricati, le richieste in corso con i relativi tempi, le richieste e i token di oggi, e la velocità di generazione (disattivata di default). Solo i contatori, i nomi dei modelli, nonché l'identificativo e il tempo di ogni richiesta in corso vengono inviati al telefono — mai prompt, richieste o risposte. Vengono inviati anche la versione del router e l’ora dell’ultima richiesta.",
       "s.llamaswap.url": "Indirizzo del server (vuoto = disattivato)",
@@ -5861,6 +5889,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Non impostato"
     },
     "catalog": {
+      "Equalizer": "Equalizzatore",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizzatore a dieci bande per tutto ciò che questo computer riproduce (Linux con PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Lo stato della connessione MQTT e l'ora del suo ultimo messaggio, i valori che le tue sottoscrizioni mettono nei valori inviati e, se lo consenti, pulsanti, interruttori e cursori per le azioni impostate sul computer. Il broker, le sottoscrizioni e le azioni si impostano in Impostazioni › Generale › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Azioni da mostrare, per ID, separate da virgole (Impostazioni › Generale › MQTT › Azioni)",
@@ -6603,6 +6633,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Playlist Plex (nessuna selezionata = tutte)"
     },
     "panel": {
+      "Equalizer": "Equalizzatore",
+      "Equalizer on": "Equalizzatore attivo",
+      "Equalizer off": "Equalizzatore disattivato",
+      "Turn on": "Attiva",
+      "Turn off": "Disattiva",
+      "The equalizer is available on Linux only": "L'equalizzatore è disponibile solo su Linux",
       "Last message": "Ultimo messaggio",
       "Turn on MQTT in Settings › General › MQTT.": "Attiva MQTT in Impostazioni › Generale › MQTT.",
       "Tap again to send": "Tocca di nuovo per inviare",
@@ -7614,6 +7650,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Não definido"
     },
     "catalog": {
+      "Equalizer": "Equalizador",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizador de dez bandas para tudo o que este computador reproduz (Linux com PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "O estado da ligação MQTT e a hora da sua última mensagem, os valores que as suas subscrições colocam em valores enviados e, se o permitir, botões, interruptores e controlos deslizantes para as ações definidas no computador. O broker, as subscrições e as ações definem-se em Definições › Geral › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Ações a mostrar, pelos seus ID, separadas por vírgulas (Definições › Geral › MQTT › Ações)",
@@ -8356,6 +8394,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Listas do Plex (nenhuma marcada = todas)"
     },
     "panel": {
+      "Equalizer": "Equalizador",
+      "Equalizer on": "Equalizador ligado",
+      "Equalizer off": "Equalizador desligado",
+      "Turn on": "Ligar",
+      "Turn off": "Desligar",
+      "The equalizer is available on Linux only": "O equalizador só está disponível no Linux",
       "Last message": "Última mensagem",
       "Turn on MQTT in Settings › General › MQTT.": "Ative o MQTT em Definições › Geral › MQTT.",
       "Tap again to send": "Toque de novo para enviar",
@@ -8904,6 +8948,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Não definido"
     },
     "catalog": {
+      "Equalizer": "Equalizador",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Equalizador de dez bandas para tudo o que este computador reproduz (Linux com PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "O estado da conexão MQTT e a hora da sua última mensagem, os valores que suas assinaturas colocam em valores enviados e, se você permitir, botões, interruptores e controles deslizantes para as ações definidas no computador. O broker, as assinaturas e as ações são configurados em Configurações › Geral › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Ações a mostrar, pelos seus ID, separadas por vírgulas (Configurações › Geral › MQTT › Ações)",
@@ -8925,6 +8971,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Playlists do Plex (nenhuma marcada = todas)"
     },
     "panel": {
+      "Equalizer": "Equalizador",
+      "Equalizer on": "Equalizador ligado",
+      "Equalizer off": "Equalizador desligado",
+      "Turn on": "Ligar",
+      "Turn off": "Desligar",
+      "The equalizer is available on Linux only": "O equalizador só está disponível no Linux",
       "Last message": "Última mensagem",
       "Turn on MQTT in Settings › General › MQTT.": "Ative o MQTT em Configurações › Geral › MQTT.",
       "Tap again to send": "Toque de novo para enviar",
@@ -9048,6 +9100,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "nl": {
     "strings": {
+      "s.area.panel": "Paneelinstelling",
       "s.llamaswap.title": "llama-swap-statistieken",
       "s.llamaswap.hint": "Toont de lokale LLM-router in een llama-swap-widget: welke modellen geladen zijn, de actieve verzoeken met hun duur, de verzoeken en tokens van vandaag, en de generatiesnelheid (standaard uit). Alleen tellers, modelnamen en de id en de duur van elk actief verzoek worden naar de telefoon gestuurd — nooit prompts, verzoeken of antwoorden. Ook de routerversie en het tijdstip van het laatste verzoek worden verstuurd.",
       "s.llamaswap.url": "Serveradres (leeg = uit)",
@@ -9617,6 +9670,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Niet ingesteld"
     },
     "catalog": {
+      "Equalizer": "Equalizer",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Tienbands-equalizer voor alles wat deze computer afspeelt (Linux met PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "De toestand van de MQTT-verbinding en het tijdstip van het laatste bericht, de waarden die uw abonnementen in gepushte waarden zetten en, als u het toestaat, knoppen, schakelaars en schuifregelaars voor de acties die op de computer zijn ingesteld. De broker, de abonnementen en de acties stelt u in via Instellingen › Algemeen › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Acties om te tonen, op hun ID, gescheiden door komma's (Instellingen › Algemeen › MQTT › Acties)",
@@ -10359,6 +10414,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex-afspeellijsten (geen aangevinkt = alle)"
     },
     "panel": {
+      "Equalizer": "Equalizer",
+      "Equalizer on": "Equalizer aan",
+      "Equalizer off": "Equalizer uit",
+      "Turn on": "Inschakelen",
+      "Turn off": "Uitschakelen",
+      "The equalizer is available on Linux only": "De equalizer is alleen beschikbaar op Linux",
       "Last message": "Laatste bericht",
       "Turn on MQTT in Settings › General › MQTT.": "Zet MQTT aan via Instellingen › Algemeen › MQTT.",
       "Tap again to send": "Tik nogmaals om te versturen",
@@ -10800,6 +10861,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "pl": {
     "strings": {
+      "s.area.panel": "Konfiguracja panelu",
       "s.llamaswap.title": "Statystyki llama-swap",
       "s.llamaswap.hint": "Pokaż lokalny router LLM na widgetzie llama-swap: które modele są załadowane, trwające żądania z czasem trwania, żądania i tokeny z dziś, a także prędkość generowania (domyślnie wyłączone). Na telefon trafiają tylko liczniki, nazwy modeli oraz identyfikator i czas trwania każdego trwającego żądania — nigdy prompty, żądania ani odpowiedzi. Wysyłana jest też wersja routera i czas ostatniego żądania.",
       "s.llamaswap.url": "Adres serwera (puste = wyłączone)",
@@ -11369,6 +11431,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Nie ustawiono"
     },
     "catalog": {
+      "Equalizer": "Korektor graficzny",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Dziesięciopasmowy korektor graficzny dla wszystkiego, co odtwarza ten komputer (Linux z PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Stan połączenia MQTT i czas ostatniej wiadomości, wartości, które Twoje subskrypcje zapisują jako wartości wysłane, oraz — jeśli na to zezwolisz — przyciski, przełączniki i suwaki dla akcji ustawionych na komputerze. Brokera, subskrypcje i akcje ustawia się w Ustawienia › Ogólne › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Akcje do pokazania, według ich ID, oddzielone przecinkami (Ustawienia › Ogólne › MQTT › Akcje)",
@@ -12111,6 +12175,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Playlisty Plex (żadna zaznaczona = wszystkie)"
     },
     "panel": {
+      "Equalizer": "Korektor graficzny",
+      "Equalizer on": "Korektor włączony",
+      "Equalizer off": "Korektor wyłączony",
+      "Turn on": "Włącz",
+      "Turn off": "Wyłącz",
+      "The equalizer is available on Linux only": "Korektor jest dostępny tylko w systemie Linux",
       "Last message": "Ostatnia wiadomość",
       "Turn on MQTT in Settings › General › MQTT.": "Włącz MQTT w Ustawienia › Ogólne › MQTT.",
       "Tap again to send": "Dotknij ponownie, aby wysłać",
@@ -12552,6 +12622,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "ru": {
     "strings": {
+      "s.area.panel": "Настройка панели",
       "s.llamaswap.title": "Статистика llama-swap",
       "s.llamaswap.hint": "Показывает локальный LLM-роутер на виджете llama-swap: какие модели загружены, текущие запросы с их длительностью, запросы и токены за сегодня, а также скорость генерации (выключено по умолчанию). На телефон отправляются только счётчики, названия моделей, а также идентификатор и длительность каждого текущего запроса — никогда промпты, запросы и ответы. Также отправляются версия роутера и время последнего запроса.",
       "s.llamaswap.url": "Адрес сервера (пусто = выкл.)",
@@ -13121,6 +13192,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Не задано"
     },
     "catalog": {
+      "Equalizer": "Эквалайзер",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Десятиполосный эквалайзер для всего, что воспроизводит этот компьютер (Linux с PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Состояние подключения MQTT и время последнего сообщения, значения, которые ваши подписки записывают в присланные значения, и, если вы разрешите, кнопки, переключатели и ползунки для действий, настроенных на компьютере. Брокер, подписки и действия настраиваются в Настройки › Общие › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Показываемые действия по их ID, через запятую (Настройки › Общие › MQTT › Действия)",
@@ -13960,6 +14033,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "this page": "эта страница"
     },
     "panel": {
+      "Equalizer": "Эквалайзер",
+      "Equalizer on": "Эквалайзер включён",
+      "Equalizer off": "Эквалайзер выключен",
+      "Turn on": "Включить",
+      "Turn off": "Выключить",
+      "The equalizer is available on Linux only": "Эквалайзер доступен только в Linux",
       "Last message": "Последнее сообщение",
       "Turn on MQTT in Settings › General › MQTT.": "Включите MQTT в Настройки › Общие › MQTT.",
       "Tap again to send": "Коснитесь ещё раз, чтобы отправить",
@@ -14424,6 +14503,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "el": {
     "strings": {
+      "s.area.panel": "Ρύθμιση πάνελ",
       "s.llamaswap.title": "Στατιστικά llama-swap",
       "s.llamaswap.hint": "Εμφανίζει τον τοπικό δρομολογητή LLM σε ένα widget llama-swap: ποια μοντέλα είναι φορτωμένα, οι αιτήσεις που βρίσκονται εν εξελίξει με τον χρόνο που έχουν πάρει, οι αιτήσεις και τα tokens για σήμερα, και η ταχύτητα παραγωγής (απενεργοποιημένο κατά προεπιλογή). Στο τηλέφωνο αποστέλλονται μόνο μετρητές, ονόματα μοντέλων, και το id και ο χρόνος κάθε ενεργής αίτησης — ποτέ prompts, αιτήσεις ή απαντήσεις. Αποστέλλονται επίσης η έκδοση του δρομολογητή και η ώρα του τελευταίου αιτήματος.",
       "s.llamaswap.url": "Διεύθυνση διακομιστή (κενή = απενεργοποίηση)",
@@ -14527,6 +14607,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Μη ορισμένο"
     },
     "catalog": {
+      "Equalizer": "Ισοσταθμιστής",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Ισοσταθμιστής δέκα ζωνών για ό,τι αναπαράγει αυτός ο υπολογιστής (Linux με PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Η κατάσταση της σύνδεσης MQTT και η ώρα του τελευταίου μηνύματος, οι τιμές που βάζουν οι εγγραφές σας στις ωθημένες τιμές και, αν το επιτρέψετε, κουμπιά, διακόπτες και ρυθμιστικά για τις ενέργειες που ορίζονται στον υπολογιστή. Ο broker, οι εγγραφές και οι ενέργειες ορίζονται στις Ρυθμίσεις › Γενικά › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Ενέργειες προς εμφάνιση, με τα ID τους, χωρισμένα με κόμματα (Ρυθμίσεις › Γενικά › MQTT › Ενέργειες)",
@@ -14551,6 +14633,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Λίστες Plex (καμία επιλεγμένη = όλες)"
     },
     "panel": {
+      "Equalizer": "Ισοσταθμιστής",
+      "Equalizer on": "Ισοσταθμιστής ενεργός",
+      "Equalizer off": "Ισοσταθμιστής ανενεργός",
+      "Turn on": "Ενεργοποίηση",
+      "Turn off": "Απενεργοποίηση",
+      "The equalizer is available on Linux only": "Ο ισοσταθμιστής είναι διαθέσιμος μόνο σε Linux",
       "Last message": "Τελευταίο μήνυμα",
       "Turn on MQTT in Settings › General › MQTT.": "Ενεργοποιήστε το MQTT στις Ρυθμίσεις › Γενικά › MQTT.",
       "Tap again to send": "Πατήστε ξανά για αποστολή",
@@ -14992,6 +15080,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "vi": {
     "strings": {
+      "s.area.panel": "Thiết lập bảng",
       "s.llamaswap.title": "Thống kê llama-swap",
       "s.llamaswap.hint": "Hiển thị bộ định tuyến LLM cục bộ trên widget llama-swap: mô hình nào đang tải, các yêu cầu đang chạy kèm thời gian đã chạy, yêu cầu và token hôm nay, cùng tốc độ sinh (tắt theo mặc định). Chỉ bộ đếm, tên mô hình, cùng id và thời gian của mỗi yêu cầu đang chạy được gửi lên điện thoại — không bao giờ gửi prompt, yêu cầu hay phản hồi. Phiên bản bộ định tuyến và thời điểm yêu cầu cuối cùng cũng được gửi.",
       "s.llamaswap.url": "Địa chỉ máy chủ (trống = tắt)",
@@ -15095,6 +15184,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Chưa đặt"
     },
     "catalog": {
+      "Equalizer": "Bộ cân bằng âm thanh",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Bộ cân bằng âm thanh mười băng tần cho mọi âm thanh máy tính này phát (Linux với PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Trạng thái kết nối MQTT và thời điểm của tin nhắn cuối cùng, các giá trị mà các đăng ký của bạn đưa vào giá trị được đẩy và, nếu bạn cho phép, các nút, công tắc và thanh trượt cho các hành động đặt trên máy tính. Broker, các đăng ký và hành động được đặt trong Cài đặt › Chung › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Hành động hiển thị, theo ID, cách nhau bằng dấu phẩy (Cài đặt › Chung › MQTT › Hành động)",
@@ -15119,6 +15210,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Danh sách phát Plex (không chọn = tất cả)"
     },
     "panel": {
+      "Equalizer": "Bộ cân bằng âm thanh",
+      "Equalizer on": "Bộ cân bằng đang bật",
+      "Equalizer off": "Bộ cân bằng đang tắt",
+      "Turn on": "Bật",
+      "Turn off": "Tắt",
+      "The equalizer is available on Linux only": "Bộ cân bằng chỉ có trên Linux",
       "Last message": "Tin nhắn cuối",
       "Turn on MQTT in Settings › General › MQTT.": "Bật MQTT trong Cài đặt › Chung › MQTT.",
       "Tap again to send": "Chạm lại để gửi",
@@ -15560,6 +15657,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "zh": {
     "strings": {
+      "s.area.panel": "面板设置",
       "s.llamaswap.title": "llama-swap 统计",
       "s.llamaswap.hint": "在 llama-swap 小组件上显示本地 LLM 路由器：当前加载的模型、进行中的请求及其已用时间、今日的请求数和 token 数，以及生成速度（默认关闭）。只有计数器、模型名称以及每个进行中请求的 id 和已用时间会发送到手机——绝不发送提示词、请求或响应。 还会发送路由器版本和最后一次请求的时间。",
       "s.llamaswap.url": "服务器地址（留空 = 关闭）",
@@ -16129,6 +16227,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "未设置"
     },
     "catalog": {
+      "Equalizer": "均衡器",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "适用于这台电脑播放的所有声音的十段均衡器（Linux + PipeWire）。",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "MQTT 连接的状态和最后一条消息的时间、你的订阅放进推送值中的值，以及（如果你允许）用于电脑上所设操作的按钮、开关和滑块。broker、订阅和操作在 设置 › 常规 › MQTT 中设置。",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "要显示的操作，按 ID，用逗号分隔（设置 › 常规 › MQTT › 操作）",
@@ -16871,6 +16971,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex 播放列表（未勾选 = 全部）"
     },
     "panel": {
+      "Equalizer": "均衡器",
+      "Equalizer on": "均衡器已开启",
+      "Equalizer off": "均衡器已关闭",
+      "Turn on": "开启",
+      "Turn off": "关闭",
+      "The equalizer is available on Linux only": "均衡器仅在 Linux 上可用",
       "Last message": "最后一条消息",
       "Turn on MQTT in Settings › General › MQTT.": "请在 设置 › 常规 › MQTT 中开启 MQTT。",
       "Tap again to send": "再点一次以发送",

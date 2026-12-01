@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "uk": {
     "strings": {
+      "s.area.panel": "Налаштування панелі",
       "s.llamaswap.title": "Статистика llama-swap",
       "s.llamaswap.hint": "Показує локальний LLM-роутер на віджето llama-swap: які моделі завантажено, поточні запити з їхнім часом, запити й токени за сьогодні, і швидкість генерації (вимкнено за замовчуванням). На телефон надсилаються лише лічильники, назви моделей, а також ідентифікатор і час кожного поточного запиту — ніколи промпти, запити чи відповіді. Також надсилаються версія маршрутизатора й час останнього запиту.",
       "s.llamaswap.url": "Адреса сервера (порожньо = вимкнено)",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "Не задано"
     },
     "catalog": {
+      "Equalizer": "Еквалайзер",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Десятисмуговий еквалайзер для всього, що відтворює цей комп'ютер (Linux з PipeWire).",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "Стан підключення MQTT і час останнього повідомлення, значення, які ваші підписки записують у надіслані значення, і, якщо ви дозволите, кнопки, перемикачі й повзунки для дій, налаштованих на комп'ютері. Брокер, підписки й дії налаштовуються в Налаштування › Загальні › MQTT.",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "Дії для показу за їхніми ID, через кому (Налаштування › Загальні › MQTT › Дії)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Плейлисти Plex (нічого не позначено = усі)"
     },
     "panel": {
+      "Equalizer": "Еквалайзер",
+      "Equalizer on": "Еквалайзер увімкнено",
+      "Equalizer off": "Еквалайзер вимкнено",
+      "Turn on": "Увімкнути",
+      "Turn off": "Вимкнути",
+      "The equalizer is available on Linux only": "Еквалайзер доступний лише в Linux",
       "Last message": "Останнє повідомлення",
       "Turn on MQTT in Settings › General › MQTT.": "Увімкніть MQTT у Налаштування › Загальні › MQTT.",
       "Tap again to send": "Торкніться ще раз, щоб надіслати",

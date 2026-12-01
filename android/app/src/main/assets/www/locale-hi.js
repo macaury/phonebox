@@ -2,6 +2,7 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "hi": {
     "strings": {
+      "s.area.panel": "पैनल सेटअप",
       "s.llamaswap.title": "llama-swap आँकड़े",
       "s.llamaswap.hint": "स्थानीय LLM रूटर को एक llama-swap विजेट पर दिखाएँ: कौन से मॉडल लोड हैं, अपनी अवधि के साथ चल रहे अनुरोध, आज के अनुरोध और टोकन, और जनरेशन गति (डिफ़ॉल्ट में बंद)। फ़ोन पर केवल काउंटर, मॉडल नाम और हर चलते अनुरोध का id और समय भेजे जाते हैं — कभी प्रॉम्प्ट, अनुरोध या उत्तर नहीं। राउटर का संस्करण और अंतिम अनुरोध का समय भी भेजा जाता है।",
       "s.llamaswap.url": "सर्वर पता (खाली = बंद)",
@@ -1210,6 +1211,8 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.idx.unset": "सेट नहीं"
     },
     "catalog": {
+      "Equalizer": "इक्वलाइज़र",
+      "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "इस कंप्यूटर पर चलने वाली हर आवाज़ के लिए दस-बैंड इक्वलाइज़र (PipeWire वाला Linux)।",
       "MQTT": "MQTT",
       "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.": "MQTT कनेक्शन की स्थिति और उसके आख़िरी संदेश का समय, वे मान जो आपके सब्सक्रिप्शन पुश किए गए मानों में रखते हैं, और अनुमति देने पर कंप्यूटर पर सेट की गई क्रियाओं के लिए बटन, टॉगल और स्लाइडर। ब्रोकर, सब्सक्रिप्शन और क्रियाएँ सेटिंग्स › सामान्य › MQTT में सेट होती हैं।",
       "Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)": "दिखाने के लिए क्रियाएँ, उनकी ID से, कॉमा से अलग (सेटिंग्स › सामान्य › MQTT › क्रियाएँ)",
@@ -1967,6 +1970,12 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Plex playlists (none ticked = all)": "Plex प्लेलिस्ट (कोई चयनित नहीं = सभी)"
     },
     "panel": {
+      "Equalizer": "इक्वलाइज़र",
+      "Equalizer on": "इक्वलाइज़र चालू",
+      "Equalizer off": "इक्वलाइज़र बंद",
+      "Turn on": "चालू करें",
+      "Turn off": "बंद करें",
+      "The equalizer is available on Linux only": "इक्वलाइज़र केवल Linux पर उपलब्ध है",
       "Last message": "आख़िरी संदेश",
       "Turn on MQTT in Settings › General › MQTT.": "सेटिंग्स › सामान्य › MQTT में MQTT चालू करें।",
       "Tap again to send": "भेजने के लिए फिर टैप करें",
