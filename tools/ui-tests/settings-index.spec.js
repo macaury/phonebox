@@ -9,7 +9,7 @@ const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`)
 async function expandAll(page) {
   const panel = page.locator('#nav .idx-panel > .idx-parent');
   if ((await panel.getAttribute('aria-expanded')) !== 'true') await panel.click();
-  for (const head of await page.locator('#nav .idx-sub > .idx-parent').all()) {
+  for (const head of await page.locator('#nav .idx-area > .idx-parent').all()) {
     if ((await head.getAttribute('aria-expanded')) !== 'true') await head.click();
   }
 }
@@ -19,7 +19,7 @@ test('the index groups every general setting under its area', async ({ page }) =
   // Layout is the one group: Pages, Shortcuts, Rules and the branch "Panel setup", which holds the five areas of settings
   await expect(page.locator('#nav .idx-group')).toHaveCount(1);
   await expect(page.locator('#nav .idx-title')).toHaveText(['Layout']);
-  const subs = page.locator('#nav .idx-panel > .idx-kids > .idx-sub');
+  const subs = page.locator('#nav .idx-panel > .idx-kids > .idx-area');
   await expect(subs).toHaveCount(5);
   await expect(subs.locator(':scope > .idx-parent')).toHaveText([
     'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
@@ -42,8 +42,10 @@ test('Panel setup opens on click, with Widgets & data open and the other areas c
   // the widgets' settings show at once, and their addresses are unchanged
   await expect(page.locator('#nav a[data-slug="weather"]')).toBeVisible();
   await expect(page.locator('#nav a[data-slug="weather"]')).toHaveAttribute('href', '#s/data/weather');
+  // a row inside a branch reads like every other row, not like a group title (no capitals, no letter spacing)
+  await expect(page.locator('#nav a[data-slug="weather"] .nm')).toHaveCSS('text-transform', 'none');
   // the other four areas are rows that open on click
-  const device = page.locator('#nav .idx-sub[data-area="device"] > .idx-parent');
+  const device = page.locator('#nav .idx-area[data-area="device"] > .idx-parent');
   await expect(device).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#nav a[data-slug="night"]')).toBeHidden();
   await device.click();
@@ -56,7 +58,7 @@ test('Panel setup opens on click, with Widgets & data open and the other areas c
 test('a setting inside Panel setup opens its branches, and the filter opens them on a match', async ({ page }) => {
   await page.goto('/settings/#s/device/display');
   await expect(page.locator('#nav .idx-panel > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#nav .idx-sub[data-area="device"] > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#nav .idx-area[data-area="device"] > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#nav a[data-slug="display"]')).toHaveClass(/\bon\b/);
   await expect(page.locator('#crumb')).toContainText('Panel setup');
   await expect(page.locator('#crumb')).toContainText('Device');
@@ -65,7 +67,7 @@ test('a setting inside Panel setup opens its branches, and the filter opens them
   await expect(page.locator('#nav .idx-panel > .idx-parent')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#nav .idx-kids a:visible')).toHaveCount(1);
   await page.locator('#idxFilter').fill('connections');
-  await expect(page.locator('#nav .idx-sub[data-area="connections"] a:visible').first()).toBeVisible();
+  await expect(page.locator('#nav .idx-area[data-area="connections"] a:visible').first()).toBeVisible();
   await page.locator('#idxFilter').fill('zzzz');
   await expect(page.locator('#nav .idx-panel')).toBeHidden();
 });
@@ -192,7 +194,7 @@ test('a locale that has no translation for the new strings keeps the English one
     window.PhoneBoxI18n.applyDom();
     buildIndex();
   });
-  await expect(page.locator('#nav .idx-sub[data-area="device"] > .idx-parent')).toHaveText('Device');
+  await expect(page.locator('#nav .idx-area[data-area="device"] > .idx-parent')).toHaveText('Device');
   await expect(page.locator('#idxFilter')).toHaveAttribute('placeholder', 'Filter settings');
   await expect(page.locator('#nav')).not.toContainText('s.area.');
   await expect(page.locator('#nav')).not.toContainText('s.idx.');

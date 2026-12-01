@@ -477,7 +477,7 @@ html[dir="rtl"] .idx-caret { transform: scaleX(-1); }
 .idx-parent[aria-expanded="true"] .idx-caret, html[dir="rtl"] .idx-parent[aria-expanded="true"] .idx-caret { transform: rotate(90deg); }
 .idx-kids { margin: 2px 0 4px 14px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); }
 .idx-kids .idx-kids { margin-left: 8px; }
-.idx-sub > .idx-parent { font-size: 12.5px; }
+.idx-area > .idx-parent { font-size: 12.5px; }
 @media (pointer: coarse) { .idx-parent { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .idx-caret { transition: none; } }
 /* focus mode hides through a class, never the hidden attribute: loadInfo() already uses that attribute per system */
@@ -5333,7 +5333,7 @@ function panelBranch() {
     const rows = h('div', { class: 'idx-kids', id: 'idxArea-' + area.id, role: 'group', 'aria-label': t(area.key) });
     rows.dataset.area = area.id;
     for (const card of generalCards().filter((c) => c.dataset.area === area.id)) rows.append(indexRow('#s/' + area.id + '/' + card.dataset.slug, card.dataset.slug, cardTitle(card)));
-    const sub = h('div', { class: 'idx-branch idx-sub' }, branchHead(t(area.key), rows.id, () => { if (!subOpen.delete(area.id)) subOpen.add(area.id); redrawBranches(); }), rows);
+    const sub = h('div', { class: 'idx-branch idx-area' }, branchHead(t(area.key), rows.id, () => { if (!subOpen.delete(area.id)) subOpen.add(area.id); redrawBranches(); }), rows);
     sub.dataset.area = area.id;
     subs.append(sub);
   }
@@ -5415,7 +5415,7 @@ function markIndex({ reveal = true } = {}) {
   const inPanel = !r.legacy && r.area !== 'layout';
   if (inPanel && (!panelOpen || !subOpen.has(r.area))) { panelOpen = true; subOpen.add(r.area); redrawBranches(); }
   document.querySelectorAll('#idxList .idx-parent').forEach((b) => {
-    const sub = b.closest('.idx-sub');
+    const sub = b.closest('.idx-area');
     b.classList.toggle('has-current', inPanel && (!sub || sub.dataset.area === r.area));
   });
   const open = !r.legacy && r.area !== 'layout' ? r.slug : (r.legacy || 'pages');
@@ -5462,7 +5462,7 @@ function filterIndex(query) {
     const head = panel.querySelector(':scope > .idx-parent'), box = panel.querySelector(':scope > .idx-kids');
     const panelHit = !!needle && (head.textContent || '').toLowerCase().includes(needle);
     let anySub = false;
-    for (const sub of box.querySelectorAll(':scope > .idx-sub')) {
+    for (const sub of box.querySelectorAll(':scope > .idx-area')) {
       const subHead = sub.querySelector(':scope > .idx-parent'), rows = sub.querySelector(':scope > .idx-kids');
       const kids = [...rows.querySelectorAll('a')];
       if (panelHit || (!!needle && (subHead.textContent || '').toLowerCase().includes(needle))) for (const a of kids) a.hidden = a.classList.contains('idx-off');
