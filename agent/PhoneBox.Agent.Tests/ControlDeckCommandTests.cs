@@ -43,6 +43,18 @@ public sealed class ControlDeckCommandTests
         public void Dispose(){Deck.Dispose();Directory.Delete(_directory,true);}
     }
 
+    [Theory]
+    [InlineData("on",null,"")]
+    [InlineData("band",50,"5")]
+    [InlineData("reset",null,"")]
+    public async Task TheEqualizerNeedsItsWidgetOnAPage(string op,int? value,string id)
+    {
+        // no page holds an Equalizer widget: the phone cannot start the filter chain or move a band
+        using var f=new Fixture();
+        var r=await f.Act("equalizer",id,value,op);
+        Assert.False(r.Ok);
+        Assert.Contains("Equalizer widget",r.Error);
+    }
     [Fact]
     public async Task APowerPlanChosenOnThePhoneIsShownActiveAtOnce()
     {

@@ -113,6 +113,11 @@ public sealed partial class ControlDeck : BackgroundService
     internal static bool BrightnessShown(AgentConfig config) =>
         config.Widgets(enabledPagesOnly: true).Any(w => w.Type == "brightness");
 
+    /// <summary>Whether an enabled page holds an Equalizer widget: only then may the phone turn the equalizer on or move a
+    /// band, so removing or hiding the widget takes that control away. Turning it off is always allowed.</summary>
+    internal static bool EqualizerShown(AgentConfig config) =>
+        config.Widgets(enabledPagesOnly: true).Any(w => w.Type == "equalizer");
+
     /// <summary>Whether a phone's state request may start meters: read now, not from a config taken before an await, so a
     /// request in flight while "Show sound levels on Linux" is turned off starts nothing.</summary>
     private bool LevelsAllowed()
@@ -442,6 +447,7 @@ public sealed partial class ControlDeck : BackgroundService
                 case "lock": case "monitor-off":
                     ok = Shortcuts.Execute(new Shortcut { Cmd = "builtin:" + kind, Label = kind }, _log, _config.Get()) is null; break;
                 case "equalizer":
+                    if (op != "off" && !EqualizerShown(_config.Get())) return new(false, "Add the Equalizer widget to a page first");
                     // band: id is the band, value its gain in tenths of a dB; on/off/reset take no value
                     ok = op switch
                     {
@@ -834,7 +840,7 @@ public sealed partial class ControlDeck : BackgroundService
 
     /// <summary>Brings the equalizer back after an agent or sound-server restart when it was on (called once from Program).</summary>
     internal void RestoreEqualizer() =>
-        _ = Task.Run(() => { try { _equalizer.RestoreIfWanted(); } catch (Exception ex) { _log.LogDebug(ex, "Equalizer restore failed"); } });
+        _ = Task.Run(() => { try { if (EqualizerShown(_config.Get())) _equalizer.RestoreIfWanted(); } catch (Exception ex) { _log.LogDebug(ex, "Equalizer restore failed"); } });
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

@@ -203,3 +203,6 @@ the computer plays. It needs PipeWire with `pw-cli`, `pw-dump` and `pactl` (the 
 - Playing into another output later (a Bluetooth headset, say) is not equalized: the chain plays into the output it
   started with. Turn it off and on after changing the default output.
 - The phone only sends a band number and a gain; the agent runs no command the phone supplies.
+- Turning it on, moving a band and **Reset** work only while an Equalizer widget is on an enabled page, so removing
+  or hiding the widget takes the control away (turning it off always works), and a restart brings the equalizer back
+  only while the widget is on a page.
