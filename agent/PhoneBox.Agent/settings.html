@@ -459,37 +459,50 @@ nav a.on::before { color: var(--accent); }
 .ptab.on { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 38%, var(--line)); box-shadow: none; }
 .ptab.on .pt-num { color: var(--accent); font-weight: 700; }
 /* settings index: the whole list stays on screen while one setting is open */
-.layout { grid-template-columns: 288px minmax(0, 1fr); }
+.layout { grid-template-columns: 312px minmax(0, 1fr); }
 /* the index is taller than the window: it scrolls inside its column, so opening a setting keeps the list where it was */
 /* the column starts under the sticky header and ends at the window's bottom edge; --hdr-h is the header's measured
    height, so a taller header on a touch screen pushes the list down instead of covering it */
+/* typography and spacing of the index: title = area name, subtitle = a setting, description = its state */
+#nav {
+  --idx-t-size: 13px; --idx-t-weight: 800; --idx-t-ls: .1em; --idx-t-color: var(--text);
+  --idx-t-bg: color-mix(in srgb, var(--text) 7%, var(--bg)); --idx-t-bar: var(--accent);
+  --idx-i-font: "DejaVu Sans", "Segoe UI", system-ui, sans-serif; --idx-i-size: 14px; --idx-i-weight: 400;
+  --idx-i-color: color-mix(in srgb, var(--text) 88%, var(--bg)); --idx-i-indent: 6px;
+  --idx-d-size: 12px; --idx-d-weight: 400;
+  --idx-gap-items: 4px; --idx-gap-title: 6px; --idx-gap-groups: 20px; --idx-gap-filter: 16px; --idx-gap-name: 12px; --idx-pad-y: 4px;
+}
 #nav { position: sticky; top: var(--hdr-h, 61px); align-self: start; max-height: calc(100vh - var(--hdr-h, 61px) - 24px); overflow-y: auto; overscroll-behavior: contain; }
-.idx-filter { position: relative; margin-bottom: 12px; }
+.idx-filter { position: relative; margin-bottom: var(--idx-gap-filter); }
 .idx-filter input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; padding-inline-start: 30px; font-size: 13px; }
 .idx-filter input:focus { border-color: var(--accent); }
 .idx-filter .ico { position: absolute; inset-inline-start: 9px; top: 8px; width: 14px; height: 14px; color: var(--muted); }
-.idx-group { margin-bottom: 12px; }
+.idx-group { margin-bottom: var(--idx-gap-groups); }
 .idx-title, .idx-sub { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px;
-  border: 0; border-radius: 8px; background: transparent; text-align: start; font: inherit; font-size: 11px; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 4px 10px; cursor: pointer; }
-.idx-title:hover:not(:disabled), .idx-sub:hover:not(:disabled) { background: var(--panel-2); color: var(--text); }
+  border: 0; border-radius: 8px; text-align: start; font: inherit; font-size: var(--idx-t-size); letter-spacing: var(--idx-t-ls);
+  text-transform: uppercase; color: var(--idx-t-color); font-weight: var(--idx-t-weight); padding: 4px 10px; cursor: pointer;
+  background: var(--idx-t-bg); box-shadow: inset 3px 0 0 var(--idx-t-bar); }
+[dir="rtl"] .idx-title, [dir="rtl"] .idx-sub { box-shadow: inset -3px 0 0 var(--idx-t-bar); }
+.idx-title:hover:not(:disabled), .idx-sub:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 12%, var(--bg)); }
 .idx-title:disabled, .idx-sub:disabled { cursor: default; opacity: 1; }
 @media (pointer: coarse) { .idx-title, .idx-sub { min-height: 44px; } }
 .idx-title::after, .idx-sub::after { content: ''; width: 6px; height: 6px; margin-inline-end: 3px; flex: none;
   border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
 .idx-title[aria-expanded="false"]::after, .idx-sub[aria-expanded="false"]::after { transform: rotate(-45deg); }
 [dir="rtl"] .idx-title[aria-expanded="false"]::after, [dir="rtl"] .idx-sub[aria-expanded="false"]::after { transform: rotate(135deg); }
+.idx-links { display: flex; flex-direction: column; gap: var(--idx-gap-items); margin-top: var(--idx-gap-title); }
 .idx-links[hidden] { display: none; }
-.idx-group a { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 13px; }
+.idx-group a, .idx-rest a { display: flex; align-items: center; gap: var(--idx-gap-name); font-family: var(--idx-i-font); font-size: var(--idx-i-size);
+  font-weight: var(--idx-i-weight); color: var(--idx-i-color); padding: var(--idx-pad-y) 10px; padding-inline-start: calc(10px + var(--idx-i-indent)); }
 .idx-group a .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.idx-group a .st { flex: none; font-size: 11px; color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idx-group a .st { flex: none; font-family: "Segoe UI", system-ui, sans-serif; font-size: var(--idx-d-size); font-weight: var(--idx-d-weight); color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .idx-group a[hidden], .idx-group[hidden], .idx-rest[hidden], .idx-rest a[hidden] { display: none; }
 /* focus mode hides through a class, never the hidden attribute: loadInfo() already uses that attribute per system */
 .card.solo-off { display: none; }
 /* the breadcrumb names the area and the setting, so the section's own title and intro would only repeat it */
 body.solo #general > h2, body.solo #general > .lead { display: none; }
-.idx-rest { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-.idx-rest a { display: flex; padding: 5px 10px; font-size: 13px; border-radius: 8px; color: var(--text); text-decoration: none; }
+.idx-rest { margin-top: calc(var(--idx-gap-groups) + 2px); padding-top: var(--idx-gap-groups); border-top: 1px solid var(--line); }
+.idx-rest a { border-radius: 8px; text-decoration: none; }
 .idx-rest a:hover { background: var(--panel-2); }
 .idx-rest a.on { background: color-mix(in srgb, var(--accent) 13%, var(--panel)); font-weight: 650; }
 #idxEmpty { color: var(--muted); font-size: 12.5px; padding: 2px 10px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
