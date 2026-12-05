@@ -16296,6 +16296,10 @@
     STRINGS[lang] = Object.assign(STRINGS[lang] || {}, strings, { 's.slack.title': 'Slack', 'w.slack.title': 'Slack' });
     if (desc) CATALOG[lang] = { ...CATALOG[lang], Slack: 'Slack', [SLACK_DESC]: desc, [SLACK_TEXT]: text, [SLACK_TOAST]: toast };
   }
+  // Product and protocol names keep the same text in every language, like Slack above.
+  for (const { code } of LANGUAGES) {
+    STRINGS[code] = Object.assign(STRINGS[code] || {}, { 's.mqtt.title': 'MQTT', 's.cd.title': 'Control Deck' });
+  }
   const reminderKeys = ['s.battery.reminders', 's.battery.reminderAutoDismiss',
     'battery.reminder.plug', 'battery.reminder.unplug', 'battery.reminder.snooze', 'battery.reminder.mute'];
   const batteryReminders = {
