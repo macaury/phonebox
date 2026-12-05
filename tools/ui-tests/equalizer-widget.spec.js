@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 // The Equalizer widget (Linux with PipeWire): ten faders and an on/off button over the agent's
 // /api/controls/command/equalizer. Elsewhere the agent says it is unavailable and the widget shows that. Like the other
 // widgets that control the computer, the phone may change it only with the widget's "control" option ticked.
-async function show(page, os, { control = true, language = 'en' } = {}) {
-  await page.addInitScript((os) => { window.__demoOs = os; }, os);
+async function show(page, os, { control = true, language = 'en', on = false } = {}) {
+  await page.addInitScript(([os, on]) => { window.__demoOs = os; window.__demoEqOn = on; }, [os, on]);
   await page.goto('/panel/style.css');
   await page.evaluate(([control, language]) => {
     localStorage.clear();
@@ -62,6 +62,15 @@ test('without the control option the phone cannot turn it on or change it, and t
   }
   expect((await state(page)).enabled).toBe(false);
   expect((await command(page, 'op=off')).ok).toBe(true); // turning it off is always allowed
+});
+
+test('a read-only equalizer that is turned off from the phone cannot be turned back on', async ({ page }) => {
+  await show(page, 'linux', { control: false, on: true });
+  const off = page.getByRole('button', { name: 'Turn off', exact: true });
+  await expect(off).toBeEnabled();
+  await off.click();
+  await expect(page.getByRole('button', { name: 'Turn on', exact: true })).toBeDisabled();
+  expect((await state(page)).enabled).toBe(false);
 });
 
 test('the agent keeps a band in half-dB steps, a midpoint going to the even step', async ({ page }) => {

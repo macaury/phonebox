@@ -45,7 +45,14 @@ public sealed class EqualizerTests : IDisposable
         // the same pid with another start time is another process that took the number
         public bool IsOurs(int pid, string config, long? startTime) => SinkUp && pid == SpawnedPid && (startTime is null || startTime == Start);
         public long? StartTime(int pid) => pid == SpawnedPid ? Start : null;
-        public void Kill(int pid) { Calls.Add("kill " + pid); SinkUp = false; }
+        /// <summary>How long a killed chain keeps going before it is gone, like a real process asked to stop.</summary>
+        public int LingerMs;
+        public void Kill(int pid)
+        {
+            Calls.Add("kill " + pid);
+            if (LingerMs == 0) SinkUp = false;
+            else Task.Delay(LingerMs).ContinueWith(_ => SinkUp = false);
+        }
     }
 
     // the periodic look at the sound server runs at once here, so State() answers from a fresh look like before
@@ -240,6 +247,18 @@ public sealed class EqualizerTests : IDisposable
         Assert.Equal("alsa_output.speakers", system.DefaultSink); // never made the default
         Assert.False(eq.State().Enabled);
         Assert.False(JsonDocument.Parse(File.ReadAllText(Path.Combine(_dir, "equalizer.json"))).RootElement.GetProperty("Enabled").GetBoolean());
+    }
+
+    [Fact]
+    public void TurningOffWaitsForTheChainToGoSoTurningOnStartsANewOne()
+    {
+        var system = new FakeSystem { LingerMs = 300 };
+        var eq = Make(system);
+        Assert.True(eq.Enable());
+        Assert.True(eq.Disable());
+        Assert.False(system.SinkUp, "turned off while the old chain was still there");
+        Assert.True(eq.Enable());
+        Assert.Equal(2, system.Calls.Count(c => c.StartsWith("spawn ")));
     }
 
     [Fact]

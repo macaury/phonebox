@@ -56,12 +56,14 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
             if (process is null) return null;
             var id = process.Id;
             _children[id] = process; // before the exit handler can look for it
-            process.EnableRaisingEvents = true;
-            process.Exited += (_, _) => { if (_children.TryRemove(id, out var done)) done.Dispose(); };
             // nobody reads these pipes: the sound server's chatter must not fill them and stall it
             process.OutputDataReceived += static (_, _) => { };
             process.ErrorDataReceived += static (_, _) => { };
             process.BeginOutputReadLine(); process.BeginErrorReadLine();
+            // the handler is there before the events are on, and the pipes are set up before it can dispose the process
+            process.Exited += (_, _) => Release(id);
+            process.EnableRaisingEvents = true;
+            if (process.HasExited) Release(id); // it may have exited before the events were on
             return id;
         }
         catch
@@ -71,6 +73,8 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
             return null;
         }
     }
+
+    private void Release(int id) { if (_children.TryRemove(id, out var done)) done.Dispose(); }
 
     public bool IsOurs(int pid, string configPath, long? startTime)
     {
@@ -139,6 +143,7 @@ public sealed class AudioEqualizer
     private const int CheckEveryMs = 4000;
     /// <summary>How long a start may take in all: one deadline for every look at the sound server, not one per look.</summary>
     private const int StartupMs = 3000;
+    private const int StopWaitMs = 2000;
 
     private readonly IEqualizerSystem _system;
     private readonly string _dir;
@@ -307,7 +312,7 @@ public sealed class AudioEqualizer
                 if (_system.Run("pactl", "set-default-sink", previous) is null && SinkExists(previous)) return false;
                 _saved.PreviousOutput = null;
             }
-            if (_saved.Pid is { } pid && _system.IsOurs(pid, ConfigPath, _saved.PidStart)) _system.Kill(pid);
+            if (_saved.Pid is { } pid && _system.IsOurs(pid, ConfigPath, _saved.PidStart)) Stop(pid, _saved.PidStart);
             _saved.Enabled = false; _saved.Pid = null; _saved.PidStart = null; _nodeId = null; Persist();
             Publish(false);
             return true;
@@ -355,7 +360,7 @@ public sealed class AudioEqualizer
         try { Directory.CreateDirectory(_dir); AppPaths.WriteAllTextPrivate(ConfigPath, BuildConfig(_saved.Gains, _saved.PreviousOutput)); }
         catch { return false; }
         // an old process of ours that is still alive but has no sink (a crashed chain) is replaced
-        if (_saved.Pid is { } old && _system.IsOurs(old, ConfigPath, _saved.PidStart)) _system.Kill(old);
+        if (_saved.Pid is { } old && _system.IsOurs(old, ConfigPath, _saved.PidStart)) Stop(old, _saved.PidStart);
         _saved.Pid = _system.Spawn("pipewire", "-c", ConfigPath);
         _saved.PidStart = null;
         if (_saved.Pid is not { } pid) return false;
@@ -370,10 +375,19 @@ public sealed class AudioEqualizer
         return Abandon(pid);
     }
 
+    /// <summary>Kills a chain of ours and waits, for a moment, until it is gone: killing only asks it to stop, and while it
+    /// is still going its sink can be found, so a turn on right after a turn off would take it for a running chain.</summary>
+    private void Stop(int pid, long? start)
+    {
+        _system.Kill(pid);
+        var clock = Stopwatch.StartNew();
+        while (clock.ElapsedMilliseconds < StopWaitMs && _system.IsOurs(pid, ConfigPath, start)) Thread.Sleep(25);
+    }
+
     /// <summary>A chain that did not come up in time, or whose request was cancelled, is not left running half way.</summary>
     private bool Abandon(int pid)
     {
-        _system.Kill(pid);
+        Stop(pid, _saved.PidStart);
         _saved.Pid = null; _saved.PidStart = null; _nodeId = null; Persist();
         return false;
     }

@@ -43,9 +43,10 @@ export async function deckCommand(kind, values = {}) {
 }
 // the Plex page-gate messages are translated on every path, also when a deck control (a playlist) is refused
 const fail = error => toast(plexText(error?.message) || tp('The computer did not answer'), 'err');
-const button = (label, click, name = label) => {
+// `locked` says whether the button must stay disabled once its request has settled (read then, not when it was pressed)
+const button = (label, click, name = label, locked = () => false) => {
   const b = h('button', 'deck-button', label); b.type = 'button'; b.setAttribute('aria-label', name);
-  b.onclick = async () => { haptic(); b.disabled = true; try { await click(); } catch (e) { fail(e); } finally { b.disabled = false; } };
+  b.onclick = async () => { haptic(); b.disabled = true; try { await click(); } catch (e) { fail(e); } finally { b.disabled = locked(); } };
   return b;
 };
 const selectedPlayer = (data, options) => {
@@ -748,7 +749,8 @@ function equalizerView(box, options) {
   let enabled = false;
   // like the other widgets that control the computer, the phone may only change it when the widget's option allows it
   const allowed = options?.control === true;
-  const power = button('', () => deckCommand('equalizer', { op: enabled ? 'off' : 'on' }));
+  // a widget that may not control the equalizer can turn it off, but then cannot turn it back on
+  const power = button('', () => deckCommand('equalizer', { op: enabled ? 'off' : 'on' }), undefined, () => !enabled && !allowed);
   const reset = button(tp('Reset'), () => deckCommand('equalizer', { op: 'reset' }));
   // turning it off always works, so a widget that may not control it can still turn it off
   reset.disabled = !allowed;

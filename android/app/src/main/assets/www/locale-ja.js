@@ -1251,7 +1251,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "イコライザー",
-      "Allow turning the equalizer on and changing it from the phone": "スマートフォンからイコライザーのオン／オフと調整を許可する",
+      "Allow turning the equalizer on and changing it from the phone": "スマートフォンからイコライザーをオンにして調整することを許可する",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "このコンピューターで再生されるすべての音に使える10バンドのイコライザー（PipeWire搭載のLinux）。",
       "Swap": "スワップ",
       "Swap used": "スワップ使用量",
