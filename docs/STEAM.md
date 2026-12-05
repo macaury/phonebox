@@ -10,7 +10,7 @@ fetches Steam data and avatar images; the phone never receives your API key or c
    If Steam asks for a domain, enter `localhost` for this local integration.
 2. Add a **Steam friends** widget to an enabled page. Add **Steam friend activity** too if you want a feed of presence
    changes. A profile URL can only be saved after Steam is enabled and one of these widgets is on an enabled page.
-3. In PhoneBox settings, open **General › Steam**. Turn on **Connect Steam**, enter the key, and enter either your
+3. In PhoneBox settings, open **Connections › Steam**. Turn on **Connect Steam**, enter the key, and enter either your
    SteamID64 or the URL of your Steam profile. Steam profile links using a custom name (for example
    `https://steamcommunity.com/id/your-name`) are resolved when you save; only the SteamID64 is stored.
 4. Set your Steam **Friend List** privacy to **Public**. Set **Game details** to **Public** if you want game titles to

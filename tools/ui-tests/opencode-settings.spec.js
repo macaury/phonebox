@@ -12,7 +12,7 @@ const config = (opencode) => ({
 async function seed(page, cfg) {
   await page.goto('/panel/style.css');
   await page.evaluate((c) => localStorage.setItem('pb-demo-config', JSON.stringify(c)), cfg);
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
 }
 
 test('the page shows the saved OpenCode answers, and turning them off survives a save and a reload', async ({ page }) => {
@@ -46,6 +46,7 @@ test('a later save of an unrelated setting keeps the answers off', async ({ page
   await seed(page, config({ phoneApprovals: false }));
   await expect(page.locator('[data-bind="opencode.phoneApprovals"]')).not.toBeChecked();
 
+  await page.goto('/settings/#s/general/display'); // the unrelated setting lives in another card
   await page.locator('[data-bind="display.theme"]').selectOption('graphite');
   await page.locator('#save').click();
   await expect(page.locator('#toast')).toHaveText(/^Saved/);

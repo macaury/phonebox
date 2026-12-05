@@ -6,7 +6,7 @@ got (`3/7`) and what its last turn changed (`3 files · +127 −40`). The agent 
 and never asks WorkBuddy for anything, never opens
 `models.json`, and never sends anything back. The chat on the computer runs exactly as it does without PhoneBox.
 
-It is off by default. Two switches live under **Settings › General › WorkBuddy**: **Show WorkBuddy sessions**
+It is off by default. Two switches live under **Settings › AI agents › WorkBuddy**: **Show WorkBuddy sessions**
 turns the rows on, and **Show task progress and what the last turn changed** adds the progress and
 change summary. A separate **Show step and file names (they are read from your chat)** switch shares the running
 step's subject and the names of the files a turn changed; without it, only the counts go out. **Steps on the session
@@ -53,7 +53,7 @@ Permission prompts are a separate, opt-in feature: with **Ask on the phone** and
 phone** on, the phone can allow or deny them, and the installer adds a `PermissionRequest` hook to
 `~/.workbuddy/settings.json`. See [AI agent permission prompts](GUIDE.md#ai-agent-permission-prompts).
 
-**Always allow** is a further opt-in on top of those (Settings › General › WorkBuddy › *Offer Always allow on the
+**Always allow** is a further opt-in on top of those (Settings › AI agents › WorkBuddy › *Offer Always allow on the
 phone for requests that only read files on this computer*, off by default). With it on, the card of a request that
 only reads files here (never a web fetch or search, a command, a file write, an MCP tool or a question) offers a
 third button, which arms after

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('WorkBuddy session and phone approval sharing are off by default', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
   await expect(page.locator('#workbuddyHookBtn')).toBeVisible();
   await expect(page.locator('#workbuddyHookState')).toHaveText('Not installed');
   await expect(page.locator('[data-bind="workBuddy.sessions"]')).not.toBeChecked();
@@ -9,7 +9,7 @@ test('WorkBuddy session and phone approval sharing are off by default', async ({
 });
 
 test('the usage switch sits with the WorkBuddy options, off by default and translated', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
   const usage = page.locator('[data-bind="workBuddy.showUsage"]');
   await expect(usage).toBeVisible();
   await expect(usage).not.toBeChecked();

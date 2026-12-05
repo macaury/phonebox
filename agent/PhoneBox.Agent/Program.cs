@@ -405,7 +405,7 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
 
 app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg, HttpRequest req) =>
     Results.Json(new { status = upd.Status(!RequestGate.IsIosApp(req.Headers)), auto = cfg.Get().Updates.Auto, installed = UpdateService.CanUpdateAgent }));
-// Settings › General: install the phone app on a phone that does not have it yet (local only).
+// Settings › System › Phone connection: install the phone app on a phone that does not have it yet (local only).
 app.MapPost("/api/phone/install", async (UpdateService upd) =>
     await upd.InstallAppAsync() is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 // Settings › Phone connection › Wi-Fi ADB: pair with Wireless debugging and connect adb to it (local only, like the routes
@@ -778,18 +778,18 @@ app.MapGet("/api/ha/states", async (string? ids, HomeAssistant ha) =>
     Results.Json(await ha.StatesAsync((ids ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))));
 app.MapPost("/api/ha/toggle/{id}", async (string id, HomeAssistant ha) =>
     await ha.ToggleAsync(id) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
-// Settings › General › Ping & network: the connected adapters to pick from (local only, not on the Wi-Fi list)
+// Settings › Widgets & data › Ping & network: the connected adapters to pick from (local only, not on the Wi-Fi list)
 app.MapGet("/api/network/adapters", (ConfigStore cfg) => Results.Json(SystemMonitor.Adapters(cfg.Get().Ping.Adapters)));
 
 // Settings › widget › Home Assistant entities: the picker's list (local only, not on the Wi-Fi allow-list)
 app.MapGet("/api/ha/entities", async (HomeAssistant ha) => Results.Json(await ha.ListEntitiesAsync()));
 // Settings › widget › Home Assistant dashboard: the dashboards and views to pick from (local only, like the entities)
 app.MapGet("/api/ha/dashboards", async (HomeAssistant ha) => Results.Json(await ha.ListDashboardsAsync()));
-// Settings › General › Home Assistant › Test (local only)
+// Settings › Connections › Home Assistant › Test (local only)
 app.MapPost("/api/ha/test", async (HomeAssistantConfig body) =>
     Results.Json(new { result = await HomeAssistant.TestAsync(body.Url ?? "", body.Token ?? "") }));
 
-// MQTT (Settings › General › MQTT): the connection's state, and a one-off test with the settings on the page. Both are
+// MQTT (Settings › Connections › MQTT): the connection's state, and a one-off test with the settings on the page. Both are
 // local only (not on the Wi-Fi allow-list in Lan.cs): no phone widget reads the state yet. Neither answers with the broker's
 // address, the user name, the password or an error's text, only a fixed kind of error.
 app.MapGet("/api/mqtt/status", (MqttConnection mqtt) => Results.Json(mqtt.Status));
@@ -829,7 +829,7 @@ app.MapPost("/api/octoprint/test", async (OctoPrintPrinter body, ConfigStore cfg
 app.MapPost("/api/mqtt/test", async (MqttConfig body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await MqttConnection.TestAsync(MqttConfig.ForTest(body, cfg.Get().Mqtt), ct)));
 
-// Settings › General › Photo frame › Immich › Load albums (local only: not on the Wi-Fi allow-list). The key in the body
+// Settings › Widgets & data › Photo frame › Immich › Load albums (local only: not on the Wi-Fi allow-list). The key in the body
 // is used for this request only; the saved one stands in when the address is unchanged and the field was left empty.
 app.MapPost("/api/immich/albums", async (ImmichAlbumsRequest body, PhotoFrame photos, CancellationToken ct) =>
 {
@@ -871,7 +871,7 @@ app.MapGet("/api/obs", (ObsMonitor obs, ConfigStore cfg) => Results.Json(new
 }));
 app.MapPost("/api/obs/{action}", async (string action, string? scene, ObsMonitor obs) =>
     await obs.ActAsync(action, scene) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
-// Settings › General › OBS › Test (local only: deliberately not under /api/obs, which the phone may reach over Wi-Fi)
+// Settings › Connections › OBS › Test (local only: deliberately not under /api/obs, which the phone may reach over Wi-Fi)
 app.MapPost("/api/obs-test", async (ObsConfig body) => Results.Json(new { result = await ObsMonitor.TestAsync(body.Url, body.Password) }));
 
 // Discord (widget): voice channel, mute / deafen, joinable voice channels, notifications; buttons only if a widget allows control.
@@ -896,7 +896,7 @@ app.MapGet("/api/discord", (DiscordMonitor dc, ConfigStore cfg) => Results.Json(
 app.MapGet("/api/discord/share", (bool? apps, DiscordMonitor dc) => Results.Json(dc.Share(apps == true)));
 app.MapPost("/api/discord/share/{action}", async (string action, int? pid, DiscordMonitor dc) =>
     await dc.ShareActAsync(action, pid) is { } e ? Results.BadRequest(new { error = e.Error, code = e.Code }) : Results.Ok(new { ok = true }));
-// Chat (read-only, Settings › General › Discord › chat, off by default): the chosen channel's last messages, the servers
+// Chat (read-only, Settings › Connections › Discord › chat, off by default): the chosen channel's last messages, the servers
 // or, for the phone's channel picker (?picker=true), no messages but the text channels of ?guild=. Only while the setting
 // is on and a Discord widget is on an enabled page; message text comes from memory only.
 app.MapGet("/api/discord/chat", async (string? guild, bool? picker, bool? peek, DiscordMonitor dc, CancellationToken ct) =>

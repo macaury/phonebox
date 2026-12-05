@@ -460,7 +460,7 @@ public sealed class UpdateConfig
 
 public sealed class ClaudeConfig
 {
-    /// <summary>Show AI coding-agent permission prompts on the phone (needs an agent hook, see Settings › General).</summary>
+    /// <summary>Show AI coding-agent permission prompts on the phone (needs an agent hook, see Settings › AI agents).</summary>
     public bool PhoneApprovals { get; set; } = true;
     /// <summary>How long the phone may take before the coding agent asks in its normal UI instead.</summary>
     public int TimeoutSec { get; set; } = 90;
@@ -526,7 +526,7 @@ public sealed class CursorConfig
     /// Remote - WSL). A stopped distro is never started for it (off by default).</summary>
     public bool WatchWsl { get; set; }
     /// <summary>Show the commands and MCP tool calls the Cursor agent is about to run on the phone, with Allow / Deny
-    /// (needs the Cursor hook, see Settings › General). Cursor's hook runs before every command, also the ones it would
+    /// (needs the Cursor hook, see Settings › AI agents). Cursor's hook runs before every command, also the ones it would
     /// run by itself, and waits for the phone while one is connected, so this stays off until you turn it on.</summary>
     public bool PhoneApprovals { get; set; }
 }
@@ -546,7 +546,7 @@ public sealed class PiConfig
     /// stays off the phone until you turn it on, like Antigravity's.</summary>
     public bool ShareSessionTitles { get; set; }
     /// <summary>Show the Pi tool calls that change something on this computer on the phone, with Allow / Deny (needs
-    /// the Pi hook, see Settings › General). No answer leaves the call alone, so this only ever adds a way to stop one
+    /// the Pi hook, see Settings › AI agents). No answer leaves the call alone, so this only ever adds a way to stop one
     /// (off by default).</summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool PhoneApprovals { get; set; }
@@ -654,7 +654,7 @@ public enum WorkBuddyProgressDetail
 
 public sealed class OpenCodeConfig
 {
-    /// <summary>Show OpenCode permission prompts on the phone. Off until Settings › General turns it on: letting the
+    /// <summary>Show OpenCode permission prompts on the phone. Off until Settings › AI agents turns it on: letting the
     /// phone approve commands is opt-in, like Claude Code's hook install.</summary>
     public bool PhoneApprovals { get; set; }
     /// <summary>Show recent OpenCode sessions on the AI sessions widget (off by default, like Cursor's).</summary>
@@ -729,7 +729,7 @@ public sealed class PageConfig
 }
 
 /// <summary>
-/// A dimmed photo behind one page's widgets, from the Photo frame's folder (Settings › General › Photo frame).
+/// A dimmed photo behind one page's widgets, from the Photo frame's folder (Settings › Widgets & data › Photo frame).
 /// Only what the panel draws goes to the phone: whether it is on and how dark; the folder stays on this computer.
 /// </summary>
 public sealed class PhotoBgConfig

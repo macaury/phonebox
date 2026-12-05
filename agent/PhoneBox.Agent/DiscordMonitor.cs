@@ -204,7 +204,7 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
     private async Task RunConnection(DiscordConfig cfg, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(cfg.ClientId) || string.IsNullOrWhiteSpace(cfg.ClientSecret))
-            throw new Exception("Enter the application's client ID and secret (Settings › General › Discord)");
+            throw new Exception("Enter the application's client ID and secret (Settings › Connections › Discord)");
         await using var io = await OpenIpc(ct);
         _ipcProcess = IpcProcess(io);
         // handshake
@@ -787,12 +787,12 @@ public sealed partial class DiscordMonitor(ConfigStore config, ILogger<DiscordMo
     public async Task<string?> ActAsync(string action, string? channel)
     {
         if (!ControlAllowed(config.Get(), action))
-            return "controlling Discord is turned off in the widget's settings and in Settings › General › Discord";
+            return "controlling Discord is turned off in the widget's settings and in Settings › Connections › Discord";
         await _act.WaitAsync();
         try
         {
             // Checked again here: the widget's option or page may have been switched off while this press was queued.
-            if (!ControlAllowed(config.Get(), action)) return "controlling Discord is turned off in the widget's settings and in Settings › General › Discord";
+            if (!ControlAllowed(config.Get(), action)) return "controlling Discord is turned off in the widget's settings and in Settings › Connections › Discord";
             var s = _snap;
             if (!s.Connected) return "Discord is not connected";
             switch (action)

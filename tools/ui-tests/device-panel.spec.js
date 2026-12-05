@@ -63,7 +63,7 @@ test("the agent's home page wins over the cached one the app opened with (#1017)
 });
 
 test('Settings › Phones: a device home page lists its own pages, and empty follows the home page of all devices', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/phones');
   const card = page.locator('#phoneList .phone-row').first();
   await expect(card).toBeVisible();
   const select = card.locator('select');

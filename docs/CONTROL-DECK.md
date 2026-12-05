@@ -45,7 +45,7 @@ preview data and catalog entries do not replace those checks.
 ## Setup
 
 1. Open desktop settings and create any executable, folder, text or macro shortcuts in **Deck**.
-2. Open **General → Control Deck**, add bindings, choose a kind and enter the target described by the inline hint.
+2. Open **System → Control Deck**, add bindings, choose a kind and enter the target described by the inline hint.
    A binding ID identifies the control; executable paths, arguments and credentials are not sent to the phone.
 3. Use **List device, monitor and MIDI IDs** to identify actual hardware. Discovery of some DDC/CI displays can take
    several seconds; refresh the list after discovery finishes. Unsupported monitor brightness displays as unavailable.

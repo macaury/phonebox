@@ -26,7 +26,7 @@ public sealed class BambuPrinter
     public string? Fingerprint { get; set; }
 }
 
-/// <summary>Bambu Lab printers (Settings › General › Bambu Lab printers). Off by default.</summary>
+/// <summary>Bambu Lab printers (Settings › Connections › Bambu Lab printers). Off by default.</summary>
 public sealed class BambuConfig
 {
     /// <summary>A handful is plenty for a desk; every printer is its own connection.</summary>

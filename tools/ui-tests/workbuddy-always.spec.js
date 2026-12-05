@@ -1,4 +1,4 @@
-// WorkBuddy's Allow always (#1220): the third button only while Settings › General › WorkBuddy › Allow always is on,
+// WorkBuddy's Allow always (#1220): the third button only while Settings › AI agents › WorkBuddy › Allow always is on,
 // and the settings page's list of what was remembered, with Forget and Forget all. The web demo answers like the agent
 // (ClaudeHook.DecideAsync, WorkBuddyAlways.ForSettings).
 const { test, expect } = require('@playwright/test');
@@ -45,7 +45,7 @@ test('a WorkBuddy card offers Always allow only while the switch is on', async (
 });
 
 test('the settings page lists what Allow always remembered, with Forget and Forget all', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
   await expect(page.locator('#workbuddyHookBtn')).toBeVisible();
   // the switch starts off, and the list is shown anyway so it can be cleared
   await expect(page.locator('[data-bind="workBuddy.alwaysAllow"]')).not.toBeChecked();

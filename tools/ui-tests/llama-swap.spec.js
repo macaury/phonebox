@@ -62,7 +62,7 @@ test('llama-swap goes offline and drops the in-flight display', async ({ page })
 test('llama-swap with no address says to set the address, not offline', async ({ page }) => {
   await open(page);
   await llamaswap(page, { connected: false, configured: false });
-  await expect(page.locator('.ls-list .empty')).toHaveText('Set the server address in Settings › General › llama-swap.');
+  await expect(page.locator('.ls-list .empty')).toHaveText('Set the server address in Settings › AI agents › llama-swap.');
 });
 
 test('llama-swap says loading during the first refresh and offline when the request fails', async ({ page }) => {

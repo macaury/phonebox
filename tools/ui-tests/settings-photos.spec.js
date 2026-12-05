@@ -1,4 +1,4 @@
-// Settings › General › Photo frame: the Immich album picker. Against the web demo; the album request is answered by a
+// Settings › Widgets & data › Photo frame: the Immich album picker. Against the web demo; the album request is answered by a
 // wrapper around the page's fetch (the demo already answers /api in the page), so nothing here needs an agent or an
 // Immich server.
 const { test, expect } = require('@playwright/test');
@@ -36,7 +36,7 @@ async function applyJson(page, photos) {
 }
 
 test('the album list follows the settings applied from JSON', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await expect(page.locator('#photosSource')).toBeVisible();
 
   await applyJson(page, immich(ALBUM_A, 'Family trip'));
@@ -52,7 +52,7 @@ test('the album list follows the settings applied from JSON', async ({ page }) =
 
 test('loading the albums gives up when the agent does not answer', async ({ page }) => {
   await page.clock.install();
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich('', ''));
   await answerAlbums(page, null);
   await expect(page.locator('#photosImmichLoad')).toBeVisible();
@@ -64,7 +64,7 @@ test('loading the albums gives up when the agent does not answer', async ({ page
 });
 
 test('a loaded album list shows the albums and keeps the chosen one', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich(ALBUM_B, 'Garden'));
   await answerAlbums(page, [{ id: ALBUM_A, name: 'Family trip', count: 128 }, { id: ALBUM_B, name: 'Garden', count: 42 }]);
   await page.locator('#photosImmichLoad').click();
@@ -97,7 +97,7 @@ async function holdAlbumRequests(page) {
 const answerRequest = (page, index, albums) => page.evaluate(([i, albums]) => window.__held[i](albums), [index, albums]);
 
 async function loadedAlbumsFrom(page) {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich(ALBUM_B, 'Garden'));
   await answerAlbums(page, LOADED);
   await page.locator('#photosImmichLoad').click();
@@ -134,7 +134,7 @@ test('the album list stays when Apply JSON brings the same server and another al
 });
 
 test('an answer that arrives after the address changed is dropped', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich(ALBUM_B, 'Garden'));
   await holdAlbumRequests(page);
   await page.locator('#photosImmichLoad').click();
@@ -145,7 +145,7 @@ test('an answer that arrives after the address changed is dropped', async ({ pag
 });
 
 test('only the newest load counts', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich(ALBUM_B, 'Garden'));
   await holdAlbumRequests(page);
   await page.locator('#photosImmichLoad').click();
@@ -166,7 +166,7 @@ test('the key is not written into the page markup', async ({ page }) => {
 
 test('a load that times out after the address changed leaves no Loading… text behind', async ({ page }) => {
   await page.clock.install();
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich('', ''));
   await answerAlbums(page, null); // the request never answers, and is rejected when it is aborted
   const state = page.locator('#photosImmichState');
@@ -179,7 +179,7 @@ test('a load that times out after the address changed leaves no Loading… text 
 
 test('an older request that times out does not change the status of a newer one', async ({ page }) => {
   await page.clock.install();
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/photos');
   await applyJson(page, immich('', ''));
   await holdAlbumRequests(page);
   const state = page.locator('#photosImmichState');

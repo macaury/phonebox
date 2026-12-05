@@ -9,7 +9,7 @@ const config = (antigravity) => ({
 async function seed(page, cfg) {
   await page.goto('/panel/style.css');
   await page.evaluate((c) => localStorage.setItem('pb-demo-config', JSON.stringify(c)), cfg);
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/antigravity');
 }
 
 test('Antigravity session switches save and survive reload', async ({ page }) => {

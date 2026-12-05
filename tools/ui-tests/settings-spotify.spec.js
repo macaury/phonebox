@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 // #914 / #933: the redirect address is shown before a Client ID exists, Connect keeps the section open after the save
 // it does and puts the sign-in link under its buttons, and the not-connected answer reads as a state here.
 async function openSpotify(page, state) {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/control');
   await page.evaluate((state) => {
     const inner = window.fetch;
     window.fetch = (url, opts) => {

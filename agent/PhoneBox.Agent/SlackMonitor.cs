@@ -202,7 +202,7 @@ public sealed class SlackMonitor : BackgroundService
         if (token != _token) Reset(token);
         if (token.Length == 0)
         {
-            _published = new(Empty("Paste your Slack user token in Settings › General › Slack."), token);
+            _published = new(Empty("Paste your Slack user token in Settings › Connections › Slack."), token);
             return;
         }
         if (!token.StartsWith("xoxp-", StringComparison.Ordinal))
@@ -528,7 +528,7 @@ public sealed class SlackMonitor : BackgroundService
         var code = Text(body?["error"]) is { Length: > 0 and <= 64 } c && c.All(ch => char.IsAsciiLetterLower(ch) || ch == '_') ? c : "unknown_error";
         if (code == "ratelimited") throw new SlackErrorException(RateLimitMessage, code, true);
         throw new SlackErrorException(SlackErrorException.IsAuth(code)
-            ? $"Slack refused the token ({code}). Paste a new user token in Settings › General › Slack."
+            ? $"Slack refused the token ({code}). Paste a new user token in Settings › Connections › Slack."
             : code == "missing_scope"
                 ? "The Slack app is missing a permission (missing_scope). Create it from the manifest in docs/SLACK.md and paste its new token."
                 : $"Slack returned an error ({code}). The agent will try again.", code);

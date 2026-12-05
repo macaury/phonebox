@@ -17,7 +17,7 @@ that changes the printer, so it cannot start, pause, stop or change a print.
 
 1. Find the printer's IP address: in its network settings on its screen, in your router, or in the address bar of
    Mainsail or Fluidd.
-2. In **Settings › General › Klipper printers**, press **Add a printer** and enter a **Name** (what the phone shows) and
+2. In **Settings › Connections › Klipper printers**, press **Add a printer** and enter a **Name** (what the phone shows) and
    the **IP address**. The **Port** is Moonraker's, 7125 unless you changed it; on the Snapmaker U1, 80 works as well.
 3. Press **Test**. It asks Moonraker once, with what is on the page (even before you save), and says Klipper's state
    and Moonraker's version, or what went wrong.
@@ -25,7 +25,7 @@ that changes the printer, so it cannot start, pause, stop or change a print.
 5. Add the **Klipper printer** widget to a page (**Web & data**). With **Printer name** empty it shows every printer;
    with a name, only that one. Its options also hide the file name or the temperatures.
 
-<p align="center"><img src="screenshots/klipper-settings.png" width="780" alt="The Klipper printers card in Settings › General with one printer and the answer of Test"></p>
+<p align="center"><img src="screenshots/klipper-settings.png" width="780" alt="The Klipper printers card in Settings › Connections with one printer and the answer of Test"></p>
 
 Up to four printers can be added. The printer has to be on your local network: a private IPv4 address (`10.x`,
 `172.16–31.x`, `192.168.x`), a link-local one, an IPv6 unique local one (`fd…`) or this computer. Any other address is

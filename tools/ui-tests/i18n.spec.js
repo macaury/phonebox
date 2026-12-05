@@ -371,6 +371,8 @@ test('Arabic settings wraps a long adb path and localizes the appearance default
   await page.locator('#langSel').selectOption('ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('#appearanceSettings output').first()).toHaveText('تلقائي');
+  await page.goto('/settings/#s/system/conn'); // the adb path is in the Phone connection card, a card of its own
+  await expect(page.locator('#adbFound')).toBeVisible();
   const fits = await page.locator('#adbFound').evaluate((hint) => {
     hint.textContent = 'C:\\platform-tools\\' + 'long-directory\\'.repeat(18) + 'adb.exe';
     return hint.scrollWidth <= hint.clientWidth &&
@@ -615,7 +617,7 @@ test('every llama-swap panel string is translated, not copied English, and keeps
     const I18n = window.PhoneBoxI18n;
     const keys = [
       'In flight', 'Today', 'Speed', 'Last request',
-      'Set the server address in Settings › General › llama-swap.',
+      'Set the server address in Settings › AI agents › llama-swap.',
       'llama-swap is offline.',
       '{a} in / {b} out',
     ];
@@ -643,12 +645,12 @@ test('every MQTT widget string is translated and not copied English', async ({ p
   const problems = await page.evaluate(() => {
     const I18n = window.PhoneBoxI18n;
     const catalog = [
-      "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.",
+      "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › Connections › MQTT.",
       'Keys of the pushed values to show, separated by commas (the keys of your MQTT subscriptions)',
-      'Actions to show, by their IDs, separated by commas (Settings › General › MQTT › Actions)',
+      'Actions to show, by their IDs, separated by commas (Settings › Connections › MQTT › Actions)',
       'Allow MQTT actions from the phone',
     ];
-    const panel = ['Last message', 'Turn on MQTT in Settings › General › MQTT.', 'Tap again to send', 'Send {value}', 'Could not send it',
+    const panel = ['Last message', 'Turn on MQTT in Settings › Connections › MQTT.', 'Tap again to send', 'Send {value}', 'Could not send it',
       // the agent's refusals by their code
       'This widget may not send this action.', 'MQTT is not connected.', 'The state of this toggle is not known yet.', 'Too many taps. Try again in a moment.', 'The broker did not take the message.'];
     return I18n.LANGUAGES.filter(({ code }) => code !== 'en').flatMap(({ code }) => {

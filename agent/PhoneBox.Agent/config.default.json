@@ -32,7 +32,7 @@
   "ping": { "host": "1.1.1.1", "adapters": [] },
   // Discord widget: talks to the Discord desktop app on this computer. Create an application at discord.com/developers/applications, add the redirect http://127.0.0.1, and enter its client ID and secret (see docs/DISCORD.md). "allowControl" lets shortcuts and custom widgets mute, deafen, leave and join without a Discord widget (off by default). screenShare (off by default) lets the phone start and stop screen shares; it asks Discord for the rpc.screenshare scopes, so Discord asks you to approve PhoneBox again
   "discord": { "enabled": false, "clientId": null, "clientSecret": null, "allowControl": false, "screenShare": false, "chat": false },
-  // Cursor agent chats on the AI sessions widget (off by default). Windows: "watchWsl" also reads the chats of projects opened over Remote - WSL, in the running distros (off by default). "phoneApprovals" sends the commands and MCP tool calls of the Cursor agent to the phone for Allow / Deny (needs the hook from Settings › General; off by default)
+  // Cursor agent chats on the AI sessions widget (off by default). Windows: "watchWsl" also reads the chats of projects opened over Remote - WSL, in the running distros (off by default). "phoneApprovals" sends the commands and MCP tool calls of the Cursor agent to the phone for Allow / Deny (needs the hook from Settings › AI agents › Cursor sessions; off by default)
   "cursor": { "sessions": false, "watchWsl": false, "phoneApprovals": false },
   // Pi agent sessions on the AI sessions widget (off by default); "shareSessionTitles" shows each session's Pi-written title
   "pi": { "sessions": false, "shareSessionTitles": false, "phoneApprovals": false },
@@ -42,15 +42,15 @@
   // Antigravity chats on the AI sessions widget (off by default)
   "antigravity": { "sessions": false, "shareSessionTitles": false },
   "vibe": { "sessions": false, "shareSessionTitles": false },
-  // Live Codex quotas read through the Codex CLI (off by default; Settings › General › AI quotas & CodexBar)
+  // Live Codex quotas read through the Codex CLI (off by default; Settings › AI agents › AI quotas & CodexBar)
   "codexBar": { "codexLiveQuota": false },
   // llama-swap (the local LLM router) stats on the phone: its address (empty = off) and the poll interval in seconds
   "llamaSwap": { "url": "", "refreshSeconds": 60 },
   // Corsair headsets, mice and keyboards on the Device batteries widget (Windows; off by default): the agent asks
-  // their USB receiver or cable for the battery level. Settings › General › Device batteries
+  // their USB receiver or cable for the battery level. Settings › Device › Device batteries
   "batteries": { "corsair": false },
   // OpenCode permission prompts on the phone: Allow (once or always) and Deny, read from OpenCode's
-  // background service on 127.0.0.1. Off by default: set "phoneApprovals": true (or Settings › General) to let
+  // background service on 127.0.0.1. Off by default: set "phoneApprovals": true (or Settings › AI agents) to let
   // the phone answer. "watchWsl" adds OpenCode inside running WSL distros, "shareSessionTitles" the session titles.
   "opencode": { "phoneApprovals": false, "sessions": false, "timeoutSec": 90, "alwaysCountdownSec": 10, "watchWsl": false, "shareSessionTitles": false },
   "stocks": [],
@@ -69,17 +69,17 @@
   // App console widget (Windows): keys and dial bindings per app, matched by the focused window's process name
   "console": { "profiles": [] },
   // Phone mic (Windows, off by default): the phone's microphone played into a virtual cable ("endpoint", e.g. VB-CABLE's CABLE Input),
-  // so apps pick the cable's other end as their microphone. Settings › General › Phone mic › Set up turns it on and fetches
+  // so apps pick the cable's other end as their microphone. Settings › Device › Phone mic › Set up turns it on and fetches
   // scrcpy-server 5.0.1 from GitHub if it is missing ("serverPath": null = the copy next to this file)
   "phoneMic": { "enabled": false, "source": "mic-camcorder", "endpoint": "CABLE Input", "latencyMs": 50, "maxBufferMs": 150, "gain": 1, "serverPath": null, "startMuted": false },
-  // Steam friends widget: enter your SteamID64 and a user Web API key in Settings › General (see docs/STEAM.md)
+  // Steam friends widget: enter your SteamID64 and a user Web API key in Settings › Connections › Steam (see docs/STEAM.md)
   "steam": { "enabled": false, "steamId": null, "apiKey": null },
-  // Slack widget: paste the user token (xoxp-) of your own Slack app in Settings › General (see docs/SLACK.md); write-only there
+  // Slack widget: paste the user token (xoxp-) of your own Slack app in Settings › Connections › Slack (see docs/SLACK.md); write-only there
   "slack": { "enabled": false, "token": null },
-  // Ollama quotas: paste an API key (ollama.com/settings/keys) in Settings › General › AI quotas & CodexBar, write-only there;
+  // Ollama quotas: paste an API key (ollama.com/settings/keys) in Settings › AI agents › AI quotas & CodexBar, write-only there;
   // without one the agent uses the OLLAMA_API_KEY environment variable
   "ollama": { "apiKey": null },
-  // MQTT broker (off by default; Settings › General › MQTT, see docs/MQTT.md). The agent connects, the phone never sees any of it.
+  // MQTT broker (off by default; Settings › Connections › MQTT, see docs/MQTT.md). The agent connects, the phone never sees any of it.
   // "transport" is "tcp" or "websocket" (then "webSocketPath"). A broker with its own certificate is trusted only through "caFile" or
   // "pinnedFingerprint" (SHA-256); there is no way to skip the check. "password" is write-only in Settings. "willRetain" stays off
   // unless you want the last will delivered to every device that subscribes (for most boards, right after it connects).
@@ -88,15 +88,15 @@
   // "actions": [ { "id": "door", "name": "Door", "kind": "button" | "toggle" | "slider", "topic": "home/door/set", "payload": "OPEN" } ]:
   // what an MQTT widget with "control" on may publish, by id; a toggle also has "payloadOff" and "stateKey", a slider "range" and
   // {value} in its payload. "askFirst" is on and "retain" off unless set; the phone never gets the topics or the payloads
-  // Klipper printers on the local network, read through Moonraker (off by default; Settings › General › Klipper printers,
+  // Klipper printers on the local network, read through Moonraker (off by default; Settings › Connections › Klipper printers,
   // see docs/KLIPPER.md). Each printer: "name", "host" (its IP address), "port" (7125) and "apiKey" (only when Moonraker
   // asks for one; write-only in Settings). The agent only reads the printers' state and never sends G-code.
   "klipper": { "enabled": false, "printers": [] },
-  // Bambu Lab printers on the local network (off by default; Settings › General › Bambu Lab printers, see docs/BAMBU.md).
+  // Bambu Lab printers on the local network (off by default; Settings › Connections › Bambu Lab printers, see docs/BAMBU.md).
   // Each printer: "name", "host" (its IP address), "serial", "accessCode" (the LAN access code, write-only in Settings) and
   // "fingerprint" (its certificate's SHA-256, filled in by Test). The agent only reads the printers' reports.
   "bambu": { "enabled": false, "printers": [] },
-  // OctoPrint printers on the local network (off by default; Settings › General › OctoPrint printers, see docs/OCTOPRINT.md).
+  // OctoPrint printers on the local network (off by default; Settings › Connections › OctoPrint printers, see docs/OCTOPRINT.md).
   // Each printer: "name", "host" (its IP address), "port" (80 on OctoPi, 5000 for a hand install) and "apiKey" (an
   // application key; write-only in Settings). The agent only reads the job and the temperatures and never sends a command.
   "octoPrint": { "enabled": false, "printers": [] },

@@ -20,7 +20,7 @@ public sealed class KlipperPrinter
     public string? ApiKey { get; set; }
 }
 
-/// <summary>Klipper printers (Settings › General › Klipper printers). Off by default.</summary>
+/// <summary>Klipper printers (Settings › Connections › Klipper printers). Off by default.</summary>
 public sealed class KlipperConfig
 {
     /// <summary>A handful is plenty for a desk; every printer is polled on its own.</summary>

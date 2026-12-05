@@ -9,7 +9,7 @@ async function seed(page, dirs, watchWsl = false) {
     pages: [],
     claude: { extraCredentialDirs: dirs, watchWsl },
   });
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
 }
 
 test('accounts can be added, edited and removed, and are saved as label and folder', async ({ page }) => {

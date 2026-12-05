@@ -10,6 +10,8 @@
   [robsonbaioco](https://github.com/robsonbaioco)).
 - Power controls widget: choose which of the sleep, restart and shutdown buttons it shows (part of #1308, request by
   [muditdua](https://github.com/muditdua)).
+- Settings: General now holds only how the panel looks (appearance, display, night mode, burn-in protection); every
+  other setting is in its group in the menu on the left. Old links still open the same setting.
 
 ## 0.10.13 — 2026-12-05
 

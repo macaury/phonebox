@@ -121,17 +121,17 @@ test('it speaks the panel language', async ({ page }) => {
 
 test('the widget follows the saved settings: off, and printers renamed', async ({ page }) => {
   await open(page, { ...config(big()), klipper: { enabled: false, printers: [{ name: 'Snapmaker U1', host: '192.168.1.50', port: 7125 }] } });
-  await expect(page.locator('.w-klipper .empty')).toHaveText('Turn on Klipper printers in Settings › General');
+  await expect(page.locator('.w-klipper .empty')).toHaveText('Turn on Klipper printers in Settings › Connections');
   await open(page, { ...config(big({ printer: 'Bench' })), klipper: { enabled: true, printers: [{ name: 'Bench', host: '192.168.1.50', port: 7125 }] } });
   await expect(page.locator('.w-klipper .kp-name')).toHaveText('Bench');
 });
 
-// Settings › General › Klipper printers: the API key is write-only, so the page offers to remove a saved one
+// Settings › Connections › Klipper printers: the API key is write-only, so the page offers to remove a saved one
 async function openSettings(page, printers) {
   await page.goto('/panel/style.css');
   await page.evaluate((k) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, pages: [], klipper: k })); },
     { enabled: true, printers });
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/connections/klipper');
 }
 
 test('Remove the saved key sends an empty key, and typing then clearing the field keeps it removed', async ({ page }) => {

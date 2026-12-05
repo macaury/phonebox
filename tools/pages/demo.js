@@ -229,7 +229,7 @@
     { tool: 'Write a file', detail: 'src/config/quota.json\n\n{ "weeklyCap": 10_000 }', description: 'Rewrite the quota config', project: 'docs-site', highRisk: true },
     { tool: 'Use context7 › resolve-library-id', detail: 'library: react-router', description: 'Look up the library id', project: 'blog-engine', highRisk: true },
     // WorkBuddy's card for a read-only tool: Always allow (remembered for the workspace + tool on the agent) only while
-    // Settings › General › WorkBuddy › Allow always is on, see wbAlways below
+    // Settings › AI agents › WorkBuddy › Allow always is on, see wbAlways below
     { tool: 'Read a file', detail: 'src/config/quota.json', description: '', project: 'phonebox-dev', cwd: '/Users/me/work/phonebox-dev', source: 'WorkBuddy', always: true },
   ];
   // like ClaudeHook.DecideAsync: a WorkBuddy card offers Always allow only with the switch on, and never for a question
@@ -996,7 +996,7 @@
     }
     // Settings › Klipper printers › Test: Moonraker's answer as a printer that is ready would give it (the demo asks nothing)
     if (path === '/api/klipper/test' && method === 'POST') return json({ ok: true, errorKind: null, klippyState: 'ready', version: 'v0.9.3' });
-    // Klipper printers: the agent's last read of each printer in Settings › General › Klipper printers, made up (never an
+    // Klipper printers: the agent's last read of each printer in Settings › Connections › Klipper printers, made up (never an
     // address or a key). The first printer is printing on four heads, the second has finished, any others are idle. A
     // layout saved without the section (an older demo, the UI tests) gets the two printers of the defaults.
     if (path === '/api/klipper') {
@@ -1147,7 +1147,7 @@
     if (path.startsWith('/api/discord/') && method === 'POST') {
       const dcCfg = await config();
       const a = path.slice(13);
-      if (!dcVoice(dcCfg, a)) return json({ error: "controlling Discord is turned off in the widget's settings and in Settings › General › Discord" }, 400);
+      if (!dcVoice(dcCfg, a)) return json({ error: "controlling Discord is turned off in the widget's settings and in Settings › Connections › Discord" }, 400);
       if (a === 'mute') dc.muted = !dc.muted; else if (a === 'deafen') dc.deaf = !dc.deaf; else if (a === 'inputmode') dc.ptt = !dc.ptt; else if (a === 'leave') dc.in = null; else if (a === 'join') dc.in = q.get('channel'); else return json({ error: 'unknown action' }, 400);
       return json({ ok: true });
     }

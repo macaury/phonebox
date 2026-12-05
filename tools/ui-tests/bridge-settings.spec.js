@@ -11,7 +11,7 @@ const config = (bridge) => ({
 async function open(page, cfg, os) {
   await page.goto('/panel/style.css');
   await page.evaluate((c) => localStorage.setItem('pb-demo-config', JSON.stringify(c)), cfg);
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/device/bridge');
   await page.evaluate(async (osName) => {
     const real = window.fetch;
     window.__bridgeCalls = [];
@@ -30,6 +30,9 @@ async function open(page, cfg, os) {
       return r;
     };
     await loadInfo();
+    // the page opened the card's address before the system was known, so it showed another card of the area: ask for
+    // the card again now that the system says it is here
+    route();
   }, os);
 }
 

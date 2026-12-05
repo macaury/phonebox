@@ -1,4 +1,4 @@
-// The Photo frame's Immich strings (Settings › General › Photo frame) exist in every language of the dictionary, and
+// The Photo frame's Immich strings (Settings › Widgets & data › Photo frame) exist in every language of the dictionary, and
 // the one that carries a number keeps its {n}. The panel falls back to English for a missing s.* key, so nothing else
 // would notice a language that was left out.
 const { test, expect } = require('@playwright/test');

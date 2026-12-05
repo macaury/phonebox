@@ -18,7 +18,7 @@ public sealed class MqttSubscription
 }
 
 /// <summary>
-/// One publish action (Settings › General › MQTT › Actions): the topic, the payloads, the QoS and the retain flag are set
+/// One publish action (Settings › Connections › MQTT › Actions): the topic, the payloads, the QoS and the retain flag are set
 /// here, on the computer. The phone sends only the action's id (and, for a slider, a number the agent checks), and only
 /// an MQTT widget that lists the action and has its control option on may send it (<see cref="MqttActions"/>).
 /// </summary>
@@ -50,7 +50,7 @@ public sealed class MqttAction
 }
 
 /// <summary>
-/// The MQTT broker the agent connects to (Settings › General › MQTT). Off by default. The agent holds the connection:
+/// The MQTT broker the agent connects to (Settings › Connections › MQTT). Off by default. The agent holds the connection:
 /// the phone never gets the broker's address, the user name, the password or any topic.
 /// </summary>
 public sealed class MqttConfig

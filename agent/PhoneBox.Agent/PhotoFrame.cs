@@ -10,7 +10,7 @@ namespace PhoneBox.Agent;
 public sealed record ImmichAlbumsRequest(string? Url, string? Key);
 
 /// <summary>
-/// Settings › General › Photo frame. The folder stays on this computer (a local path names the user); so do the Immich
+/// Settings › Widgets & data › Photo frame. The folder stays on this computer (a local path names the user); so do the Immich
 /// address and API key, which are only used by the agent and never go to the phone.
 /// </summary>
 public sealed class PhotoFrameConfig
@@ -268,10 +268,10 @@ public sealed partial class PhotoFrame(ConfigStore config, ILogger<PhotoFrame> l
     /// <summary>Folders too broad to show as a photo frame: a drive or file-system root, the home folder itself, system folders.</summary>
     internal static string? RefuseRoot(string root)
     {
-        if (string.IsNullOrWhiteSpace(root) || !System.IO.Path.IsPathFullyQualified(root)) return "Choose a full folder path in Settings › General";
+        if (string.IsNullOrWhiteSpace(root) || !System.IO.Path.IsPathFullyQualified(root)) return "Choose a full folder path in Settings › Widgets & data › Photo frame";
         string full;
         try { full = System.IO.Path.TrimEndingDirectorySeparator(System.IO.Path.GetFullPath(root)); }
-        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return "Choose a full folder path in Settings › General"; }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return "Choose a full folder path in Settings › Widgets & data › Photo frame"; }
         if (full.StartsWith(@"\\", StringComparison.Ordinal) || full.StartsWith("//", StringComparison.Ordinal)) return "Network paths aren't supported; use a folder on this computer";
         if (OperatingSystem.IsWindows())
             try { if (new DriveInfo(full).DriveType == DriveType.Network) return "Network drives aren't supported; use a folder on this computer"; }

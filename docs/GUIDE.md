@@ -24,7 +24,7 @@ Turn a phone into a touch control deck with application audio faders, microphone
 push-to-talk, audio profiles, media controls, soundboard, window and system controls, OBS, meeting shortcuts,
 development tasks, MIDI and OSC. Six new templates provide starting layouts; existing layouts are retained.
 
-Open **Settings → General → Control Deck** to define computer-side bindings and capture audio profiles. Add the
+Open **Settings → System → Control Deck** to define computer-side bindings and capture audio profiles. Add the
 matching widgets in Pages. Executable shortcuts and macros are configured in Shortcuts first; phone requests contain
 only configured IDs. PC audio listening and hold-to-confirm power buttons require separate desktop opt-ins.
 
@@ -33,7 +33,7 @@ Windows Core Audio on Windows and `pactl` on Linux (PulseAudio, or PipeWire thro
 Linux without `pactl`, the deck controls the system output's volume and mute and the media player, and those widgets
 say "only on Windows for now". Level meters work on Windows and, with `parec` (from the same package as `pactl`), on
 Linux for outputs and applications: there they are off until **Show sound levels on Linux** is turned on (Settings ›
-General › Control Deck), and they need PipeWire; under PulseAudio itself the levels stay at 0. The meters read in dB
+System › Control Deck), and they need PipeWire; under PulseAudio itself the levels stay at 0. The meters read in dB
 (−60 dBFS empty); a widget's *Level meter* option shows them as a bar (the default) or as a vertical column with a peak
 mark that holds the loudest level for 1.5 s.
 
@@ -86,7 +86,7 @@ returns to the home page when idle (each page can stay longer, or for good), can
 screen on (unless [power standby](#power-standby) is on).
 
 **AOD.** The **AOD** button in the page overview turns the night screen on now and keeps it: the clock, the date and
-one line of current weather for the place set in Settings › General › Weather (no line when there is no place or no
+one line of current weather for the place set in Settings › Widgets & data › Weather (no line when there is no place or no
 forecast). It uses the night brightness and the burn-in drift, ignores the night schedule and doesn't end by itself. A
 tap shows **Exit AOD** for a few seconds instead of bringing the page back, so a hand on the desk can't turn it off.
 Timers, permission prompts and notifications with `wake` still light the screen, and AOD comes back after them. It is
@@ -100,7 +100,7 @@ kept on the phone and survives a reload of the panel.
 |---|---|
 | **Time** | Clock (with status line and weather) · Analog clock (any time zone) · **Word clock** · World clocks · Calendar · **Next up** · Time progress (day / week / month / year) · Countdown · **Prayer times** (offline daily Islamic prayer times with live countdown) · Pomodoro · **Focus history** · Quick timer · Stopwatch · **Next alarm** (the phone's next alarm, the one in the status bar, with a countdown; tap to open it in the app that set it; phone app only) |
 | **Weather & sky** | Weather · Forecast (hourly / 7 days) · Sun & moon (daylight left, UV, moon phase) · **Moon** · Air quality (European AQI, PM2.5, PM10, O₃, NO₂) |
-| **Computer** | **Rules** (which hold, pause) · **Battery care** · On air (microphone / camera / OBS) · OBS Studio (live, recording, scenes) · **Dictation** (speak on the phone, typed on the PC; the app asks for the microphone on first use. With **Show a text field and keys**, type with the phone's keyboard too, with Enter, Backspace, Esc, Tab, the arrows and Ctrl / Alt / Shift for the next key) · **App console** (Windows: keys and a dial for the app in front, set per app in Settings › General; use the focused app's process name from Task Manager's Details tab; packaged Store apps can all show up as `ApplicationFrameHost` and terminal tabs as `WindowsTerminal`, so a profile for those names covers all of them) · **Steam library** (installed games with covers, most recently played first; starting a game only when the widget allows it) · Device batteries (headphones, mice, keyboards) · Docker / Podman (containers, start / stop) · Metric tile · Gauge · Chart · GPU details · Memory & disks · Top processes · Processes · Now playing · Radio · Volume · **Spectrum bars** (Windows, and Linux with Show sound levels on Linux (PipeWire): a live spectrum of what the PC is playing, like the classic LED bar visualizers) · Shortcut grid · Big button (optionally filled with the shortcut's uploaded picture) · **Command** (PowerShell / bash / zsh output, refreshed every N seconds) · **Trackpad** (control PC cursor, tap to click, hold to drag, scroll) |
+| **Computer** | **Rules** (which hold, pause) · **Battery care** · On air (microphone / camera / OBS) · OBS Studio (live, recording, scenes) · **Dictation** (speak on the phone, typed on the PC; the app asks for the microphone on first use. With **Show a text field and keys**, type with the phone's keyboard too, with Enter, Backspace, Esc, Tab, the arrows and Ctrl / Alt / Shift for the next key) · **App console** (Windows: keys and a dial for the app in front, set per app in Settings › Connections › App console; use the focused app's process name from Task Manager's Details tab; packaged Store apps can all show up as `ApplicationFrameHost` and terminal tabs as `WindowsTerminal`, so a profile for those names covers all of them) · **Steam library** (installed games with covers, most recently played first; starting a game only when the widget allows it) · Device batteries (headphones, mice, keyboards) · Docker / Podman (containers, start / stop) · Metric tile · Gauge · Chart · GPU details · Memory & disks · Top processes · Processes · Now playing · Radio · Volume · **Spectrum bars** (Windows, and Linux with Show sound levels on Linux (PipeWire): a live spectrum of what the PC is playing, like the classic LED bar visualizers) · Shortcut grid · Big button (optionally filled with the shortcut's uploaded picture) · **Command** (PowerShell / bash / zsh output, refreshed every N seconds) · **Trackpad** (control PC cursor, tap to click, hold to drag, scroll) |
 | **AI & code** | AI quotas · Quota ring · AI sessions (Claude Code, Codex, Cursor, OpenCode, Antigravity, Pi, Gentle Shell; side by side, or with its **Layout** option set to List, one per row with room for the whole title) · GitHub · **GitHub stars** (the star counts of public repositories you list, with the change since yesterday and over a week; see [below](#github-stars)) · **llama-swap** (a local LLM router's live state: loaded models, the requests in flight, today's tokens) |
 | **Personal** | **Agenda** (Google / Outlook / iCloud calendars) · Note (edit it from the phone) · Checklist (resets daily; ✎ in its header adds, renames and removes items from the phone, for every phone) · Counter · Breathe · Quote · Title · Phone battery · **Apps (this device)** (the apps installed on the phone or tablet that runs the panel, with search; tap one to open it; phone app only) · **Computers** (switch between paired computers) · **Photo frame** (a slideshow from a photo folder on the PC or an Immich album) |
 | **Web & data** | **Custom HTML** (your own widget, sandboxed, or a web page by its address on Android 7 or later) · **Home Assistant** (entities with their own name and icon, tap to switch) · **Home Assistant dashboard** (a dashboard as it is, see [HOME-ASSISTANT.md](HOME-ASSISTANT.md)) · **Pushed value** · **Notifications** (both fed by [webhooks](#webhooks)) · **MQTT** (the connection's state, the values of your subscriptions and, if you allow it, buttons, toggles and sliders for your actions; see [MQTT.md](MQTT.md#the-widget)) · **Bambu Lab printer** (the print's progress, the time left and when it will be done, the layer and the temperatures of your Bambu Lab printers; see [below](#bambu-lab-printers) and [BAMBU.md](BAMBU.md)) · **Klipper printer** (Klipper printers with Moonraker, such as the Snapmaker U1: the progress, the time left and when it will be done, the layer, each tool head's filament and the temperatures; see [below](#klipper-printers) and [KLIPPER.md](KLIPPER.md)) · **OctoPrint printer** (printers run by OctoPrint, such as OctoPi: the progress, the time left and when it will be done, the file and the temperatures; see [below](#octoprint-printers) and [OCTOPRINT.md](OCTOPRINT.md)) · **News feeds** (RSS and Atom feeds with categories, OPML/bulk import, and category filtering; with its "Open articles on the PC" option, a tap opens the article on the PC) · Hacker News · Exchange rates (ECB) · Crypto prices · Image / webcam · **Camera** (a live picture from an IP camera over RTSP, pulled by ffmpeg on the PC) |
@@ -117,7 +117,7 @@ position, so a browser video shows no timeline; on KDE Plasma, install the **Pla
 its time and length and seeks. A player that is playing stays shown, though, so a video already shown through Firefox's
 own player keeps showing no timeline; the add-on's player is picked when nothing playing was shown before.
 
-**Camera** shows an IP camera that streams over RTSP. Add it in **Settings › General › Cameras** with a name and its
+**Camera** shows an IP camera that streams over RTSP. Add it in **Settings › Widgets & data › Cameras** with a name and its
 RTSP address (`rtsp://user:password@192.168.1.20:554/…`; the camera's manual or app has the exact path), then pick it
 in the widget. The agent pulls the stream with [ffmpeg](https://ffmpeg.org), which you install: `winget install
 Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, your distribution's `ffmpeg` package on Linux. Restart
@@ -125,7 +125,7 @@ PhoneBox afterwards so it finds ffmpeg in PATH, or enter ffmpeg's full path in t
 a Camera widget for it is on the phone's screen, at 5 frames a second by default; pick 1 to 10 next to the camera (smoother costs more CPU on the PC and more data to the phone), and expect a short delay. Choose
 **UDP** for a camera that doesn't stream over TCP. At most 4 cameras play at the same time.
 
-**News feeds** displays headlines from your RSS and Atom feeds. Configure feeds in **Settings › General › News feeds** individually or use **Import feeds (OPML / bulk)** to load feeds from an OPML export file (from Feedly, Inoreader, NetNewsWire, etc.) or paste text lines in `Category | Name | URL` (or `Name | URL`) format. Feeds can be organized into categories, and individual News feeds widgets can filter headlines by category using the **Only this category** option, or by feed name using **Only this feed**. With **Open articles on the PC** enabled, tapping a headline opens it in your computer's default browser.
+**News feeds** displays headlines from your RSS and Atom feeds. Configure feeds in **Settings › Widgets & data › News feeds** individually or use **Import feeds (OPML / bulk)** to load feeds from an OPML export file (from Feedly, Inoreader, NetNewsWire, etc.) or paste text lines in `Category | Name | URL` (or `Name | URL`) format. Feeds can be organized into categories, and individual News feeds widgets can filter headlines by category using the **Only this category** option, or by feed name using **Only this feed**. With **Open articles on the PC** enabled, tapping a headline opens it in your computer's default browser.
 
 **Trackpad** turns a tile into a laptop-style touchpad for the computer with precision acceleration, tap to click, two fingers to right-click, hold to drag, and two-finger scrolling or an optional edge scrollbar. For safety, mouse control is turned off by default: check **Allow controlling the mouse from the phone** in the widget's settings on an enabled page. Supported on Windows (native input), Linux (with `xdotool` under X11; Wayland sessions block synthetic mouse input) and macOS (Quartz events; the agent needs the Accessibility permission, the same one that sends keys).
 
@@ -227,12 +227,12 @@ on a page rather than inside a stack.
 **CodexBar** is an optional source: install its `codexbar` CLI on the computer and the agent reads `usage --json`.
 The CodexBar template and quota widget can show every provider reported by the CLI, with configurable provider rotation.
 An optional cost overview shows the last 30 days of spend and tokens; it is off by default.
-Local Claude, Codex, Antigravity, Grok and Ollama sources keep refreshing when CodexBar is absent, fails, or reports stale data. General settings
+Local Claude, Codex, Antigravity, Grok and Ollama sources keep refreshing when CodexBar is absent, fails, or reports stale data. The settings in **AI quotas & CodexBar**
 provide defaults; a widget's own options override them, including an empty provider selection.
 Install a compatible CLI from [CodexBar](https://github.com/steipete/CodexBar) if available for your system.
 PhoneBox uses native local sources when no compatible CLI is installed.
 
-**Which providers show** is set once in **Settings › General › AI quotas & CodexBar › Tracked AI services** (all on by
+**Which providers show** is set once in **Settings › AI agents › AI quotas & CodexBar › Tracked AI services** (all on by
 default except Ollama, which needs an API key). A Clock status line, an AI quotas widget and a CodexBar widget follow it, including widgets added later and
 pages made from a template. To give one widget its own list, untick **Follow my AI providers** in its settings and pick
 the providers there.
@@ -250,7 +250,7 @@ not refresh the token, start `grok`, or send the token to the phone. The bar is 
 balance is shown in dollars only when the reply includes one. The included credits stay a percentage.
 
 **Ollama quotas** are off by default. Create an API key at [ollama.com/settings/keys](https://ollama.com/settings/keys),
-tick **Ollama** in **Settings › General › AI quotas & CodexBar** (or pick it in a widget) and paste the key in
+tick **Ollama** in **Settings › AI agents › AI quotas & CodexBar** (or pick it in a widget) and paste the key in
 **Ollama API key** below it. The key is write-only: the page never shows it again, and **Remove the saved key** clears
 it. Without a saved key PhoneBox uses the `OLLAMA_API_KEY` environment variable (on Windows, `setx OLLAMA_API_KEY
 "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself
@@ -262,7 +262,7 @@ when there is one. The key is never written to the log or sent to the phone. The
 has no quota and is not asked.
 
 **Codex live quotas** are off by default (normally PhoneBox reads Codex's local session logs without running `codex`).
-Turn on **Read live Codex quotas with the Codex CLI** in **Settings › General › AI quotas & CodexBar** to query
+Turn on **Read live Codex quotas with the Codex CLI** in **Settings › AI agents › AI quotas & CodexBar** to query
 account-wide limits through `codex app-server` even when no Codex session is active. It runs every few minutes while
 Codex is selected in the provider list and fresh CodexBar data is unavailable. A custom widget reading `/api/quotas`
 works without a built-in quota widget. On Windows the agent also looks for the CLI bundled with the Microsoft Store
@@ -357,7 +357,7 @@ program would.
 ### Klipper printers
 
 The **Klipper printer** widget reads printers that run Klipper with Moonraker (the API behind Mainsail and Fluidd), such
-as the Snapmaker U1. Enter each printer's IP address in **Settings › General › Klipper printers** (port 7125 unless you
+as the Snapmaker U1. Enter each printer's IP address in **Settings › Connections › Klipper printers** (port 7125 unless you
 changed it), press **Test**, then add the widget: the agent asks a printer only while a widget shows it, and only reads.
 An API key is needed only when Moonraker asks for one. At 3 × 2 or smaller the widget switches to a compact view. More
 in [KLIPPER.md](KLIPPER.md).
@@ -365,7 +365,7 @@ in [KLIPPER.md](KLIPPER.md).
 ### OctoPrint printers
 
 The **OctoPrint printer** widget reads printers run by OctoPrint, such as OctoPi on a Raspberry Pi. Enter each server's
-IP address and an API key from OctoPrint › Settings › Application Keys in **Settings › General › OctoPrint printers**
+IP address and an API key from OctoPrint › Settings › Application Keys in **Settings › Connections › OctoPrint printers**
 (port 80 on OctoPi, 5000 for a hand install), press **Test**, then add the widget: the agent asks a printer only while
 a widget shows it, and only reads. It draws the same card as the Klipper printer widget. More in
 [OCTOPRINT.md](OCTOPRINT.md).
@@ -373,7 +373,7 @@ a widget shows it, and only reads. It draws the same card as the Klipper printer
 ### Bambu Lab printers
 
 The **Bambu Lab printer** widget needs each printer's IP address, serial number and **LAN access code**, entered in
-**Settings › General › Bambu Lab printers**. The access code is an eight-character code on the printer's own screen, not
+**Settings › Connections › Bambu Lab printers**. The access code is an eight-character code on the printer's own screen, not
 your Bambu account password: on the X1, P1, H2 series and X2D under **Settings › Network** (or **WLAN**), on the A1 and
 A1 mini under **Settings › LAN Only Mode**, next to the IP address. Bambu Studio's **Device** tab shows it too for a
 printer in LAN mode. Press **Test** to pin the printer's certificate and again to check the code, then add the widget: the
@@ -411,13 +411,15 @@ Double-click the tray icon on Windows (or open <http://127.0.0.1:8765>):
 
 <p align="center"><img src="screenshots/settings-editor.png" width="900" alt="The layout editor"></p>
 
-The index on the left lists every setting once, grouped into **Layout**, **Widgets & data**, **Connections**, **Device**,
+The index on the left lists every setting once, grouped into **General**, **Layout**, **Widgets & data**, **Connections**, **Device**,
 **AI agents** and **System**. Opening one shows only that setting, under its area and name, so the list stays on screen
 instead of one page of every card in the section. **Filter settings** matches area names, setting names and the values they show,
 so typing `off` keeps every entry that says Off. An entry with one value to report states it on the right while it is
 closed, so you can see what is on and what was never set without opening anything. **All sections** at the bottom of the
-list still opens Webhooks, the whole General section and Advanced; a link such as
-`http://127.0.0.1:8765/settings/#s/device/night` opens one setting directly, and `#general` keeps working as before.
+list still opens Webhooks and Advanced. **General** holds how the panel looks (appearance, display, night mode and
+burn-in protection); `http://127.0.0.1:8765/settings/#general` opens it, and `#general` links keep working. A link
+such as `http://127.0.0.1:8765/settings/#s/<area>/<setting>`, for example `#s/general/night`, opens one setting
+directly. Older links such as `#s/device/night` still open the same setting.
 Select an area heading to collapse or expand its rows. The browser remembers which areas you close. Filtering shows
 matches inside those areas, and opening a setting by its link expands its area. Save still applies changes across every
 section.
@@ -454,24 +456,34 @@ section.
   *Takes a number from a Custom HTML page or a script* and give the lowest and highest number and the step. See
   [Numbers for a shortcut](#numbers-for-a-shortcut).
 - **Webhooks**: the webhook key, copy-paste examples, test buttons and the values pushed so far.
-- **General**: weather location search, the temperature unit (°C or °F) and the forecast model; calendars (ICS links from Google, Outlook or iCloud), Home Assistant, OBS, [MQTT](MQTT.md), [Bambu Lab printers](BAMBU.md), [Klipper printers](KLIPPER.md) and [OctoPrint printers](OCTOPRINT.md)
-  connections; night mode, with an optional flashlight icon on the night screen (the phone's flash, or a white screen when
-  it has none; a tap, the chosen 1, 5 or 15 minutes, or leaving the app turns it off); theme and accent colour, orientation (landscape, portrait or follow the phone; how a page looks upright is set in **Pages**), clock seconds,
-  vibration, the message when a session finishes and how long it stays (3 to 30 seconds, or until tapped), volume-key paging and the phone's sensors (brightness that follows the room, the night screen when the
-  room goes dark, wave to wake it); [OLED burn-in protection](#appearance); [page switching](#rules) (home page, countdown, back home after);
-  kiosk options (screen pinning, the panel as the phone's home screen so it starts after a reboot, keep the phone
+- **General**: how the panel looks: [appearance](#appearance), the display (theme and accent colour, orientation
+  (landscape, portrait or follow the phone; how a page looks upright is set in **Pages**), clock seconds, vibration, the
+  message when a session finishes and how long it stays (3 to 30 seconds, or until tapped), volume-key paging and the
+  phone's sensors: brightness that follows the room, the night screen when the room goes dark, wave to wake it), night
+  mode, with an optional flashlight icon on the night screen (the phone's flash, or a white screen when it has none; a
+  tap, the chosen 1, 5 or 15 minutes, or leaving the app turns it off), and [OLED burn-in protection](#appearance).
+  Every other setting is in its own group in the menu on the left:
+- **Widgets & data**: weather location search, the temperature unit (°C or °F) and the forecast model; calendars (ICS
+  links from Google, Outlook or iCloud), the Photo frame, news feeds, cameras, the stock watchlist and ping & network.
+- **Connections**: Home Assistant, OBS, [MQTT](MQTT.md), [Bambu Lab printers](BAMBU.md), [Klipper printers](KLIPPER.md)
+  and [OctoPrint printers](OCTOPRINT.md), Discord, Steam, Slack and the app console.
+- **Device**: [page switching](#rules) (home page, countdown, back home after); kiosk options (screen pinning, the
+  panel as the phone's home screen so it starts after a reboot, keep the phone
   awake on the charger (or let it sleep when the computer is gone: [power standby](#power-standby)), open the
   panel when the phone is plugged in, which you can turn off for a phone you also
   use for app testing; no root needed); on macOS, optionally follow the computer lock (sleep the phone on lock,
   wake it and open PhoneBox on unlock, with an ADB connection; phones secured by a PIN or password must be unlocked
-  manually). Lock sync needs the agent to run in the macOS GUI session; [battery care](#rules);
-  [AI agent permission prompts](#ai-agent-permission-prompts);
-  phones (several at once, each with its own pages and home page); Wi-Fi & Tailscale; updates.
+  manually). Lock sync needs the agent to run in the macOS GUI session; [battery care](#rules); device batteries, the
+  phone mic and the phone bridge.
+- **AI agents**: [AI agent permission prompts](#ai-agent-permission-prompts), the sessions of the other coding agents,
+  llama-swap stats and AI quotas & CodexBar.
+- **System**: the Control Deck, the phone connection, phones (several at once, each with its own pages and home page),
+  Wi-Fi & Tailscale and updates.
 - **The panel on a monitor:** `http://127.0.0.1:8765/panel/?device=monitor` (any name of letters and digits, up to 32 of them) opens the
   panel in a browser as a device of its own. It shows up under **Phones** once it has loaded, so it can get its own
   pages and home page there, like a phone; without `?device=` the browser shows every page and follows the global
   home page.
-- **Photo frame** (in General): the Photo frame widget shows a folder on this computer, or one album of an Immich
+- **Photo frame** (in Widgets & data): the Photo frame widget shows a folder on this computer, or one album of an Immich
   server: enter its address and an API key with the `album.read`, `asset.read` and `asset.view` permissions, press
   **Load albums** and pick one. The Immich source has been tested with Immich 3.4.2 (and earlier with 3.4.1); other versions may work.
   The widget's own **Show the file name** option (off by default) puts each photo's file name, without its folder or
@@ -530,7 +542,7 @@ did not wake after that.
 The button appears only when the phone knows the computer's MAC addresses **and** is on one of the computer's own
 networks: the phone's network has to hold one of the addresses the computer was paired with, so a packet is never sent
 on a café's or a hotel's Wi-Fi. The computer gives its MAC addresses to the phone when Wi-Fi pairing is turned on
-(Settings › General › Wi-Fi & Tailscale), over the USB cable as well as when you pair over Wi-Fi; with Wi-Fi pairing off
+(Settings › System › Wi-Fi & Tailscale), over the USB cable as well as when you pair over Wi-Fi; with Wi-Fi pairing off
 there are no MAC addresses and no button. If the computer later reports none (for example while its network adapter
 is down), the phone keeps the ones it has. On Android 5.0 the button is not offered, because a packet cannot be
 tied to the Wi-Fi network there.
@@ -632,7 +644,7 @@ sound is on. A sound that is left alone keeps the tone it always had: Rising whe
 permission prompt and a notification.
 
 When Codex asks for permission (run a command, edit a file, use an MCP tool…), the phone shows the project, tool and
-operation with **Allow** and **Deny**. Turn it on in **Settings › General › AI coding agent permission prompts** and
+operation with **Allow** and **Deny**. Turn it on in **Settings › AI agents › AI coding agent permission prompts** and
 install the Codex hook. PhoneBox adds a `PermissionRequest` command hook to `~/.codex/hooks.json`, preserving other
 hooks and keeping a backup next to the file. Codex requires new or changed hooks to be reviewed once: start a new
 Codex session and trust the PhoneBox hook from `/hooks` (CLI) or **Settings › Hooks** (desktop app). Requires a Codex
@@ -640,7 +652,7 @@ release with `PermissionRequest` command hooks (tested with Codex 0.170.0; on ol
 feature flag, enable `codex_hooks = true` under `[features]` in `~/.codex/config.toml`).
 
 When Claude Code asks for permission (run a command, edit a file, use an MCP tool…), the phone shows the request —
-project, tool and the command or file — with **Allow** and **Deny**. Turn it on in **Settings › General › Claude Code
+project, tool and the command or file — with **Allow** and **Deny**. Turn it on in **Settings › AI agents › Claude Code
 permission prompts** and press *Install hook*: PhoneBox adds a `PermissionRequest` hook to `~/.claude/settings.json`
 (and keeps a backup next to it as `settings.json.phonebox.bak`). If the phone is not connected or nobody answers in
 time, the hook returns no decision and Claude Code asks in the terminal as usual. Answering in Claude Code's own
@@ -651,7 +663,7 @@ installed with. A shorter time applies to the phone card at once; for a longer o
 again, or the hook gives up before the phone does. To have a reinstalled Cursor hook cover WSL as well, turn on **Also
 watch Cursor in WSL** and start the distro first: with the option off, *Install hook* writes only the Windows hook.
 
-**Reply from the phone when Claude Code finishes a turn** (Settings › General, next to the Claude Code options; off by
+**Reply from the phone when Claude Code finishes a turn** (Settings › AI agents, next to the Claude Code options; off by
 default) turns the end of a turn into a card with a text field. What you type and send becomes Claude Code's next
 instruction: *Install hook* also adds a `Stop` hook, which answers with `{"decision":"block","reason":"<your reply>"}`,
 and Claude Code goes on with it instead of ending the turn. Until the card is answered or its time runs out the session
@@ -685,7 +697,7 @@ PhoneBox leaves it, and the file it points to, alone and says so, and the hooks 
 distro. *Remove hook* rewrites only a file that has PhoneBox's hooks; any other file, an empty one too, stays exactly
 as it is.
 
-WorkBuddy has its own controls under **Settings › General › AI coding agent permission prompts**.
+WorkBuddy has its own controls under **Settings › AI agents › AI coding agent permission prompts**.
 Turn on **Ask on the phone** in the WorkBuddy section. Enable **Allow WorkBuddy approvals on the phone**
 in an AI sessions widget on an enabled page. Save the settings, then click **Install hook** in the WorkBuddy
 section. The installer uses the saved timeout and writes a `PermissionRequest` hook to `~/.workbuddy/settings.json`
@@ -730,7 +742,7 @@ the agent or run `/reload` again.
 
 Cursor has no permission-prompt hook; its `beforeShellExecution` and `beforeMCPExecution` hooks run before **every**
 shell command and MCP tool call of the agent, also the ones Cursor would run by itself. So Cursor prompts are off until
-you turn on **Ask on the phone for Cursor** and press *Install hook* next to Cursor in **Settings › General › AI coding
+you turn on **Ask on the phone for Cursor** and press *Install hook* next to Cursor in **Settings › AI agents › AI coding
 agent permission prompts**: PhoneBox adds both hooks to `~/.cursor/hooks.json` (keeping your own hooks and a backup as
 `hooks.json.phonebox.bak`). This switch is Cursor's own: Claude Code's *Ask on the phone* and *Only when I am away*
 do not apply to it, while the seconds to answer are shared. While a phone is connected, each command then waits for
@@ -746,7 +758,7 @@ which works when WSL shares the loopback with Windows
 (`networkingMode=mirrored` in `.wslconfig`); otherwise it fails and Cursor goes on as usual.
 
 OpenCode needs no hook: prompts are off until you turn them on — press the **Ask on the phone** switch under
-**Settings › General › AI coding agent permission prompts** (or set `"phoneApprovals": true` in the `opencode` section
+**Settings › AI agents › AI coding agent permission prompts** (or set `"phoneApprovals": true` in the `opencode` section
 of `config.json`). While it is on, when OpenCode's background service (`opencode serve --service`, which the desktop
 app and the CLI keep running) asks for permission — run a command, edit a file, fetch a page — PhoneBox reads it from
 `~/.local/state/opencode/service.json`'s local API and shows the same card, with **Allow**, **Always allow** and
@@ -765,11 +777,11 @@ OpenCode sessions (opt-in: **Show OpenCode sessions**, off by default) show Open
 project folder underneath once **Show OpenCode session titles** is also on (off by default: OpenCode draws the titles
 from the conversation, so they stay off the phone until you share them, like Claude Code's).
 
-Antigravity sessions (opt-in: **Settings › General › Antigravity sessions**, off by default) show recent local
+Antigravity sessions (opt-in: **Settings › AI agents › Antigravity sessions**, off by default) show recent local
 Antigravity IDE and CLI chats with their model, tool and token metadata (prompts, replies and tool arguments are never
 retained or sent). Chat titles reach the phone only when **Show Antigravity chat titles on the phone** is also on.
 
-Pi sessions (opt-in: **Settings › General › Pi sessions**, off by default) show recent local [Pi](https://github.com/earendil-works/pi)
+Pi sessions (opt-in: **Settings › AI agents › Pi sessions**, off by default) show recent local [Pi](https://github.com/earendil-works/pi)
 agent sessions from `~/.pi/agent/sessions` (or `$PI_CODING_AGENT_DIR/sessions`; a leading `~` there is expanded the
 way Pi expands it), with the model, thinking level, token counters, the current context size and the last tool
 (prompts, replies and tool arguments are never retained or sent). A session reads as working while its last record is a
@@ -780,7 +792,7 @@ turn that writes nothing for half an hour settles as idle with no outcome, so a 
 "working" for hours nor claims a finish. The context window comes from Pi's cached model store, the file next to the
 sessions folder, so a built-in model that Pi has not cached shows the context size alone. Session titles reach the
 phone only when **Show Pi session titles on the phone** is also on; with it off no title is read at all.
-Gentle Shell sessions (opt-in: **Settings › General › Gentle Shell sessions**, off by default) are read the same way and
+Gentle Shell sessions (opt-in: **Settings › AI agents › Gentle Shell sessions**, off by default) are read the same way and
 shown as their own entry with their own glyph, because Gentle Shell is Pi with its own agent folder: recent
 `*.jsonl` sessions come from `~/.gentle-shell/agent/sessions`, with the same metadata and the same rules (prompts,
 replies and tool arguments are never retained or sent, titles only while **Show Gentle Shell session titles on the
@@ -788,7 +800,7 @@ phone** is on, and a turn silent for half an hour settles as idle). Both switche
 runs both agents lists both. When `$PI_CODING_AGENT_DIR` points at Gentle Shell's own folder, that folder is read once
 and only as Gentle Shell, never twice.
 
-The llama-swap stats widget (opt-in: **Settings › General › llama-swap stats**, off by default) shows the local
+The llama-swap stats widget (opt-in: **Settings › AI agents › llama-swap stats**, off by default) shows the local
 [llama-swap](https://github.com/mostlygeek/llama-swap) router: which models are currently loaded, the requests in
 flight (at most three as rows, more as `+N`, each with how long it has been running), requests and tokens today, the
 newest finished request's speed and the time of the last request. Requests and tokens today are asked for the local
@@ -804,7 +816,7 @@ shows the choices as buttons (and a text field when a custom answer is allowed) 
 without tappable answers are shown for information only — they are answered at the PC.
 
 Claude Code's own questions (its `AskUserQuestion` tool) work the same way with **Answer Claude Code's questions on
-the phone** (Settings › General, next to the Claude Code options; off by default): a question with one set of choices
+the phone** (Settings › AI agents, next to the Claude Code options; off by default): a question with one set of choices
 shows them as buttons, and the pick goes back through the `PermissionRequest` hook as Claude Code's answer. Several
 questions at once, a multiple-choice question, or anything the agent doesn't recognise stays a text card answered at
 the PC, as does a question nobody answers in time. **Also type your own answer** (off by default, offered only with
@@ -885,7 +897,7 @@ Every rule can also be limited to **some days** and **some hours**, act only whe
 **Page switches are calm.** The phone counts down before a rule changes the page (*"Claude needs me — switching to
 AI in 3…"*, tap **Stay** to keep the page or **Go now**), waits while you are using the panel, keeps a minimum time
 between two automatic switches and lets the higher-priority rule go first; rules that end before their turn are
-dropped, so a burst of rules never bounces the screen back and forth. Settings › General › Page switching sets the
+dropped, so a burst of rules never bounces the screen back and forth. Settings › Device › Page switching sets the
 countdown, how long to wait after a touch, the minimum time between switches, the home page and how long a rule may
 keep its page (30 minutes by default, so a rule that never ends can't hold the panel for good; 0 keeps it for as long
 as the rule lasts). The phone's overview (and the Rules widget) pauses all rules for an hour.
@@ -908,7 +920,7 @@ too warm). The Test button runs one-shot actions. Use **Show the night screen** 
 rule is active, such as after five minutes away from the PC. A tap temporarily wakes the screen. The
 normal night schedule applies independently.
 
-**Battery care** (Settings › General) keeps the phone's battery between two levels, 50–80 % by default, so a panel
+**Battery care** (Settings › Device) keeps the phone's battery between two levels, 50–80 % by default, so a panel
 that is always plugged in lasts longer. Phones cannot stop charging without root, so PhoneBox switches the power
 where it comes from: a smart plug in Home Assistant, or two shortcuts (for example `uhubctl` for a USB hub with
 switchable ports). The panel keeps running over Wi-Fi while the USB power is off.
@@ -921,7 +933,7 @@ to Wi-Fi. **Snooze for 15 minutes** hides the current reminder, and **Mute until
 panel until it is next plugged into the PC over USB. **Dismiss reminders after three seconds** closes each visible
 reminder once for that event.
 
-**Device batteries** (Settings › General, Windows) can also show Corsair wireless headsets, mice and keyboards on
+**Device batteries** (Settings › Device, Windows) can also show Corsair wireless headsets, mice and keyboards on
 the Device batteries widget. This is off by default: while it is on, PhoneBox asks their USB receiver, or the device
 on its cable, for the battery level and charging state. Nothing is changed on the device, and iCUE keeps working.
 Only listed receivers and devices are asked. A device on a receiver is first asked which product it is, and only a
@@ -961,7 +973,7 @@ disconnected and come back, or the receiver has been plugged in again.
   longer after errors and as long as a `429` asks for, across restarts too. An expired or refused token is not sent:
   PhoneBox waits until Claude Code renews it.
 - **Codex quota and sessions** are read from local files in `~/.codex/sessions`. With the opt-in
-  **Read live Codex quotas with the Codex CLI** setting (**Settings › General › AI quotas & CodexBar**, off by
+  **Read live Codex quotas with the Codex CLI** setting (**Settings › AI agents › AI quotas & CodexBar**, off by
   default), PhoneBox also queries `codex app-server` about every 3 minutes (backing off on failures) while Codex is
   selected in the provider list and fresh CodexBar data is unavailable. No coding session or inference prompt is
   required, and local session quota stays as fallback. Claude Code sessions come from
@@ -970,17 +982,17 @@ disconnected and come back, or the receiver has been plugged in again.
   OpenCode sessions (opt-in, off by default) come from its background service's local HTTP API —
   the native one and each running WSL distro's — with the password OpenCode wrote to `~/.local/state/opencode/service.json`;
   only the session's folder, title, model, token counters, times and outcome are read, never prompts, replies or tool
-  arguments. Cursor sessions (opt-in in **Settings › General › Cursor sessions**) come from recent agent transcripts
+  arguments. Cursor sessions (opt-in in **Settings › AI agents › Cursor sessions**) come from recent agent transcripts
   under `~/.cursor/projects/*/agent-transcripts`. Only the last message's role is kept; chat text is never shown,
   stored or sent. Project names use the folder basename from Cursor's `workspaceStorage`. Pi sessions (opt-in in
-  **Settings › General › Pi sessions**) come from recent `*.jsonl` files under `~/.pi/agent/sessions` (or
+  **Settings › AI agents › Pi sessions**) come from recent `*.jsonl` files under `~/.pi/agent/sessions` (or
   `$PI_CODING_AGENT_DIR/sessions`); only the
   working directory, session id, model, thinking level, token counters, stop reasons, tool names and times are kept,
-  never prompts, replies or tool arguments. Gentle Shell sessions (opt-in in **Settings › General › Gentle Shell
+  never prompts, replies or tool arguments. Gentle Shell sessions (opt-in in **Settings › AI agents › Gentle Shell
   sessions**) come from the same kind of files under `~/.gentle-shell/agent/sessions`, read by the same reader and
   listed separately.
-- **Claude Code and Cursor inside WSL** (Windows, opt-in): **Also watch Claude Code in WSL** (Settings › General, next to the Claude Code options)
-  and **Also watch Cursor in WSL** (Settings › General › Cursor sessions) read the same files in the running distros'
+- **Claude Code and Cursor inside WSL** (Windows, opt-in): **Also watch Claude Code in WSL** (Settings › AI agents, next to the Claude Code options)
+  and **Also watch Cursor in WSL** (Settings › AI agents › Cursor sessions) read the same files in the running distros'
   default users' homes, through `\\wsl.localhost\<distro>`, like OpenCode in WSL: only distros that are already
   running (`wsl.exe --list --running` right before each read; a stopped one is never started) and every 5 seconds. A
   Claude Code session counts as running while its process is alive in the distro's `/proc` with the start time Claude

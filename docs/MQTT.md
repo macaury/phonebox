@@ -12,7 +12,7 @@ name, password or topics.
 
 ## Set it up
 
-1. In **Settings › General › MQTT**, enter the broker's **Address** and **Port** (1883 for a plain connection, 8883
+1. In **Settings › Connections › MQTT**, enter the broker's **Address** and **Port** (1883 for a plain connection, 8883
    for TLS, the usual WebSocket ports are 8083 and 8084 or whatever the broker says).
 2. Choose the **Transport**: TCP, or WebSocket (then the **WebSocket path**, usually `/mqtt`).
 3. If the broker wants a login, enter the **User name** and the **Password**.
@@ -26,7 +26,7 @@ therefore retried more and more slowly, and the log notes it once.
 
 ## Subscriptions
 
-In **Settings › General › MQTT**, under **Subscriptions**, each row puts the messages of a topic into one pushed value:
+In **Settings › Connections › MQTT**, under **Subscriptions**, each row puts the messages of a topic into one pushed value:
 
 | Field | What it does |
 |---|---|
@@ -118,7 +118,7 @@ way. The broker's address, the user name and the topics never reach the phone.
 
 ## Actions
 
-In **Settings › General › MQTT**, under **Actions**, each row is something the phone may publish:
+In **Settings › Connections › MQTT**, under **Actions**, each row is something the phone may publish:
 
 | Field | What it does |
 |---|---|

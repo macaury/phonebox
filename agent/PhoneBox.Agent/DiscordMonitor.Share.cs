@@ -11,7 +11,7 @@ public sealed record DiscordShareApp(int Pid, string Name);
 public sealed record DiscordShareError(string Code, string Error);
 
 /// <summary>
-/// Screen share from the phone (Settings › General › Discord › screen share, off by default; it adds the
+/// Screen share from the phone (Settings › Connections › Discord › screen share, off by default; it adds the
 /// rpc.screenshare.read / .write scopes). Discord's TOGGLE_SCREENSHARE starts a share of a given process, or with no
 /// process shows Discord's own picker on the computer (or goes live with the game Discord detects), and the same command
 /// stops a share. SCREENSHARE_STATE_UPDATE says whether you are sharing: once right after subscribing, then on changes.

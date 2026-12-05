@@ -553,10 +553,10 @@ function Install-PhoneBox {
         Write-Step 'Good to know'
         if ($phoneDone) { Write-Info 'Keep the phone plugged in: PhoneBox wakes it and opens the panel.' }
         elseif (-not $NoPhone) {
-            Write-Info "Phone app later: plug the phone in and use Settings > General > Install the phone app, or run setup again."
+            Write-Info "Phone app later: plug the phone in and use Settings > System > Phone connection > Install the phone app, or run setup again."
         }
         Write-Info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
-        Write-Info 'Settings > General > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
+        Write-Info 'Settings > System > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
         Write-Info 'When you turn Wi-Fi on, Windows asks to let PhoneBox through the firewall: allow Private networks only.'
         Write-Info "Until then PhoneBox only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/PRIVACY.md"
         Write-Info 'Updates: PhoneBox updates itself from Settings. Run setup again any time to repair it.'

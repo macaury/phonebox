@@ -151,7 +151,7 @@ test('screen share switched off on the computer drops the shared app name at onc
   await page.locator('.dcf-call.share').click();
   await page.locator('.dcf-app', { hasText: 'Space Racers' }).click();
   await expect(page.locator('.dcf-livebox')).toContainText('Space Racers');
-  // Settings › General › Discord › screen share off, saved on the computer
+  // Settings › Connections › Discord › screen share off, saved on the computer
   await page.evaluate(() => {
     const c = JSON.parse(localStorage.getItem('pb-demo-config'));
     c.discord = { ...c.discord, screenShare: false };

@@ -24,7 +24,7 @@ Linux a Flatpak or Snap Discord (and Vesktop's Flatpak) is found too: its socket
 
 ## 2. Enter it in PhoneBox
 
-1. Open the PhoneBox settings page, choose **General** and find the **Discord** card.
+1. Open the PhoneBox settings page, choose **Connections** and find the **Discord** card.
 2. Turn on **Connect to the Discord app on this PC**.
 3. Paste the **Client ID** and **Client secret**, then save.
 4. Discord shows an approval window ("PhoneBox wants to access your Discord"). Click **Authorize**. This happens
@@ -86,7 +86,7 @@ else: joining, the input mode, starting a share, the app list and the chat stay 
 
 - **Discord quick view** (`discord-chat`) is a read-only glance view that follows the chat chosen in the **Discord**
   widget (or your active voice channel / DM or group call when no text channel is chosen; needs **Show Discord chat**
-  on in **Settings › General › Discord**). While its page is on screen it polls every 5 seconds without marking the
+  on in **Settings › Connections › Discord**). While its page is on screen it polls every 5 seconds without marking the
   channel seen on the agent (so the 💬 dot on the Discord widget and bar still lights for new messages), dims read
   messages locally per widget (persisted in panel storage), and offers an optional **Allow opening the channel in
   Discord from the phone** toggle (off by default; allows **Open in Discord** only, never voice or screen-share
@@ -103,7 +103,7 @@ Shortcuts, scripts and custom widgets can use the same actions as the widget's b
 `POST /api/discord/mute`, `/deafen`, `/inputmode`, `/leave` and `/join?channel=<id>` (an id from `GET /api/discord`). By
 default they work only while a Discord widget with **Control** on is on an enabled page. A current-channel bar with its
 own **Control** on allows `mute`, `deafen` and `leave` only (not `inputmode` or `join`). To use them all without a
-widget, turn on **Let shortcuts and custom widgets control Discord** in **Settings › General › Discord**
+widget, turn on **Let shortcuts and custom widgets control Discord** in **Settings › Connections › Discord**
 (`discord.allowControl`, off by default).
 
 Who can reach these actions:
@@ -150,7 +150,7 @@ widget's two favourite lists (`favGuilds`, `favChannels`).
 
 ## Screen share
 
-**Settings › General › Discord › Start and stop Discord screen shares from the phone** (off by default) adds a 🖥️
+**Settings › Connections › Discord › Start and stop Discord screen shares from the phone** (off by default) adds a 🖥️
 button to the widget. Starting a share and the list of apps need the **Control** option of a Discord widget on an
 enabled page (`discord.allowControl` is not enough). Stopping a share is also allowed by a current-channel bar with its
 own **Control** on, which learns only *whether* you share, never the apps or the name. While you are in a voice channel:
@@ -176,7 +176,7 @@ own **Control** on, which learns only *whether* you share, never the apps or the
 
 ## Chat (read-only)
 
-**Settings › General › Discord › Show Discord chat** (off by default) adds a 💬 button to the widget and enables
+**Settings › Connections › Discord › Show Discord chat** (off by default) adds a 💬 button to the widget and enables
 **Discord quick view** (`discord-chat`). It shows the
 text chat of the voice channel you are in, or a text channel you pick from your servers in the Discord widget, and a
 red dot when a channel you opened on the phone has a message from someone else you haven't seen. The phone cannot

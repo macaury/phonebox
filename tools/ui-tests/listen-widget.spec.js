@@ -36,7 +36,7 @@ async function settings(page, os, controls) {
   await page.goto('/panel/style.css');
   await page.evaluate((c) => localStorage.setItem('pb-demo-config', JSON.stringify({
     display: { language: 'en', theme: 'default' }, pages: [], controls: c })), controls);
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/control');
   await page.evaluate(async (osName) => {
     const real = window.fetch;
     window.fetch = async (input, init) => {

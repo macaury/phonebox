@@ -75,7 +75,7 @@ public static class HaAddress
 }
 
 /// <summary>
-/// Home Assistant over its REST API with a long-lived access token (Settings › General). The phone only sees the
+/// Home Assistant over its REST API with a long-lived access token (Settings › Connections › Home Assistant). The phone only sees the
 /// entities listed in its Home Assistant widgets, and may only switch those whose widget allows it.
 /// The token never leaves this computer.
 /// </summary>
@@ -134,7 +134,7 @@ public sealed class HomeAssistant(ConfigStore config, ILogger<HomeAssistant> log
         var cfg = config.Get();
         var ha = cfg.HomeAssistant;
         if (string.IsNullOrWhiteSpace(ha.Url) || string.IsNullOrWhiteSpace(ha.Token))
-            return new { configured = false, error = "Set up Home Assistant in Settings › General", entities = Array.Empty<HaEntity>() };
+            return new { configured = false, error = "Set up Home Assistant in Settings › Connections › Home Assistant", entities = Array.Empty<HaEntity>() };
         var (error, states) = await ReadStatesAsync(cfg, ids);
         var list = states.Select(s => s.Entity ?? new HaEntity(s.Id, "unknown", s.Id, null, null, null, 0)).ToList();
         return new { configured = true, error, entities = list };
@@ -208,7 +208,7 @@ public sealed class HomeAssistant(ConfigStore config, ILogger<HomeAssistant> log
     {
         var ha = config.Get().HomeAssistant;
         if (string.IsNullOrWhiteSpace(ha.Url) || string.IsNullOrWhiteSpace(ha.Token))
-            return new { configured = false, error = "Set up Home Assistant in Settings › General", entities = Array.Empty<object>() };
+            return new { configured = false, error = "Set up Home Assistant in Settings › Connections › Home Assistant", entities = Array.Empty<object>() };
         try
         {
             using var req = Request(HttpMethod.Get, "/api/states");
@@ -237,7 +237,7 @@ public sealed class HomeAssistant(ConfigStore config, ILogger<HomeAssistant> log
         var ha = config.Get().HomeAssistant;
         if (string.IsNullOrWhiteSpace(ha.Url) || string.IsNullOrWhiteSpace(ha.Token)
             || !Uri.TryCreate(ha.Url.TrimEnd('/') + "/api/websocket", UriKind.Absolute, out var http) || http.Scheme is not ("http" or "https"))
-            return new { configured = false, error = "Set up Home Assistant in Settings › General", views = Array.Empty<object>() };
+            return new { configured = false, error = "Set up Home Assistant in Settings › Connections › Home Assistant", views = Array.Empty<object>() };
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         var ct = timeout.Token;
         try
@@ -351,7 +351,7 @@ public sealed class HomeAssistant(ConfigStore config, ILogger<HomeAssistant> log
         var ha = cfg.HomeAssistant;
         if (string.IsNullOrWhiteSpace(ha.Url) || string.IsNullOrWhiteSpace(ha.Token)
             || !Uri.TryCreate(ha.Url, UriKind.Absolute, out var address) || address.Scheme is not ("http" or "https"))
-            return "Set up Home Assistant in Settings › General";
+            return "Set up Home Assistant in Settings › Connections › Home Assistant";
         var domain = id.Split('.')[0];
         var state = "";
         if (domain is "lock" or "vacuum")

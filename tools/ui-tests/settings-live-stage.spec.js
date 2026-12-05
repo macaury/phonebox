@@ -11,7 +11,7 @@ test('settings page loads and navigates with the live preview stage saved', asyn
   await page.goto('/settings/');
   await expect(page.locator('#previewBox iframe')).toHaveCount(1);
   await expect(page.locator('#stageSeg [data-v="live"]')).toHaveClass(/\bon\b/);
-  await page.locator('nav a[href="#general"]').click();
+  await page.locator('nav a[href="#s/general/display"]').click(); // General is an area of the index, not a row of its own
   await expect(page.locator('section#general')).toHaveClass(/\bon\b/);
   await expect(page.locator('section#pages')).not.toHaveClass(/\bon\b/);
   await page.locator('nav a[href="#pages"]').click();

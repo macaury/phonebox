@@ -60,7 +60,7 @@ Description: |-
   PhoneBox has two parts: an Android app that runs full screen on an old phone, and this agent, which lives in the
   tray and feeds it over USB or Wi-Fi: widgets for the PC, AI coding sessions and quotas, music, calendars,
   Home Assistant, OBS, Docker, webhooks and more. After installing, start PhoneBox, plug the phone in and use
-  Settings › General › Install the phone app.
+  Settings › System › Phone connection › Install the phone app.
 Tags:
 - android
 - dashboard

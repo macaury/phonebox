@@ -158,7 +158,7 @@ internal static class OpenCodeSessions
             var model = Obj(e, "model") is { } m ? Str(m, "id") : null;
             var title = Str(e, "title") is { Length: > 0 } raw && raw.Trim().Length > 0 ? raw.Trim() : null;
             if (title is { Length: > SessionMonitor.MaxTitleChars }) title = title[..SessionMonitor.MaxTitleChars];
-            // the title is only carried when the user shares session titles (Settings › General, like Claude's);
+            // the title is only carried when the user shares session titles (Settings › AI agents, like Claude's);
             // without it the widget falls back to the project name, and the Name never carries the title either
             list.Add(new AgentSession(
                 Id: "opencode:" + id,

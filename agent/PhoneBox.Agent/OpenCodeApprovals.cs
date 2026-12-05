@@ -26,7 +26,7 @@ internal sealed record OpenCodeFormField(string Key, string? Title, string? Desc
 /// (opencode serve --service) and keeps its address and password in ~/.local/state/opencode/service.json — one for
 /// the native account, one more for each running WSL distro that has one (see <see cref="OpenCodeServices"/>). All
 /// of them are polled here over 127.0.0.1 — only while the user turned OpenCode prompts on (off by default,
-/// Settings › General) and a phone is listening — and every pending request is offered through
+/// Settings › AI agents) and a phone is listening — and every pending request is offered through
 /// <see cref="ApprovalStore"/>, the same Allow / Deny card Claude Code uses. The phone's answer is posted back to
 /// the service that asked: allow → "once", always → "always" (OpenCode saves the pattern for the project), deny →
 /// "reject". A prompt answered on the desktop first disappears from the queue, the offer is withdrawn and nothing is

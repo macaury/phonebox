@@ -576,7 +576,7 @@ test('the settings page loads and its sections open', async ({ page }) => {
 test('pairing over Wi-Fi shows both QR codes and cancels the code when closed', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1280, height: 860 });
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/wifi');
   // the demo answers the API inside the page, so watch the page's own fetch calls
   await page.evaluate(() => {
     window.__calls = [];
@@ -663,7 +663,7 @@ test('rule options and page switching settings are there', async ({ page }) => {
   await expect(rule.locator('.day.on')).toHaveCount(5);
   await rule.locator('.day', { hasText: 'Sa' }).click();
   await expect(rule.locator('.day.on')).toHaveCount(6);
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/device/pageSwitch');
   await expect(page.locator('#homePageSel option')).not.toHaveCount(0);
   await expect(page.locator('[data-bind="display.switchCountdownSec"]')).toHaveValue(/\d/);
 });

@@ -176,7 +176,7 @@ public sealed class SteamMonitor(ConfigStore config, ILogger<SteamMonitor> log) 
 
             if (id.Length == 0 || key.Length == 0)
             {
-                _published = new(Empty("Add your SteamID64 and Web API key in Settings › General › Steam"), id, key);
+                _published = new(Empty("Add your SteamID64 and Web API key in Settings › Connections › Steam"), id, key);
                 await Task.Delay(TimeSpan.FromSeconds(5), ct);
                 continue;
             }
@@ -442,10 +442,10 @@ public sealed class SteamMonitor(ConfigStore config, ILogger<SteamMonitor> log) 
 
     internal static SteamErrorException ApiStatusError(HttpStatusCode statusCode, string method, TimeSpan? retryAfter = null) => statusCode switch
     {
-        HttpStatusCode.Forbidden => new("Steam rejected the Web API key. Check it in Settings › General › Steam.", statusCode),
+        HttpStatusCode.Forbidden => new("Steam rejected the Web API key. Check it in Settings › Connections › Steam.", statusCode),
         HttpStatusCode.Unauthorized when method.Contains("GetFriendList", StringComparison.Ordinal) =>
             new("Steam could not read the friend list. Check the API key and profile, and set your Steam friend list to Public.", statusCode),
-        HttpStatusCode.Unauthorized => new("Steam rejected the Web API key. Check it in Settings › General › Steam.", statusCode),
+        HttpStatusCode.Unauthorized => new("Steam rejected the Web API key. Check it in Settings › Connections › Steam.", statusCode),
         HttpStatusCode.TooManyRequests => new("Steam is rate limiting requests. The agent will retry automatically.", statusCode, retryAfter),
         _ => new($"Steam Web API is temporarily unavailable (HTTP {(int)statusCode}).", statusCode),
     };

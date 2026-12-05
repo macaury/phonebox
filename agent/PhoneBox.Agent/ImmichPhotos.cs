@@ -8,7 +8,7 @@ namespace PhoneBox.Agent;
 public sealed record ImmichAlbum(string Id, string Name, int Count);
 
 /// <summary>
-/// The few Immich REST calls the photo frame needs, with an API key (Settings › General › Photo frame). The server
+/// The few Immich REST calls the photo frame needs, with an API key (Settings › Widgets & data › Photo frame). The server
 /// address and the key stay on this computer: errors name neither, so they are safe to show on the phone.
 /// </summary>
 internal sealed class ImmichClient(HttpClient http, Uri server, string key)
@@ -68,7 +68,7 @@ internal sealed class ImmichClient(HttpClient http, Uri server, string key)
     /// </summary>
     internal async Task<(IReadOnlyList<Asset>? Assets, string? Error)> AlbumAssets(string album, CancellationToken ct)
     {
-        if (!Guid.TryParse(album, out _)) return (null, "Choose an album in Settings › General");
+        if (!Guid.TryParse(album, out _)) return (null, "Choose an album in Settings › Widgets & data › Photo frame");
         var assets = new List<Asset>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         for (var page = 1; page <= MaxPages && assets.Count < PhotoFrame.MaxFiles; page++)

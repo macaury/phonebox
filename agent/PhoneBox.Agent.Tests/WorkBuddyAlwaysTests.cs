@@ -6,7 +6,7 @@ using Xunit;
 
 /// <summary>
 /// Always allow on WorkBuddy's card: the memory (~/.workbuddy/phonebox-always.json, keyed by
-/// workspace + tool), the switch it sits behind (Settings › General › WorkBuddy, off by default), the
+/// workspace + tool), the switch it sits behind (Settings › AI agents › WorkBuddy, off by default), the
 /// high-risk, question and countdown exclusions on the agent, the settings page's list and Forget, and
 /// the end-to-end path (a remembered request is allowed without a card; the phone's Always answer is
 /// remembered and returned as allow).

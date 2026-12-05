@@ -81,7 +81,10 @@ test('Arabic rule presets and Webhooks examples preserve their technical values'
 test('General keeps the pairing prerequisite and uses physical slider direction', async ({ page }) => {
   await openSettings(page, 'general');
   await expect(page.locator('#general h2')).toHaveText('الإعدادات العامة');
+  await page.evaluate(() => { location.hash = 's/system/wifi'; }); // the pairing note is in the Wi-Fi card, not in General
+  await expect(page.locator('[data-i18n-html="s.wifi.lead"]')).toBeVisible();
   await expect(page.locator('[data-i18n-html="s.wifi.lead"]')).toContainText('بعد تفعيل هذا الخيار وإعادة تشغيل PhoneBox');
+  await page.evaluate(() => { location.hash = 'general'; });
   const night = page.locator('[data-bind="night.brightness"]');
   await expect(night).toHaveCSS('direction', 'ltr');
   await night.focus();

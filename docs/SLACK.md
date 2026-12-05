@@ -61,7 +61,7 @@ names. The widget does not need them. Create a new app from the manifest, paste 
 
 ## 2. Enter it in PhoneBox
 
-1. Open the PhoneBox settings page, choose **General** and find the **Slack** card.
+1. Open the PhoneBox settings page, choose **Connections** and find the **Slack** card.
 2. Turn on **Connect Slack**.
 3. Paste the token in **User OAuth Token**, then click **Save**.
 
@@ -80,7 +80,7 @@ messages first, and the rest fill in over the next few minutes.
 |---|---|
 | **4 unread** | Four unread mentions and direct messages |
 | **4+ unread** | One of Slack's searches returned its maximum of 50 matches, so there can be more than 4. The "+" shows only when the oldest of those 50 is itself unread |
-| **Connect Slack in Settings › General** | Slack is off in the settings |
+| **Connect Slack in Settings › Connections** | Slack is off in the settings |
 | **Connecting…** | The agent has not finished its first request |
 | **No unread mentions or direct messages** | Everything you were sent is read |
 | **Slack refresh failed; last update 5m ago** | The last request failed. The list from that time stays, with the reason below it |

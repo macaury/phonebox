@@ -15,7 +15,7 @@ cannot start, pause, stop or change a print.
 1. Find the OctoPrint server's IP address: in your router, or in the address bar when OctoPrint is open in your browser.
 2. In OctoPrint, open **Settings › Application Keys**, enter an application name such as `PhoneBox` and press
    **Generate**. Copy the key. (The user's own API key under **Settings › API** works as well.)
-3. In **Settings › General › OctoPrint printers**, press **Add a printer** and enter a **Name** (what the phone shows),
+3. In **Settings › Connections › OctoPrint printers**, press **Add a printer** and enter a **Name** (what the phone shows),
    the **IP address** and the **API key**. The **Port** is 80 on OctoPi and 5000 for an OctoPrint installed by hand.
 4. Press **Test**. It asks OctoPrint once, with what is on the page (even before you save), and says OctoPrint's version
    and the printer's state, or what went wrong.

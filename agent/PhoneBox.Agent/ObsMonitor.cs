@@ -61,7 +61,7 @@ public sealed partial class ObsMonitor(ConfigStore config, ILogger<ObsMonitor> l
         var identify = new JsonObject { ["rpcVersion"] = 1, ["eventSubscriptions"] = 0 };
         if (auth is not null)
         {
-            if (string.IsNullOrEmpty(obs.Password)) throw new Exception("OBS asks for a password (Settings › General › OBS)");
+            if (string.IsNullOrEmpty(obs.Password)) throw new Exception("OBS asks for a password (Settings › Connections › OBS)");
             identify["authentication"] = AuthAnswer(obs.Password, auth["salt"]!.GetValue<string>(), auth["challenge"]!.GetValue<string>());
         }
         await SendRaw(ws, new JsonObject { ["op"] = 1, ["d"] = identify }, ct);

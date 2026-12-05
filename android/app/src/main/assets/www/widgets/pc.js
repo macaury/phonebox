@@ -133,13 +133,13 @@ W.html = {
   },
 };
 
-// A Home Assistant dashboard as it is: the phone opens the server itself (the address in Settings › General, or the
+// A Home Assistant dashboard as it is: the phone opens the server itself (the address in Settings › Connections, or the
 // widget's own). Until the server answers, the widget says so and keeps trying; when it answers again after an outage,
 // the page is reloaded. Without an address of its own the widget tries the one from Settings first, then the IP
 // addresses the computer found for a .local name: the computer may be on another network than the phone, so the first
 // one that answers is used.
 // Sign-in is Home Assistant's own: its sign-in page shows in the frame once (or a trusted network skips it), and Home
-// Assistant keeps the session in the frame's own storage. The token from Settings › General stays on the computer.
+// Assistant keeps the session in the frame's own storage. The token from Settings › Connections stays on the computer.
 // "kiosk" adds ?kiosk, which kiosk-mode (a Home Assistant add-on) reads to hide the header and the sidebar in this
 // frame only; without kiosk-mode it does nothing.
 const HA_DASH_PATH = /^[\w.~-]+(\/[\w.~-]+)*$/;
@@ -290,7 +290,7 @@ W.obs = {
       if (!force && key === lastKey) return;
       lastKey = key;
       if (!data) { box.replaceChildren(h('div', 'empty', t('w.loading'))); return; }
-      if (!data.enabled) { box.replaceChildren(h('div', 'w-title', en('OBS')), h('div', 'empty', tp('Turn on OBS in Settings › General'))); return; }
+      if (!data.enabled) { box.replaceChildren(h('div', 'w-title', en('OBS')), h('div', 'empty', tp('Turn on OBS in Settings › Connections'))); return; }
       if (!s.connected) { box.replaceChildren(h('div', 'w-title', en('OBS')), h('div', 'empty', s.error || t('panel.connecting'))); return; }
       const ctl = data.control;
       const pill = (on, label, cls, time, action) => {
@@ -1272,7 +1272,7 @@ W.discord = {
       return w;
     };
     const load = async () => { try { data = await api('/discord'); } catch (_) {} };
-    // Chat (read-only, Settings › General › Discord): the widget switches between its usual view and the chat (💬).
+    // Chat (read-only, Settings › Connections › Discord): the widget switches between its usual view and the chat (💬).
     // The agent reads a channel only while the chat is open on screen here; the text is drawn with textContent.
     // With the channel picker open it asks for no messages, so none count as seen while the picker hides them.
     let chatOpen = false, chat = null, picking = false, pickGuild = null, chatAsked = 0, chatWaiting = 0;
@@ -1372,7 +1372,7 @@ W.discord = {
       await new Promise((done) => setTimeout(done, 600));
       await load(); busy = null; render(true);
     };
-    // Screen share (its own switch in Settings › General › Discord, and control): 🖥️ switches to the share view. The
+    // Screen share (its own switch in Settings › Connections › Discord, and control): 🖥️ switches to the share view. The
     // running apps (names only) are asked for only while that view is open on screen.
     let shareOpen = false, share = null, shareBusy = null;
     let shareWaiting = 0;
@@ -2175,7 +2175,7 @@ W.agenda = {
       lastKey = key;
       box.classList.toggle('small', small);
       if (!cal) { box.replaceChildren(h('div', 'empty', t('w.loading'))); return; }
-      if (!cal.updated && !list.length) { box.replaceChildren(h('div', 'w-title', o.title || en('Agenda')), h('div', 'empty', tp('Add a calendar in Settings › General'))); return; }
+      if (!cal.updated && !list.length) { box.replaceChildren(h('div', 'w-title', o.title || en('Agenda')), h('div', 'empty', tp('Add a calendar in Settings › Widgets & data'))); return; }
       const timed = list.filter((e) => !e.allDay);
       const cur = timed.find((e) => e.start <= now);
       const next = timed.find((e) => e.start > now);
@@ -2443,7 +2443,7 @@ W.rules = {
   },
 };
 
-// The phone's battery with the charge guard's band (Settings › General › Battery care).
+// The phone's battery with the charge guard's band (Settings › Device › Battery care).
 W.chargecare = {
   needs: ['tick'],
   create(box) {
@@ -2498,7 +2498,7 @@ W.nextup = {
         track.hidden = !cur;
         if (!ev) {
           when.textContent = ''; meta.textContent = '';
-          title.textContent = !cal ? t('w.loading') : cal.updated || evs.length ? t('w.noEvents') : tp('Add a calendar in Settings › General');
+          title.textContent = !cal ? t('w.loading') : cal.updated || evs.length ? t('w.noEvents') : tp('Add a calendar in Settings › Widgets & data');
           return;
         }
         const left = Math.round(((cur ? ev.end : ev.start) - now) / 60000);

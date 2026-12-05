@@ -8,7 +8,7 @@ The widget needs Android 7 or later on the phone. On Android 5 and 6 it says so 
 
 ## Setup in five steps
 
-1. **PhoneBox:** in **Settings › General › Home Assistant**, enter the address and a long-lived access token
+1. **PhoneBox:** in **Settings › Connections › Home Assistant**, enter the address and a long-lived access token
    (Home Assistant: your profile › **Security** › **Long-lived access tokens**). The agent uses the token on the
    computer to list the dashboards in the widget's settings; it never goes to the phone.
 2. **Home Assistant, two add-ons** from **Settings › Marketplace** (HACS on Home Assistant 2026.10 and older):

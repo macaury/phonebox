@@ -48,7 +48,7 @@ Setup installs the [latest release](https://github.com/ersinkoc/phonebox/release
 The agent installs for your user. System package managers may request administrator rights for missing dependencies;
 on Linux, setup asks before using `sudo`. Run it again
 any time to update or repair PhoneBox; settings and pairings are kept. Both scripts skip devices listed under
-**Settings › General › Phone connection › Ignored USB devices**, even when passed an explicit serial. If the
+**Settings › System › Phone connection › Ignored USB devices**, even when passed an explicit serial. If the
 installer cannot verify the USB policy, it installs the desktop agent and skips the phone app.
 This also applies when an older agent cannot read the policy from an existing configuration. Read [`setup.ps1`](../setup.ps1) or
 [`setup.sh`](../setup.sh) before you run it if you like. With `-DryRun` / `--dry-run` it downloads and checks everything
@@ -168,11 +168,11 @@ Update a portable copy manually. Wi-Fi pairing below works without Android USB d
      app over USB also asks for a confirmation on the phone (on some versions for updates too), and the install is
      cancelled (`INSTALL_FAILED_USER_RESTRICTED`) if nobody answers it in time.
 
-  Setup installs the app, or use *Settings › General › Install the phone app* later. Then the phone wakes up and
+  Setup installs the app, or use *Settings › System › Phone connection › Install the phone app* later. Then the phone wakes up and
   opens the panel whenever it is plugged in.
 - **Over Wi-Fi only**, with no developer options or adb: install the APK from the
   [release page](https://github.com/ersinkoc/phonebox/releases/latest) on the phone. Then on the computer turn on
-  *Settings › General › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
+  *Settings › System › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
   [Wi-Fi & Tailscale](#wi-fi--tailscale)).
 
 The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
@@ -188,7 +188,7 @@ The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
   and the login job starts the old agent again). It is not notarized, so macOS blocks it the first time: open it once, then allow it in *System Settings › Privacy &
   Security › Open Anyway* (right-click › Open works only up to macOS 14). The Accessibility permission is recorded per
   app, so allow PhoneBox there once more when you move between this app and an agent started from the zip or `setup.sh`.
-- **Scoop** (Windows), which can then put the app on the phone from *Settings › General › Install the phone app*:
+- **Scoop** (Windows), which can then put the app on the phone from *Settings › System › Phone connection › Install the phone app*:
 
   ```powershell
   scoop bucket add phonebox https://github.com/ersinkoc/phonebox
@@ -202,7 +202,7 @@ The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
 - **Windows x64 installer**: `PhoneBox-<version>-win-x64-setup.exe` on the release installs for the current user (no
   administrator), into the folder the agent updates itself in, with a Start Menu shortcut and an optional *Start PhoneBox
   with Windows*. Uninstall it from *Settings › Apps*; your settings are kept. The agent updates itself from the release,
-  so *Apps & features* keeps showing the version the installer wrote (the one first installed); *Settings › General ›
+  so *Apps & features* keeps showing the version the installer wrote (the one first installed); *Settings › System ›
   Updates* shows the running one. Run again with nothing ticked to turn *Start with Windows* off (a silent run with no
   `/TASKS=` or `/MERGETASKS=` leaves it as it is). The installer is not code-signed, and neither is the agent yet (see
   above), so SmartScreen may ask once: *More info › Run anyway*.
@@ -319,7 +319,7 @@ and may differ slightly in older ones.
 Wi-Fi is off by default. To turn it on:
 
 1. Open the settings page on the PC: click the tray icon, or go to `http://127.0.0.1:8765` in a browser.
-2. In **General**, scroll down to **Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
+2. In **System**, open **Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
 3. Click **Save**, then **Restart to apply** at the top of the page. The line next to **Pair a phone over Wi-Fi**
    says "Listening on port 8766" once it works.
 4. Allow PhoneBox through the firewall when Windows asks.
@@ -350,7 +350,7 @@ them over Wi-Fi.
 
 ## Updates
 
-The agent checks the latest GitHub release every 6 hours (or **Settings › General › Updates › Check now**) and, with
+The agent checks the latest GitHub release every 6 hours (or **Settings › System › Updates › Check now**) and, with
 automatic updates on, installs the new APK on the phone with `adb install -r` while it is plugged in or connected over
 [Wi-Fi ADB](#updating-the-app-over-wi-fi-adb-android-11-or-later) (no prompt on the phone) and replaces its own files,
 then restarts. Android only accepts an update signed with the same key as the installed app; the agent never
@@ -400,7 +400,7 @@ debugging off.
 
 Is the agent running (tray icon)? Run `adb devices`: the phone must be listed as `device`, not `unauthorized` —
 accept the USB debugging prompt on the phone. If several devices are connected, pick the phone under
-**Settings › General › Phone connection**. Over Wi-Fi, check that Wi-Fi is enabled on the agent, pair with the
+**Settings › System › Phone connection**. Over Wi-Fi, check that Wi-Fi is enabled on the agent, pair with the
 QR code or over USB, and allow the agent through the firewall for your private network.
 
 If `adb devices` itself doesn't answer, the adb server is hung. The agent tries to restart a local adb server that has
@@ -434,7 +434,7 @@ from the phone's file manager.
 
 <details><summary><b>The phone keeps dropping off USB.</b></summary>
 
-The panel carries on over Wi-Fi when Wi-Fi is on, and **Settings › General › Phone connection** says what the phone
+The panel carries on over Wi-Fi when Wi-Fi is on, and **Settings › System › Phone connection** says what the phone
 itself sees: if it is charging but has no USB data connection, the cable or the port only carries power — try another
 cable, or a port straight on the computer instead of a hub or a front-panel port. Updates of the phone app need USB.
 

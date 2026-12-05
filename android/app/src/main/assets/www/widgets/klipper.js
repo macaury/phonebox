@@ -3,7 +3,7 @@ import { W } from '../registry.js';
 import { every } from './helpers.js';
 
 // ---------------------------------------------------------------- Klipper printers (Snapmaker U1…): progress and time left
-// The agent polls each printer's Moonraker API (Settings › General › Klipper printers) only while this widget shows it,
+// The agent polls each printer's Moonraker API (Settings › Connections › Klipper printers) only while this widget shows it,
 // and the widget reads /api/klipper: the printers' names, the connections' states and the print state, never an address
 // or a key. The time left counts down here between answers, and the finish time follows from it.
 

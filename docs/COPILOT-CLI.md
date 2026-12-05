@@ -77,7 +77,7 @@ nothing to set up.
 In NAT mode `127.0.0.1` in WSL is WSL's own loopback, not Windows, so the script goes through the agent's Wi-Fi port,
 over HTTPS and with the webhook key. That key opens only the webhook endpoints, never the phone API.
 
-1. In the PhoneBox settings, turn on **Wi-Fi & Tailscale** under **General**, click **Save**, then **Restart to apply**
+1. In the PhoneBox settings, turn on **Wi-Fi & Tailscale** under **System**, click **Save**, then **Restart to apply**
    at the top.
 2. Under **Webhooks**, click **Copy key**. In WSL, save it in a file only you can read (paste, press Enter, then
    Ctrl+D):

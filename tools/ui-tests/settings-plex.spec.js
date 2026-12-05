@@ -1,4 +1,4 @@
-// Settings > General > Plex music control: Check connection and the playlist picker. Against the web demo; the Plex
+// Settings › System › Control Deck › Plex music control: Check connection and the playlist picker. Against the web demo; the Plex
 // routes are answered by a wrapper around the page's fetch, so nothing here needs an agent, a Plex server or a player.
 const { test, expect } = require('@playwright/test');
 
@@ -34,7 +34,7 @@ const answer = (page, index, body) => page.evaluate(([i, body]) => window.__held
 const answerRaw = (page, index, status, text) => page.evaluate(([i, status, text]) => window.__held[i](new Response(text, { status })), [index, status, text]);
 
 async function open(page) {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/control');
   // the page's own first load sets the saved baseline last; settings applied before it ends would be overwritten
   await page.waitForFunction(() => typeof saved === 'string' && saved !== '');
   await applyJson(page, {

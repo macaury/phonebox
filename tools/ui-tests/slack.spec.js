@@ -117,7 +117,7 @@ test('a count found at a search cap reads as a lower bound', async ({ page }) =>
 });
 
 for (const [name, answer, text] of [
-  ['off', { enabled: false, snapshot: SNAPSHOT({ connected: false, updated: null }) }, 'Connect Slack in Settings › General'],
+  ['off', { enabled: false, snapshot: SNAPSHOT({ connected: false, updated: null }) }, 'Connect Slack in Settings › Connections'],
   ['connecting', { enabled: true, snapshot: SNAPSHOT({ connected: false, updated: null }) }, 'Connecting…'],
   ['an error before any list', { enabled: true, snapshot: SNAPSHOT({ connected: false, updated: null, error: 'Slack refused the token (token_revoked).' }) }, 'Slack refused the token (token_revoked).'],
   ['nothing unread', { enabled: true, snapshot: SNAPSHOT() }, 'No unread mentions or direct messages'],
@@ -174,7 +174,7 @@ test('a removed Slack token stays removed after typing in the field and emptying
   await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({
     display: { language: 'en', theme: 'default' }, pages: [], slack: { enabled: true, tokenSet: true }, // the agent's view of a stored token
   })));
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/connections/slack');
   await expect(page.locator('#slackTokenRemove')).toBeVisible();
   await page.locator('#slackTokenRemove').click();
   await page.locator('#slackToken').fill('x');
@@ -191,7 +191,7 @@ test('Settings warns when the Slack token has scopes the widget does not need', 
   await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({
     display: { language: 'en', theme: 'default' }, pages: [], slack: { enabled: true, tokenSet: true },
   })));
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/connections/slack');
   await expect(page.locator('#slackScopes')).toBeVisible();
   await expect(page.locator('#slackScopes')).toHaveText(
     'This token has scopes the widget does not need: admin, chat:write. Make the app from the manifest in docs/SLACK.md.');
@@ -331,8 +331,8 @@ test('before any list, ↻ shows only after a poll attempt failed', async ({ pag
   let box = await show(page, { answer: noList({ error: 'Slack refused the token (token_revoked).', checked: at(0.1) }) });
   await expect(box.locator('.empty')).toHaveText('Slack refused the token (token_revoked).');
   await expect(box.locator('.sl-refresh')).toBeVisible();
-  box = await show(page, { answer: noList({ error: 'Paste your Slack user token in Settings › General › Slack.' }) });
-  await expect(box.locator('.empty')).toHaveText('Paste your Slack user token in Settings › General › Slack.');
+  box = await show(page, { answer: noList({ error: 'Paste your Slack user token in Settings › Connections › Slack.' }) });
+  await expect(box.locator('.empty')).toHaveText('Paste your Slack user token in Settings › Connections › Slack.');
   await expect(box.locator('.sl-refresh')).toHaveCount(0);
 });
 
@@ -343,7 +343,7 @@ test('a removed Slack token stays removed when the form is redrawn before the fi
   await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({
     display: { language: 'en', theme: 'default' }, pages: [], slack: { enabled: true, tokenSet: true },
   })));
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/connections/slack');
   await page.locator('#slackTokenRemove').click();
   await page.locator('#slackToken').fill('x');
   await page.evaluate(() => renderSlack());

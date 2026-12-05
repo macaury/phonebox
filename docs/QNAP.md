@@ -102,7 +102,7 @@ the network the settings page, and with it a command widget that runs any comman
 The phone talks to the agent's own Wi-Fi port, 8766: HTTPS with the agent's certificate and a key that only paired
 phones have ([Wi-Fi & Tailscale](SETUP.md#wi-fi--tailscale)).
 
-1. In the settings, open **General › Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
+1. In the settings, open **System › Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
 2. Click **Save**, then **Restart to apply**, wait for the container to start again and reload the page. The line
    next to **Pair a phone over Wi-Fi** says "Listening on port 8766".
 3. Click **Pair a phone over Wi-Fi**, scan the second QR code with the phone's camera, open the link, tap **Open in

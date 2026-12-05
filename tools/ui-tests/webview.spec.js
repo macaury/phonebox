@@ -1,8 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
 test('settings general tab stays quiet for modern WebView and warns when outdated', async ({ page }) => {
-  await page.goto('/settings/#general');
-  await expect(page.locator('#webviewProblem')).toBeHidden();
+  await page.goto('/settings/#s/system/conn');
+  await expect(page.locator('#webviewProblem')).toBeHidden(); // its card is open: only the notice is off
+  await expect(page.locator('#adbFound')).toBeVisible();
+  await page.goto('/settings/#s/system/phones');
   await expect(page.locator('#phoneList')).toContainText('WebView 134');
   await expect(page.locator('#phoneList')).not.toContainText('⚠');
 
@@ -28,12 +30,13 @@ test('settings general tab stays quiet for modern WebView and warns when outdate
     await loadPhones();
   });
 
-  await expect(page.locator('#webviewProblem')).toBeVisible();
-  await expect(page.locator('#webviewProblem svg.ico')).toBeVisible();
-  await expect(page.locator('#webviewProblem')).toContainText('SM-G960F has an outdated WebView');
   await expect(page.locator('#phoneList')).toContainText('WebView 74');
   await expect(page.locator('#phoneList .hint svg.ico')).toBeVisible();
   await expect(page.locator('#phoneList')).toContainText('SM-G960F has an outdated WebView');
+  await page.goto('/settings/#s/system/conn'); // the notice is in the Phone connection card, the list in Phones
+  await expect(page.locator('#webviewProblem')).toBeVisible();
+  await expect(page.locator('#webviewProblem svg.ico')).toBeVisible();
+  await expect(page.locator('#webviewProblem')).toContainText('SM-G960F has an outdated WebView');
 });
 
 test('panel shows dismissible notice only when container query units are unsupported', async ({ page, browser }) => {

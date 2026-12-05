@@ -14,7 +14,7 @@ async function open(page, url, options, homeAssistant) {
 test('without an address the widget says where to set it', async ({ page }) => {
   const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
   await open(page, '/panel/', { dashboard: 'desk-panel/home' });
-  await expect(page.locator('.w-hadash .empty')).toHaveText('Set the Home Assistant address in Settings › General, or in this widget');
+  await expect(page.locator('.w-hadash .empty')).toHaveText('Set the Home Assistant address in Settings › Connections, or in this widget');
   await expect(page.locator('.w-hadash iframe')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

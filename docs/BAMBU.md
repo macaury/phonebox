@@ -14,7 +14,7 @@ never gets a printer's address, serial number or access code.
 
 1. On the printer, find its **IP address** and its **LAN access code** (see [Finding the access code](#finding-the-access-code)).
    The **serial number** is on the printer's label, in its settings, or in Bambu Studio's **Device** tab.
-2. In **Settings › General › Bambu Lab printers**, press **Add a printer** and enter a name (what the phone shows), the IP
+2. In **Settings › Connections › Bambu Lab printers**, press **Add a printer** and enter a name (what the phone shows), the IP
    address, the serial number and the access code.
 3. Press **Test**. The first press only reads the printer's certificate and fills in its fingerprint; nothing else is
    sent. Press **Test** again: it logs in once with the access code, to that certificate only. The line under the button

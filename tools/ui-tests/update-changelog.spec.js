@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 // Settings › Updates › "See changelog" (#1090): the CHANGELOG.md sections between the installed version and the latest.
 // The notes come from the internet, so the dialog builds them from text nodes; only https links become links.
 async function open(page, answer) {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/updates');
   await expect(page.locator('#save')).toBeVisible();
   if (answer) {
     await page.evaluate((answer) => {

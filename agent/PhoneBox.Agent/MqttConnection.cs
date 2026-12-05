@@ -91,7 +91,7 @@ internal sealed class MqttTrust
 }
 
 /// <summary>
-/// The connection to the MQTT broker (Settings › General › MQTT). The agent holds it while it is enabled and keeps
+/// The connection to the MQTT broker (Settings › Connections › MQTT). The agent holds it while it is enabled and keeps
 /// trying again, with a longer wait after each failure. It subscribes to the topics in the settings and turns their messages
 /// into pushed values (<see cref="MqttFeed"/>), and it publishes only the actions defined in the settings, when an MQTT
 /// widget allowed to control them asks (<see cref="MqttActions"/>).

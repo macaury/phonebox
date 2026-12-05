@@ -2,7 +2,7 @@ import { W } from '../registry.js';
 import { printerWidget } from './klipper.js';
 
 // ---------------------------------------------------------------- OctoPrint printers (OctoPi…): progress and time left
-// The agent polls each OctoPrint server's REST API (Settings › General › OctoPrint printers) only while this widget shows
+// The agent polls each OctoPrint server's REST API (Settings › Connections › OctoPrint printers) only while this widget shows
 // it, and turns its answers into the Klipper widget's shape, so the card is the Klipper printer's. The widget reads
 // /api/octoprint: the printers' names, the connections' states and the print state, never an address or a key.
 

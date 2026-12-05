@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace PhoneBox.Agent;
 
-/// <summary>IP cameras for the Camera widget (Settings › General › Cameras). The addresses carry the cameras'
+/// <summary>IP cameras for the Camera widget (Settings › Widgets & data › Cameras). The addresses carry the cameras'
 /// passwords, so they stay on this computer: the phone only ever gets the picture.</summary>
 public sealed class CameraConfig
 {

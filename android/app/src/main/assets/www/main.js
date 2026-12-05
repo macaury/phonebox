@@ -1875,7 +1875,7 @@ function renderChoices(a) {
   }));
 }
 
-// Allow always arms after the configured seconds (Settings › General › OpenCode prompts); the seconds show on the
+// Allow always arms after the configured seconds (Settings › AI agents › AI coding agent permission prompts); the seconds show on the
 // button itself. A stale countdown never unlocks a newer card (or one whose answer is on its way): every step
 // re-checks which card is current.
 let alwaysCountdown = null;
@@ -2779,7 +2779,7 @@ export function pump() {
   renderNav(req);
 }
 
-// ---------------------------------------------------------------- automatic rotation (Settings › Display › Page switching)
+// ---------------------------------------------------------------- automatic rotation (Settings › Device › Page switching)
 // The panel steps through its own pages on its own: unlike rules and webhooks it never queues a request,
 // so a step that cannot happen now is skipped instead of waiting. Each step scrolls directly: no countdown
 // card, no vibration, no waking a dimmed panel, and it does not count as touching the panel.

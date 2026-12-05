@@ -32,7 +32,7 @@ public sealed record LlamaSwapSnapshot(
 
 /// <summary>
 /// Polls the local llama-swap server (the OpenAI-compatible LLM router): /api/version, /v1/models
-/// and /api/metrics/activity, and reads the in-flight list over its /api/events stream. Runs only while Settings › General › llama-swap has an address;
+/// and /api/metrics/activity, and reads the in-flight list over its /api/events stream. Runs only while Settings › AI agents › llama-swap has an address;
 /// an empty address polls nothing and the snapshot stays null.
 /// </summary>
 public sealed class LlamaSwapMonitor(ConfigStore config, ILogger<LlamaSwapMonitor> log) : BackgroundService

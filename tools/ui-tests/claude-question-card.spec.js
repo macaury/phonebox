@@ -60,7 +60,7 @@ test('a question without choices still points to the terminal', async ({ page })
 });
 
 test('typed answers are offered only while answering questions is on', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/approvals');
   const answer = page.locator('[data-bind="claude.answerQuestions"]');
   const typed = page.locator('#claudeTypedAnswers');
   await expect(answer).not.toBeChecked();

@@ -10,7 +10,7 @@ async function open(page, controls) {
       controls, pages: [{ id: 'p', title: 'P', widgets: [] }] }));
   }, controls);
   await page.setViewportSize({ width: 1280, height: 1000 });
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/system/control');
   return page.locator('#controlSettings').getByRole('combobox', { name: 'Output to listen to (Windows)', exact: true });
 }
 

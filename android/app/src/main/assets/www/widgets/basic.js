@@ -1149,7 +1149,7 @@ W['llama-swap'] = {
         // timer drawing, and the version label would stay stale.
         const reset = () => { seen.clear(); prevEl.clear(); lastData = null; lastDataAt = 0; sum.replaceChildren(dot); dot.className = 'ls-dot'; flightRefs = []; flight.replaceChildren(); flight.style.display = 'none'; stats.style.display = 'none'; foot.style.display = 'none'; };
         if (!d) { list.replaceChildren(h('div', 'empty', t('w.loading'))); reset(); return; }
-        if (d.configured === false) { list.replaceChildren(h('div', 'empty', tp('Set the server address in Settings › General › llama-swap.'))); reset(); return; }
+        if (d.configured === false) { list.replaceChildren(h('div', 'empty', tp('Set the server address in Settings › AI agents › llama-swap.'))); reset(); return; }
         if (!d.connected) { // error: the address is set but the server is down. No error: the first refresh has not finished yet.
           list.replaceChildren(h('div', 'empty', d.error ? tp('llama-swap is offline.') : t('w.loading'))); reset(); return;
         }
@@ -2106,7 +2106,7 @@ W.push = {
 
 // MQTT: the connection's state from /api/mqtt/status (only a kind of error: the phone never gets the broker, the user name or a
 // topic), the values of the keys it lists, read from the pushed values as a Pushed value widget reads them, and, with its
-// control option on (off by default), the actions it lists: buttons, toggles and sliders defined in Settings › General ›
+// control option on (off by default), the actions it lists: buttons, toggles and sliders defined in Settings › Connections ›
 // MQTT › Actions. The phone sends an action's id, and for a slider a number; the topic and the message stay on the computer.
 const MQTT_ERR = (kind) => 's.mqtt.err.' + (['dns', 'refused', 'timeout'].includes(kind) ? 'network' : ['tls', 'auth', 'config'].includes(kind) ? kind : 'other');
 const MQTT_ARM_MS = 4000;
@@ -2147,7 +2147,7 @@ W.mqtt = {
       if (status.state === 'connected') return t('s.cd.connected');
       if (status.state === 'connecting') return t('panel.connecting');
       if (status.state === 'error') return t(MQTT_ERR(status.errorKind));
-      return tp('Turn on MQTT in Settings › General › MQTT.');
+      return tp('Turn on MQTT in Settings › Connections › MQTT.');
     };
     // the parts that are drawn anew when something changes; the actions are built once and only updated, so a redraw
     // never ends a drag on a slider or forgets a tap waiting for its second

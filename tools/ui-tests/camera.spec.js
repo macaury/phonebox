@@ -137,7 +137,7 @@ test('a camera on another page is not asked for', async ({ page }) => {
 test('settings: a camera added in General can be chosen in the widget, and its address is not shown there', async ({ page }) => {
   await show(page, { widget: {}, cameras: [] });
   await page.setViewportSize({ width: 1280, height: 1000 });
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/data/camera');
   await page.locator('#cameraAdd').click();
   const row = page.locator('#cameraList .cam-row').first();
   await row.locator('input').nth(0).fill('Front door');

@@ -198,7 +198,7 @@ public static class ClaudeHook
         => await DecideAsync(input, cfg, approvals, sessions, aborted, source, sessionPrefix, allowQuestions, timeoutSec, workBuddy: null);
 
     /// <summary>
-    /// WorkBuddy shares this with the "always" twist, only while Settings › General › WorkBuddy › Allow always is on
+    /// WorkBuddy shares this with the "always" twist, only while Settings › AI agents › WorkBuddy › Allow always is on
     /// (<see cref="WorkBuddyConfig.AlwaysAllow"/>): a request whose workspace + tool the phone allowed always before is
     /// allowed without a card (logged here, which stays on this computer), and otherwise a read-only request's card
     /// offers "Always allow", remembered here when the phone takes it. The countdown before that button may be pressed

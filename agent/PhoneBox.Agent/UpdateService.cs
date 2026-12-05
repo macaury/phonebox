@@ -457,7 +457,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 if (installed == false)
                 {
                     withoutApp.Add(serial);
-                    SkipOnce(serial, "the PhoneBox app is not installed there, and an update never installs it (Settings › General › Install the phone app does)");
+                    SkipOnce(serial, "the PhoneBox app is not installed there, and an update never installs it (Settings › System › Phone connection › Install the phone app does)");
                     continue;
                 }
                 // updated another way meanwhile (by hand, or from a store): nothing to install, and no retry left (#353)
@@ -514,7 +514,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         if (updated > 0) AppVersion = _latest.Version;
         return updated == 0 && withoutApp.Count > 0
             ? $"The phone app was not updated: {string.Join(", ", withoutApp)} {(withoutApp.Count == 1 ? "does" : "do")} not have it. "
-              + "An update only replaces an installed app; Settings › General › Install the phone app installs it."
+              + "An update only replaces an installed app; Settings › System › Phone connection › Install the phone app installs it."
             : null;
     }
 

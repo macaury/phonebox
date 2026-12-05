@@ -55,9 +55,9 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
     /// The sessions, for everything that sends them anywhere (the live stream, /api/work, the rules). This is the one
     /// place they leave this class, so the title settings are applied here: Claude Code's chats carry a title only
     /// while Settings › Claude Code › "Show session titles on the phone" is on, OpenCode's only while
-    /// Settings › General › "Show OpenCode session titles" is on, Antigravity's only while
-    /// Settings › General › "Show Antigravity chat titles on the phone" is on, and Pi's only while
-    /// Settings › General › "Show Pi session titles" is on. An OpenCode row whose sharing was just turned off
+    /// Settings › AI agents › "Show OpenCode session titles" is on, Antigravity's only while
+    /// Settings › AI agents › "Show Antigravity chat titles on the phone" is on, and Pi's only while
+    /// Settings › AI agents › "Show Pi session titles" is on. An OpenCode row whose sharing was just turned off
     /// also loses the title from its Name — the reader puts the short session id there when titles are off, and the
     /// next monitor refresh (about two seconds) does the same; until then this keeps the title off the phone.
     /// </summary>
@@ -115,7 +115,7 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
                 try { list.AddRange(ReadWorkBuddy()); }
                 catch (Exception ex) { log.LogDebug("workbuddy sessions: {Kind}", ex.GetType().Name); }
             }
-            // OpenCode sessions are off until Settings › General › "Show OpenCode sessions" is enabled; while off,
+            // OpenCode sessions are off until Settings › AI agents › "Show OpenCode sessions" is enabled; while off,
             // the service is not read at all — not even the every-2-seconds GET.
             if (config?.Get().OpenCode.Sessions == true)
             {
@@ -126,12 +126,12 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
                 }
                 catch (Exception ex) { log.LogDebug("opencode sessions: {Msg}", ex.Message); }
             }
-            // Cursor sessions are off until Settings › General › Cursor sessions is enabled.
+            // Cursor sessions are off until Settings › AI agents › Cursor sessions is enabled.
             if (config?.Get().Cursor.Sessions == true)
             {
                 try { list.AddRange(ReadCursor()); } catch (Exception ex) { log.LogDebug("cursor sessions: {Msg}", ex.Message); }
             }
-            // Pi and Gentle Shell sessions are each off until their switch in Settings › General is enabled. They share
+            // Pi and Gentle Shell sessions are each off until their switch in Settings › AI agents is enabled. They share
             // one session format and one reader; only the agent folder and the tool id differ, so a machine with both
             // shows two entries.
             var piSources = PiSources(config?.Get().Pi, config?.Get().GentleShell);
@@ -145,7 +145,7 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
             // A switch that is now off forgets its own folder, so the privacy page's "turning the setting off forgets
             // what was read" holds for each agent while the other keeps running.
             TrimPiCache(piSources.Select(source => source.SessionsRoot));
-            // Antigravity sessions are off until Settings › General › Antigravity sessions is enabled.
+            // Antigravity sessions are off until Settings › AI agents › Antigravity sessions is enabled.
             if (config?.Get().Antigravity.Sessions == true)
             {
                 try { list.AddRange(ReadAntigravity(titles: config!.Get().Antigravity.ShareSessionTitles)); }
@@ -155,7 +155,7 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
             {
                 ClearAntigravityCache();
             }
-            // Vibe sessions are off until Settings › General › Vibe sessions is enabled.
+            // Vibe sessions are off until Settings › AI agents › Vibe sessions is enabled.
             if (config?.Get().Vibe.Sessions == true)
             {
                 try { list.AddRange(ReadVibe(titles: config!.Get().Vibe.ShareSessionTitles)); }

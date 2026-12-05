@@ -3,7 +3,7 @@ import { W } from '../registry.js';
 import { every } from './helpers.js';
 
 // ---------------------------------------------------------------- Bambu Lab printers: the print's progress and time left
-// The agent holds the connection to each printer (Settings › General › Bambu Lab printers) and keeps its last report; the
+// The agent holds the connection to each printer (Settings › Connections › Bambu Lab printers) and keeps its last report; the
 // widget reads /api/bambu: the printers' names, the connections' states and the reports, never an address or a code. The
 // time left counts down here between reports, from when the printer last sent it, and the finish time follows from it.
 

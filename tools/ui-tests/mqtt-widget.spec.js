@@ -48,7 +48,7 @@ test('a value pushed while it is on screen shows up at once', async ({ page }) =
 test('without keys it shows the state only; turned off, it says where to turn it on', async ({ page }) => {
   await open(page, config({}, { mqtt: { enabled: false } }));
   await expect(widget(page).locator('.mq-state')).toHaveClass(/off/);
-  await expect(widget(page).locator('.mq-text')).toHaveText('Turn on MQTT in Settings › General › MQTT.');
+  await expect(widget(page).locator('.mq-text')).toHaveText('Turn on MQTT in Settings › Connections › MQTT.');
   await expect(widget(page).locator('.mq-last')).toHaveText('Last message —');
   await expect(widget(page).locator('.mq-row')).toHaveCount(0);
   await expect(widget(page)).not.toContainText('null');

@@ -20,7 +20,7 @@ public sealed class OctoPrintPrinter
     public string? ApiKey { get; set; }
 }
 
-/// <summary>OctoPrint printers (Settings › General › OctoPrint printers). Off by default.</summary>
+/// <summary>OctoPrint printers (Settings › Connections › OctoPrint printers). Off by default.</summary>
 public sealed class OctoPrintConfig
 {
     /// <summary>A handful is plenty for a desk; every printer is polled on its own.</summary>

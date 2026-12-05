@@ -30,7 +30,7 @@ async function saveWithFailedRequest(page, status) {
 }
 
 test('a hook button asks to save first while the settings have unsaved changes', async ({ page }) => {
-  await page.goto('/settings/#general');
+  await page.goto('/settings/#s/ai/cursor');
   const wsl = page.locator('[data-bind="cursor.watchWsl"]');
   await expect(wsl).toBeAttached();
   await wsl.evaluate(input => { input.checked = !input.checked; input.dispatchEvent(new Event('change', { bubbles: true })); });
