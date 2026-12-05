@@ -62,8 +62,8 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
         _ = Task.Run(() => CpuTempLoop(ct), ct);
 
         var (idle0, total0) = CpuTimes();
-        var net0 = NetBytes(Chosen());
-        var t0 = Stopwatch.GetTimestamp();
+        var net = new NetworkRateSampler(NetBytes, log);
+        net.Sample(Chosen(), Stopwatch.GetTimestamp());
         var tick = 0;
 
         while (!ct.IsCancellationRequested)
@@ -75,11 +75,7 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
             double? cpu = total > 0 ? Math.Clamp(100.0 * (total - (idle1 - idle0)) / total, 0, 100) : null;
             (idle0, total0) = (idle1, total1);
 
-            var net1 = NetBytes(Chosen());
-            var t1 = Stopwatch.GetTimestamp();
-            var secs = Math.Max(0.001, (t1 - t0) / (double)Stopwatch.Frequency);
-            var (down, up) = NetworkRates(net0, net1, secs);
-            (net0, t0) = (net1, t1);
+            var (down, up) = net.Sample(Chosen(), Stopwatch.GetTimestamp());
 
             if (tick++ % 15 == 0) _disks = ReadDisks();
 
@@ -101,9 +97,19 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
                 UptimeSec: Environment.TickCount64 / 1000,
                 Gpus: gpus,
                 CpuPower: _cpuPower,
-                SwapUsedGb: swapTotal > 0 ? Math.Round(swapUsed / Gb, 1) : null,
-                SwapTotalGb: swapTotal > 0 ? Math.Round(swapTotal / Gb, 1) : null));
+                SwapUsedGb: SwapGb(swapUsed, swapTotal).Used,
+                SwapTotalGb: SwapGb(swapUsed, swapTotal).Total));
         }
+    }
+
+    /// <summary>Swap in GB for the panel, or nulls without swap. Checked before rounding and rounded to 0.01 GB, with at
+    /// least 0.01 GB in total, so a small swap (32 MiB) is not "No swap" and a 0.5 GB one doesn't move in 20 % steps.</summary>
+    internal static (double? Used, double? Total) SwapGb(double usedBytes, double totalBytes)
+    {
+        if (!(totalBytes > 0)) return (null, null);
+        const double Gb = 1024d * 1024 * 1024;
+        var total = Math.Max(0.01, Math.Round(totalBytes / Gb, 2));
+        return (Math.Clamp(Math.Round(usedBytes / Gb, 2), 0, total), total);
     }
 
     private Task GpuLoop(CancellationToken ct)
@@ -664,6 +670,8 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
     [DllImport("iphlpapi.dll")]
     private static extern int GetIfEntry2(IntPtr row);
 
+    // the interface list itself can throw (NetworkInformationException on macOS while Wi-Fi drops): the caller,
+    // NetworkRateSampler, skips that reading (#1008)
     private static Dictionary<string, (long Rx, long Tx)> NetBytes(IReadOnlyList<string> chosen)
     {
         var counters = new Dictionary<string, (long Rx, long Tx)>();

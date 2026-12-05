@@ -101,6 +101,9 @@ object Build {
 }
 object SystemClock { @JvmStatic fun elapsedRealtime(): Long = System.nanoTime() / 1_000_000 }
 """,
+    "UtilStubs.kt": """package android.util
+object Log { @JvmStatic fun w(tag: String, msg: String) = 0; @JvmStatic fun i(tag: String, msg: String) = 0 }
+""",
     "ProviderStubs.kt": """package android.provider
 object Settings { object Secure { const val ANDROID_ID = "android_id"; @JvmStatic fun getString(cr: android.content.ContentResolver?, n: String) = "id1" } }
 """,
@@ -118,6 +121,9 @@ class ConnectivityManager {
 """,
     "WebkitStubs.kt": """package androidx.webkit
 object WebViewCompat { @JvmStatic fun getCurrentWebViewPackage(ctx: android.content.Context): android.content.pm.PackageInfo? = null }
+""",
+    "AndroidWebkitStubs.kt": """package android.webkit
+object WebSettings { @JvmStatic fun getDefaultUserAgent(ctx: android.content.Context): String = "" }
 """,
     "RStubs.kt": """package net.oxog.phonebox.deskpanel
 object R { object string { const val pair_failed_unreachable = 1; const val pair_failed_code = 2; const val pair_failed_answer = 3; const val pair_failed_certificate = 4 } }
