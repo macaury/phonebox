@@ -22,6 +22,12 @@ internal interface IEqualizerSystem
 
 internal sealed class RealEqualizerSystem : IEqualizerSystem
 {
+#if WINDOWS
+    // Linux only: Sh lives in Unix/, which the Windows build leaves out, and State() says "unavailable" before any tool is used
+    public bool Has(string tool) => false;
+    public string? Run(string tool, params string[] args) => null;
+    public int? Spawn(string tool, params string[] args) => null;
+#else
     public bool Has(string tool) => Sh.Which(tool) is not null;
     public string? Run(string tool, params string[] args) => Sh.RunWithTimeout(3000, tool, args);
 
@@ -43,6 +49,7 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
         }
         catch { return null; }
     }
+#endif
 
     public bool IsRunning(int pid, string commandLinePart)
     {
