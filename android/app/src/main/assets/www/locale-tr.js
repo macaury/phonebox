@@ -582,6 +582,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "Ekolayzır",
+      "Allow turning the equalizer on and changing it from the phone": "Ekolayzırı telefondan açmaya ve değiştirmeye izin ver",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Bu bilgisayarın çaldığı her şey için on bantlı ekolayzır (PipeWire'lı Linux).",
       "Swap": "Swap",
       "Swap used": "Kullanılan swap",
@@ -1342,6 +1343,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Equalizer off": "Ekolayzır kapalı",
       "Turn on": "Aç",
       "Turn off": "Kapat",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Ekolayzır için PipeWire gerekir (pipewire, pw-cli, pw-dump ve pactl)",
       "The equalizer is available on Linux only": "Ekolayzır yalnızca Linux'ta kullanılabilir",
       "Swap": "Swap",
       "SWAP": "SWAP",

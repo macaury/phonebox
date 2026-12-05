@@ -746,13 +746,19 @@ function equalizerView(box, options) {
   const bands = h('div', 'deck-eq-bands');
   const caption = h('div', 'deck-caption');
   let enabled = false;
+  // like the other widgets that control the computer, the phone may only change it when the widget's option allows it
+  const allowed = options?.control === true;
   const power = button('', () => deckCommand('equalizer', { op: enabled ? 'off' : 'on' }));
   const reset = button(tp('Reset'), () => deckCommand('equalizer', { op: 'reset' }));
+  // turning it off always works, so a widget that may not control it can still turn it off
+  reset.disabled = !allowed;
   const head = h('div', 'deck-eq-head', caption, power, reset);
   root.append(head, bands);
   box.append(root);
   const text = half => (half > 0 ? '+' : '') + (half / 2).toFixed(1).replace('.0', '');
   const hz = f => f >= 1000 ? (f / 1000) + 'k' : String(f);
+  // the range counts half dB (up to 24): what a screen reader says is the gain, like the number on screen
+  const spoken = half => text(half) + ' dB';
   let rows = [], key = '';
   return data => {
     const eq = data.equalizer;
@@ -765,8 +771,10 @@ function equalizerView(box, options) {
       rows = eq.freqs.map((f, band) => {
         const s = slider(tpv('{name} Hz', { name: f }), half => deckCommand('equalizer', { op: 'band', id: band, value: half * 5 }), limit);
         s.input.min = -limit; s.input.max = limit; s.input.step = 1;
-        s.input.addEventListener('input', () => { s.number.textContent = text(+s.input.value); });
-        const set = s.set; s.set = half => { set(half); s.number.textContent = text(+s.input.value); };
+        s.input.disabled = !allowed;
+        const show = () => { s.number.textContent = text(+s.input.value); s.input.setAttribute('aria-valuetext', spoken(+s.input.value)); };
+        s.input.addEventListener('input', show);
+        const set = s.set; s.set = half => { set(half); show(); };
         const el = h('div', 'deck-eq-band', s.number, s.input, h('div', 'deck-eq-hz', hz(f)));
         return { s, el };
       });
@@ -775,6 +783,7 @@ function equalizerView(box, options) {
     enabled = eq.enabled;
     caption.textContent = enabled ? tp('Equalizer on') : tp('Equalizer off');
     power.textContent = enabled ? tp('Turn off') : tp('Turn on');
+    power.disabled = !enabled && !allowed;
     power.setAttribute('aria-pressed', String(enabled));
     rows.forEach((r, i) => r.s.set(Math.round(eq.gains[i] * 2)));
   };

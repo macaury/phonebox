@@ -1251,6 +1251,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "इक्वलाइज़र",
+      "Allow turning the equalizer on and changing it from the phone": "फ़ोन से इक्वलाइज़र चालू करने और बदलने की अनुमति दें",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "इस कंप्यूटर पर चलने वाली हर आवाज़ के लिए दस-बैंड इक्वलाइज़र (PipeWire वाला Linux)।",
       "Swap": "स्वैप",
       "Swap used": "स्वैप उपयोग",
@@ -2026,6 +2027,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Equalizer off": "इक्वलाइज़र बंद",
       "Turn on": "चालू करें",
       "Turn off": "बंद करें",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "इक्वलाइज़र को PipeWire चाहिए (pipewire, pw-cli, pw-dump और pactl)",
       "The equalizer is available on Linux only": "इक्वलाइज़र केवल Linux पर उपलब्ध है",
       "Swap": "स्वैप",
       "SWAP": "स्वैप",

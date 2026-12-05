@@ -113,10 +113,12 @@ public sealed partial class ControlDeck : BackgroundService
     internal static bool BrightnessShown(AgentConfig config) =>
         config.Widgets(enabledPagesOnly: true).Any(w => w.Type == "brightness");
 
-    /// <summary>Whether an enabled page holds an Equalizer widget: only then may the phone turn the equalizer on or move a
-    /// band, so removing or hiding the widget takes that control away. Turning it off is always allowed.</summary>
+    /// <summary>Whether an enabled page holds an Equalizer widget with "Allow turning the equalizer on and changing it from
+    /// the phone" ticked (off by default, like the other widgets that control the computer): only then may the phone turn
+    /// the equalizer on, move a band or reset it, so removing or hiding the widget, or unticking the option, takes that
+    /// control away. Turning it off is always allowed.</summary>
     internal static bool EqualizerShown(AgentConfig config) =>
-        config.Widgets(enabledPagesOnly: true).Any(w => w.Type == "equalizer");
+        config.Widgets(enabledPagesOnly: true).Any(w => w.Type == "equalizer" && w.Bool("control") == true);
 
     /// <summary>Whether a phone's state request may start meters: read now, not from a config taken before an await, so a
     /// request in flight while "Show sound levels on Linux" is turned off starts nothing.</summary>
@@ -447,7 +449,7 @@ public sealed partial class ControlDeck : BackgroundService
                 case "lock": case "monitor-off":
                     ok = Shortcuts.Execute(new Shortcut { Cmd = "builtin:" + kind, Label = kind }, _log, _config.Get()) is null; break;
                 case "equalizer":
-                    if (op != "off" && !EqualizerShown(_config.Get())) return new(false, "Add the Equalizer widget to a page first");
+                    if (op != "off" && !EqualizerShown(_config.Get())) return new(false, "Allow the phone to control the equalizer in the Equalizer widget's settings first");
                     // band: id is the band, value its gain in tenths of a dB; on/off/reset take no value
                     ok = op switch
                     {

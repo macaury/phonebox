@@ -19,6 +19,10 @@ public sealed class EqualizerTests : IDisposable
         public string DefaultSink = "alsa_output.speakers";
         public int? SpawnedPid;
         public long Start = 777;
+        public bool NoDefault;      // pactl cannot say which output is the default
+        public bool FailRoute;      // selecting the equalizer's sink fails
+        public bool FailRestore;    // selecting any other output fails
+        public string[] Sinks = ["alsa_output.speakers", "alsa_output.headphones"];
         /// <summary>Called when pw-dump is asked, so a test can act while the equalizer is busy.</summary>
         public Action? OnDump;
         /// <summary>Called when the chain is spawned.</summary>
@@ -28,8 +32,13 @@ public sealed class EqualizerTests : IDisposable
         {
             Calls.Add(tool + " " + string.Join(' ', args));
             if (tool == "pw-dump") { OnDump?.Invoke(); return SinkUp ? Dump : "[]"; }
-            if (tool == "pactl" && args is ["get-default-sink"]) return DefaultSink + "\n";
-            if (tool == "pactl" && args is ["set-default-sink", var name]) DefaultSink = name;
+            if (tool == "pactl" && args is ["get-default-sink"]) return NoDefault ? "" : DefaultSink + "\n";
+            if (tool == "pactl" && args is ["list", "short", "sinks"]) return string.Join('\n', Sinks.Select((n, i) => $"{i}\t{n}\tPipeWire\ts32le 2ch 48000Hz\tRUNNING"));
+            if (tool == "pactl" && args is ["set-default-sink", var name])
+            {
+                if (name == AudioEqualizer.SinkName ? FailRoute : FailRestore) return null;
+                DefaultSink = name;
+            }
             return "";
         }
         public int? Spawn(string tool, params string[] args) { Calls.Add("spawn " + tool + " " + string.Join(' ', args)); SinkUp = true; OnSpawn?.Invoke(); return SpawnedPid = 4242; }
@@ -306,5 +315,74 @@ public sealed class EqualizerTests : IDisposable
         }
         finally { system.Kill(pid!.Value); }
         Assert.True(SpinWait.SpinUntil(() => !Alive(pid!.Value), 5000), "Kill did not stop the chain");
+    }
+
+    [Fact]
+    public void WithoutAKnownOutputNothingStartsAndTheDefaultIsLeftAlone()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        // playback pinned to no output could be routed into the equalizer's own sink and feed back
+        var system = new FakeSystem { NoDefault = true };
+        var eq = Make(system);
+        Assert.False(eq.Enable());
+        Assert.DoesNotContain(system.Calls, c => c.StartsWith("spawn"));
+        Assert.DoesNotContain(system.Calls, c => c.StartsWith("pactl set-default-sink"));
+        Assert.False(eq.State().Enabled);
+    }
+
+    [Fact]
+    public void WhenTheEqualizersSinkIsAlreadyTheDefaultTheLastKnownOutputIsUsed()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var first = new FakeSystem();
+        Assert.True(Make(first).Enable()); // remembers alsa_output.speakers
+        var later = new FakeSystem { DefaultSink = AudioEqualizer.SinkName }; // the chain died, the default still points at it
+        var eq = Make(later);
+        Assert.True(eq.Enable());
+        Assert.Contains("target.object = \"alsa_output.speakers\"", File.ReadAllText(eq.ConfigPath));
+    }
+
+    [Fact]
+    public void IfTheOutputDoesNotSwitchTheStartIsUndoneAndNotReportedAsOn()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var system = new FakeSystem { FailRoute = true };
+        var eq = Make(system);
+        Assert.False(eq.Enable());
+        Assert.Contains("kill 4242", system.Calls);
+        Assert.Equal("alsa_output.speakers", system.DefaultSink);
+        Assert.False(eq.State().Enabled);
+        Assert.False(JsonDocument.Parse(File.ReadAllText(Path.Combine(_dir, "equalizer.json"))).RootElement.GetProperty("Enabled").GetBoolean());
+    }
+
+    [Fact]
+    public void IfTheOutputIsThereButCannotBeRestoredTheEqualizerStaysOnToTryAgain()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var system = new FakeSystem();
+        var eq = Make(system);
+        Assert.True(eq.Enable());
+        system.FailRestore = true; // alsa_output.speakers is listed but selecting it fails
+        system.Calls.Clear();
+        Assert.False(eq.Disable());
+        Assert.DoesNotContain(system.Calls, c => c.StartsWith("kill"));
+        Assert.True(eq.State().Enabled);
+        system.FailRestore = false;
+        Assert.True(eq.Disable()); // and it works once the output can be selected
+        Assert.Contains("kill 4242", system.Calls);
+    }
+
+    [Fact]
+    public void AnOutputThatIsGoneCannotBeRestoredButTheEqualizerStillTurnsOff()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var system = new FakeSystem();
+        var eq = Make(system);
+        Assert.True(eq.Enable());
+        system.FailRestore = true;
+        system.Sinks = ["alsa_output.headphones"]; // the speakers were unplugged
+        Assert.True(eq.Disable());
+        Assert.Contains("kill 4242", system.Calls);
+        Assert.False(eq.State().Enabled);
     }
 }

@@ -1251,6 +1251,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "等化器",
+      "Allow turning the equalizer on and changing it from the phone": "允許從手機開啟並調整等化器",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "適用於這台電腦播放的所有聲音的十段等化器（Linux 搭配 PipeWire）。",
       "Swap": "交換空間",
       "Swap used": "已用交換空間",
@@ -2026,6 +2027,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Equalizer off": "等化器已關閉",
       "Turn on": "開啟",
       "Turn off": "關閉",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "等化器需要 PipeWire（pipewire、pw-cli、pw-dump 和 pactl）",
       "The equalizer is available on Linux only": "等化器僅適用於 Linux",
       "Swap": "交換空間",
       "SWAP": "交換空間",

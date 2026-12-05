@@ -1251,6 +1251,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "المعادل",
+      "Allow turning the equalizer on and changing it from the phone": "السماح بتشغيل المعادل وتغييره من الهاتف",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "معادل من عشرة نطاقات لكل ما يشغّله هذا الكمبيوتر (Linux مع PipeWire).",
       "Swap": "ذاكرة التبديل",
       "Swap used": "ذاكرة التبديل المستخدمة",
@@ -2061,6 +2062,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Equalizer off": "المعادل متوقف",
       "Turn on": "تشغيل",
       "Turn off": "إيقاف",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "يحتاج المعادل إلى PipeWire (pipewire وpw-cli وpw-dump وpactl)",
       "The equalizer is available on Linux only": "المعادل متاح على Linux فقط",
       "Swap": "ذاكرة التبديل",
       "SWAP": "ذاكرة التبديل",

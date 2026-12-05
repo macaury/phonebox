@@ -1246,6 +1246,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     },
     "catalog": {
       "Equalizer": "Egalizator",
+      "Allow turning the equalizer on and changing it from the phone": "Permite pornirea și modificarea egalizatorului de pe telefon",
       "Ten-band equalizer for everything this computer plays (Linux with PipeWire).": "Egalizator cu zece benzi pentru tot ce redă acest computer (Linux cu PipeWire).",
       "Swap": "Swap",
       "Swap used": "Swap folosit",
@@ -2021,6 +2022,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "Equalizer off": "Egalizator oprit",
       "Turn on": "Pornește",
       "Turn off": "Oprește",
+      "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)": "Egalizatorul necesită PipeWire (pipewire, pw-cli, pw-dump și pactl)",
       "The equalizer is available on Linux only": "Egalizatorul este disponibil doar pe Linux",
       "Swap": "Swap",
       "SWAP": "SWAP",

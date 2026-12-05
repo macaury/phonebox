@@ -271,14 +271,26 @@ public sealed class AudioEqualizer
     private bool EnableLocked(CancellationToken ct)
     {
         if (!Supported) return false;
+        var started = false;
         if (FindNode() is null)
         {
+            // Playback is pinned to a real output: without one the session manager could route it into the equalizer's own
+            // sink and feed it back. If the default is not known (or is already our sink) the last known output is used,
+            // and with none at all nothing starts.
             var output = CurrentDefaultOutput();
-            if (output is not null && output != SinkName) _saved.PreviousOutput = output;
+            var target = output is not null && output != SinkName ? output : _saved.PreviousOutput;
+            if (target is null) return false;
+            _saved.PreviousOutput = target;
             if (!StartChain(ct)) return false;
+            started = true;
+        }
+        if (_system.Run("pactl", "set-default-sink", SinkName) is null)
+        {
+            // the output did not switch, so nothing plays through the equalizer: this start did not happen
+            if (started && _saved.Pid is { } pid) Abandon(pid);
+            return false;
         }
         _saved.Enabled = true; Persist();
-        _system.Run("pactl", "set-default-sink", SinkName);
         Publish(true);
         return ApplyGains();
     }
@@ -288,7 +300,13 @@ public sealed class AudioEqualizer
         lock (_gate)
         {
             if (!Supported) return false;
-            if (_saved.PreviousOutput is { } previous) _system.Run("pactl", "set-default-sink", previous);
+            if (_saved.PreviousOutput is { } previous)
+            {
+                // An output that is there but could not be selected keeps the equalizer on and the sound where it is, to try
+                // again; one that is gone (unplugged) cannot be restored, and the sound server picks another default.
+                if (_system.Run("pactl", "set-default-sink", previous) is null && SinkExists(previous)) return false;
+                _saved.PreviousOutput = null;
+            }
             if (_saved.Pid is { } pid && _system.IsOurs(pid, ConfigPath, _saved.PidStart)) _system.Kill(pid);
             _saved.Enabled = false; _saved.Pid = null; _saved.PidStart = null; _nodeId = null; Persist();
             Publish(false);
@@ -316,6 +334,14 @@ public sealed class AudioEqualizer
             _saved.Gains = new double[Freqs.Length]; Persist(); PublishGains();
             return FindNode() is null || ApplyGains();
         }
+    }
+
+    /// <summary>Whether a sound output of this name exists. When the list cannot be read it is assumed to, so a failure to
+    /// restore is retried rather than skipped.</summary>
+    private bool SinkExists(string name)
+    {
+        var list = _system.Run("pactl", "list", "short", "sinks");
+        return list is null || list.Split('\n').Any(line => line.Split('\t') is { Length: > 1 } fields && fields[1] == name);
     }
 
     private string? CurrentDefaultOutput()

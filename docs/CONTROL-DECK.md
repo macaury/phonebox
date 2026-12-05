@@ -201,8 +201,13 @@ the computer plays. It needs PipeWire with `pw-cli`, `pw-dump` and `pactl` (the 
   **Reset** sets every band to 0 dB. The curve and the on/off choice are kept in `equalizer.json` next to `agent.log`,
   and the agent turns the equalizer on again at start when it was on.
 - Playing into another output later (a Bluetooth headset, say) is not equalized: the chain plays into the output it
-  started with. Turn it off and on after changing the default output.
+  started with. To move it to another output, turn the equalizer **off** first (that gives the old output back), pick the
+  new output as the default, then turn the equalizer **on** again. Turning it off and on after picking the output would
+  only bring the old output back and capture it again.
+- If the computer cannot say which output is the default, the equalizer does not start rather than risk playing into
+  itself; and if it cannot switch to its own output, the start is undone and reported as failed.
 - The phone only sends a band number and a gain; the agent runs no command the phone supplies.
-- Turning it on, moving a band and **Reset** work only while an Equalizer widget is on an enabled page, so removing
-  or hiding the widget takes the control away (turning it off always works), and a restart brings the equalizer back
-  only while the widget is on a page.
+- Like the other widgets that control the computer, the phone may turn it on, move a band or **Reset** only while an
+  Equalizer widget on an enabled page has **Allow turning the equalizer on and changing it from the phone** ticked (off by
+  default). Removing or hiding the widget, or unticking the option, takes that control away; turning it off always
+  works, and a restart brings the equalizer back only while such a widget is on a page.
