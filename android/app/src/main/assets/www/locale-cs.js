@@ -2022,6 +2022,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
     "panel": {
       "Equalizer": "Ekvalizér",
       "Equalizer on": "Ekvalizér zapnutý",
+      "{name} Hz": "{name} Hz",
       "Equalizer off": "Ekvalizér vypnutý",
       "Turn on": "Zapnout",
       "Turn off": "Vypnout",
