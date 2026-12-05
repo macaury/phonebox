@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
@@ -16,7 +17,11 @@ internal interface IEqualizerSystem
     string? Run(string tool, params string[] args);
     /// <summary>Starts a long-running tool and returns its process id, or null when it did not start.</summary>
     int? Spawn(string tool, params string[] args);
-    bool IsRunning(int pid, string commandLinePart);
+    /// <summary>Whether the process with this id is the equalizer's own chain: the pipewire program started with exactly
+    /// this configuration file and, when known, the start time recorded at spawn (a recycled id is another process).</summary>
+    bool IsOurs(int pid, string configPath, long? startTime);
+    /// <summary>The process's start time (an opaque number that does not change while it runs), or null when unknown.</summary>
+    long? StartTime(int pid);
     void Kill(int pid);
 }
 
@@ -27,37 +32,93 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
     public bool Has(string tool) => false;
     public string? Run(string tool, params string[] args) => null;
     public int? Spawn(string tool, params string[] args) => null;
+    public bool IsOurs(int pid, string configPath, long? startTime) => false;
+    public long? StartTime(int pid) => null;
+    public void Kill(int pid) { }
 #else
+    // The processes this agent started, kept for as long as they run: disposing a Process closes its pipes, and a chain
+    // that writes to a closed pipe can be killed by SIGPIPE.
+    private readonly ConcurrentDictionary<int, Process> _children = new();
+
     public bool Has(string tool) => Sh.Which(tool) is not null;
     public string? Run(string tool, params string[] args) => Sh.RunWithTimeout(3000, tool, args);
 
     public int? Spawn(string tool, params string[] args)
     {
         if (Sh.Which(tool) is not { } path) return null;
+        Process? process = null;
         try
         {
             var psi = new ProcessStartInfo(path) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true,
                 RedirectStandardError = true, WorkingDirectory = AppPaths.NeutralCwd };
             foreach (var a in args) psi.ArgumentList.Add(a);
-            using var process = Process.Start(psi);
+            process = Process.Start(psi);
             if (process is null) return null;
+            var id = process.Id;
+            _children[id] = process; // before the exit handler can look for it
+            process.EnableRaisingEvents = true;
+            process.Exited += (_, _) => { if (_children.TryRemove(id, out var done)) done.Dispose(); };
             // nobody reads these pipes: the sound server's chatter must not fill them and stall it
             process.OutputDataReceived += static (_, _) => { };
             process.ErrorDataReceived += static (_, _) => { };
             process.BeginOutputReadLine(); process.BeginErrorReadLine();
-            return process.Id;
+            return id;
         }
-        catch { return null; }
+        catch
+        {
+            try { process?.Kill(); } catch { }
+            if (process is not null) { _children.TryRemove(process.Id, out _); process.Dispose(); }
+            return null;
+        }
     }
-#endif
 
-    public bool IsRunning(int pid, string commandLinePart)
+    public bool IsOurs(int pid, string configPath, long? startTime)
     {
-        try { return File.ReadAllText($"/proc/{pid}/cmdline").Replace('\0', ' ').Contains(commandLinePart, StringComparison.Ordinal); }
+        try
+        {
+            if (!CommandLineIsOurs(File.ReadAllText($"/proc/{pid}/cmdline"), configPath)) return false;
+            return startTime is not { } wanted || StartTime(pid) == wanted;
+        }
         catch { return false; }
     }
 
-    public void Kill(int pid) { try { Process.GetProcessById(pid).Kill(); } catch { } }
+    public long? StartTime(int pid)
+    {
+        try { return StartTicksIn(File.ReadAllText($"/proc/{pid}/stat")); }
+        catch { return null; }
+    }
+
+    public void Kill(int pid)
+    {
+        try
+        {
+            if (_children.TryGetValue(pid, out var child)) child.Kill();
+            else Process.GetProcessById(pid).Kill();
+        }
+        catch { }
+    }
+#endif
+
+    /// <summary>Whether a /proc cmdline (arguments separated by NUL) is the pipewire program run with exactly
+    /// <c>-c configPath</c>: the program's name and the whole path, not a substring of any process that mentions the file.</summary>
+    internal static bool CommandLineIsOurs(string cmdline, string configPath)
+    {
+        var args = cmdline.Split('\0', StringSplitOptions.RemoveEmptyEntries);
+        if (args.Length < 3 || Path.GetFileName(args[0]) != "pipewire") return false;
+        for (var i = 1; i + 1 < args.Length; i++)
+            if (args[i] == "-c" && args[i + 1] == configPath) return true;
+        return false;
+    }
+
+    /// <summary>The start time (field 22, in clock ticks since boot) of a /proc/pid/stat line. The command name is the
+    /// second field and may hold spaces and parentheses, so the fields are counted from the last closing parenthesis.</summary>
+    internal static long? StartTicksIn(string stat)
+    {
+        var close = stat.LastIndexOf(')');
+        if (close < 0 || close + 2 > stat.Length) return null;
+        var fields = stat[(close + 2)..].Split(' ');
+        return fields.Length > 19 && long.TryParse(fields[19], NumberStyles.None, CultureInfo.InvariantCulture, out var ticks) ? ticks : null;
+    }
 }
 
 /// <summary>
@@ -76,14 +137,22 @@ public sealed class AudioEqualizer
     internal const string OutputName = "phonebox_eq_out";
     private const double Q = 1.41; // about one octave wide: neighbouring bands overlap into a smooth curve
     private const int CheckEveryMs = 4000;
+    /// <summary>How long a start may take in all: one deadline for every look at the sound server, not one per look.</summary>
+    private const int StartupMs = 3000;
 
     private readonly IEqualizerSystem _system;
     private readonly string _dir;
     private readonly Func<long> _now;
+    // _gate serializes everything that talks to the sound server and may take seconds (a start, a stop, a fader). What the
+    // phone reads is a copy under _view, which nothing holds for long, so a snapshot never waits for the sound server.
     private readonly Lock _gate = new();
+    private readonly Lock _view = new();
+    private readonly Action<Action> _background;
     private Saved _saved;
     private int? _nodeId;
     private bool _enabled;
+    private double[] _shownGains;
+    private bool _refreshing;
     private long? _checkedAt;
 
     private sealed class Saved
@@ -92,14 +161,20 @@ public sealed class AudioEqualizer
         public double[] Gains { get; set; } = new double[10];
         public string? PreviousOutput { get; set; }
         public int? Pid { get; set; }
+        /// <summary>The chain's start time when it was spawned: tells it from a later process that got the same id.</summary>
+        public long? PidStart { get; set; }
     }
 
     public AudioEqualizer() : this(new RealEqualizerSystem(), AppPaths.LocalDir, () => Environment.TickCount64) { }
 
-    internal AudioEqualizer(IEqualizerSystem system, string dir, Func<long> now)
+    /// <param name="background">Runs the periodic look at the sound server; a test passes one that runs it at once.</param>
+    internal AudioEqualizer(IEqualizerSystem system, string dir, Func<long> now, Action<Action>? background = null)
     {
         _system = system; _dir = dir; _now = now;
+        // a thread of its own: the look waits on external tools and must not hold a pool thread the rest of the agent needs
+        _background = background ?? (work => _ = Task.Factory.StartNew(work, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default));
         _saved = Load();
+        _shownGains = [.. _saved.Gains];
     }
 
     private string StatePath => Path.Combine(_dir, "equalizer.json");
@@ -127,43 +202,85 @@ public sealed class AudioEqualizer
     internal static double Clamp(double gain) =>
         double.IsFinite(gain) ? Math.Round(Math.Clamp(gain, -Limit, Limit) / Step) * Step : 0;
 
-    /// <summary>The state for the phone. Whether the sink exists is looked up at most every few seconds: the phone asks
-    /// for the controls state several times a second.</summary>
+    /// <summary>The state for the phone, from what is already known: it never waits for a start in progress or for the
+    /// sound server. Whether the sink exists is looked up in the background at most every few seconds (the phone asks
+    /// for the controls state several times a second); a start or a stop publishes its own result at once.</summary>
     public EqualizerState State()
     {
-        lock (_gate)
+        if (!Supported)
         {
-            if (!Supported) return new(false, false, OperatingSystem.IsLinux() ? "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)" : "The equalizer is available on Linux only", Freqs, _saved.Gains, Limit);
-            var now = _now();
-            if (_checkedAt is not { } last || now - last >= CheckEveryMs || now < last) { _enabled = FindNode() is not null; _checkedAt = now; }
-            return new(true, _enabled, null, Freqs, _saved.Gains, Limit);
+            double[] gains; lock (_view) gains = _shownGains;
+            return new(false, false, OperatingSystem.IsLinux() ? "The equalizer needs PipeWire (pipewire, pw-cli, pw-dump and pactl)" : "The equalizer is available on Linux only", Freqs, gains, Limit);
         }
+        LookIfDue();
+        lock (_view) return new(true, _enabled, null, Freqs, _shownGains, Limit);
     }
 
-    /// <summary>Turns the equalizer on at agent start when it was on before (the sound server forgets it at a restart).</summary>
+    private void LookIfDue()
+    {
+        lock (_view)
+        {
+            var now = _now();
+            if (_refreshing || (_checkedAt is { } last && now - last < CheckEveryMs && now >= last)) return;
+            _refreshing = true;
+        }
+        _background(() =>
+        {
+            try { Look(); }
+            catch { }
+            finally { lock (_view) _refreshing = false; }
+        });
+    }
+
+    /// <summary>Looks for the sink and publishes whether it is there. Skipped while a start, a stop or a fader holds the
+    /// sound server: that one publishes its own result.</summary>
+    internal void Look()
+    {
+        if (!_gate.TryEnter()) return;
+        try { Publish(FindNode() is not null); }
+        finally { _gate.Exit(); }
+    }
+
+    private void Publish(bool enabled)
+    {
+        lock (_view) { _enabled = enabled; _checkedAt = _now(); }
+    }
+
+    private void PublishGains()
+    {
+        lock (_view) _shownGains = [.. _saved.Gains];
+    }
+
+    /// <summary>Turns the equalizer on at agent start when it was on before (the sound server forgets it at a restart).
+    /// Deciding and starting are one step under the lock: an off command that comes in between cannot be overwritten.</summary>
     public void RestoreIfWanted()
     {
-        bool wanted;
-        lock (_gate) wanted = _saved.Enabled && Supported && FindNode() is null;
-        if (wanted) Enable();
-    }
-
-    public bool Enable()
-    {
         lock (_gate)
         {
-            if (!Supported) return false;
-            if (FindNode() is null)
-            {
-                var output = CurrentDefaultOutput();
-                if (output is not null && output != SinkName) _saved.PreviousOutput = output;
-                if (!StartChain()) return false;
-            }
-            _saved.Enabled = true; Persist();
-            _system.Run("pactl", "set-default-sink", SinkName);
-            _enabled = true; _checkedAt = _now();
-            return ApplyGains();
+            if (_saved.Enabled && Supported && FindNode() is null) EnableLocked(default);
         }
+    }
+
+    /// <summary>Turns it on. A cancellation before the start is confirmed stops the chain it started and changes nothing
+    /// else; after that the equalizer is on.</summary>
+    public bool Enable(CancellationToken ct = default)
+    {
+        lock (_gate) return EnableLocked(ct);
+    }
+
+    private bool EnableLocked(CancellationToken ct)
+    {
+        if (!Supported) return false;
+        if (FindNode() is null)
+        {
+            var output = CurrentDefaultOutput();
+            if (output is not null && output != SinkName) _saved.PreviousOutput = output;
+            if (!StartChain(ct)) return false;
+        }
+        _saved.Enabled = true; Persist();
+        _system.Run("pactl", "set-default-sink", SinkName);
+        Publish(true);
+        return ApplyGains();
     }
 
     public bool Disable()
@@ -172,9 +289,9 @@ public sealed class AudioEqualizer
         {
             if (!Supported) return false;
             if (_saved.PreviousOutput is { } previous) _system.Run("pactl", "set-default-sink", previous);
-            if (_saved.Pid is { } pid && _system.IsRunning(pid, ConfigPath)) _system.Kill(pid);
-            _saved.Enabled = false; _saved.Pid = null; _nodeId = null; Persist();
-            _enabled = false; _checkedAt = _now();
+            if (_saved.Pid is { } pid && _system.IsOurs(pid, ConfigPath, _saved.PidStart)) _system.Kill(pid);
+            _saved.Enabled = false; _saved.Pid = null; _saved.PidStart = null; _nodeId = null; Persist();
+            Publish(false);
             return true;
         }
     }
@@ -186,7 +303,7 @@ public sealed class AudioEqualizer
         lock (_gate)
         {
             if (!Supported) return false;
-            _saved.Gains[band] = Clamp(gain); Persist();
+            _saved.Gains[band] = Clamp(gain); Persist(); PublishGains();
             return FindNode() is null || ApplyGains();
         }
     }
@@ -196,7 +313,7 @@ public sealed class AudioEqualizer
         lock (_gate)
         {
             if (!Supported) return false;
-            _saved.Gains = new double[Freqs.Length]; Persist();
+            _saved.Gains = new double[Freqs.Length]; Persist(); PublishGains();
             return FindNode() is null || ApplyGains();
         }
     }
@@ -207,19 +324,31 @@ public sealed class AudioEqualizer
         return string.IsNullOrEmpty(info) ? null : info;
     }
 
-    private bool StartChain()
+    private bool StartChain(CancellationToken ct)
     {
         try { Directory.CreateDirectory(_dir); AppPaths.WriteAllTextPrivate(ConfigPath, BuildConfig(_saved.Gains, _saved.PreviousOutput)); }
         catch { return false; }
         // an old process of ours that is still alive but has no sink (a crashed chain) is replaced
-        if (_saved.Pid is { } old && _system.IsRunning(old, ConfigPath)) _system.Kill(old);
+        if (_saved.Pid is { } old && _system.IsOurs(old, ConfigPath, _saved.PidStart)) _system.Kill(old);
         _saved.Pid = _system.Spawn("pipewire", "-c", ConfigPath);
-        if (_saved.Pid is null) return false;
-        for (var i = 0; i < 30; i++)
+        _saved.PidStart = null;
+        if (_saved.Pid is not { } pid) return false;
+        _saved.PidStart = _system.StartTime(pid);
+        Persist(); // its identity is kept from here on, so a restart of the agent can still tell it from another process
+        var clock = Stopwatch.StartNew();
+        while (clock.ElapsedMilliseconds < StartupMs && !ct.IsCancellationRequested)
         {
-            if (FindNode() is not null) return true;
-            Thread.Sleep(100);
+            if (FindNode() is not null) return !ct.IsCancellationRequested || Abandon(pid);
+            ct.WaitHandle.WaitOne(100);
         }
+        return Abandon(pid);
+    }
+
+    /// <summary>A chain that did not come up in time, or whose request was cancelled, is not left running half way.</summary>
+    private bool Abandon(int pid)
+    {
+        _system.Kill(pid);
+        _saved.Pid = null; _saved.PidStart = null; _nodeId = null; Persist();
         return false;
     }
 

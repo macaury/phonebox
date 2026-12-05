@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Diagnostics;
 using PhoneBox.Agent;
 using Xunit;
 
@@ -17,21 +18,29 @@ public sealed class EqualizerTests : IDisposable
         public bool SinkUp;
         public string DefaultSink = "alsa_output.speakers";
         public int? SpawnedPid;
+        public long Start = 777;
+        /// <summary>Called when pw-dump is asked, so a test can act while the equalizer is busy.</summary>
+        public Action? OnDump;
+        /// <summary>Called when the chain is spawned.</summary>
+        public Action? OnSpawn;
         public bool Has(string tool) => !missing.Contains(tool);
         public string? Run(string tool, params string[] args)
         {
             Calls.Add(tool + " " + string.Join(' ', args));
-            if (tool == "pw-dump") return SinkUp ? Dump : "[]";
+            if (tool == "pw-dump") { OnDump?.Invoke(); return SinkUp ? Dump : "[]"; }
             if (tool == "pactl" && args is ["get-default-sink"]) return DefaultSink + "\n";
             if (tool == "pactl" && args is ["set-default-sink", var name]) DefaultSink = name;
             return "";
         }
-        public int? Spawn(string tool, params string[] args) { Calls.Add("spawn " + tool + " " + string.Join(' ', args)); SinkUp = true; return SpawnedPid = 4242; }
-        public bool IsRunning(int pid, string part) => SinkUp && pid == SpawnedPid;
+        public int? Spawn(string tool, params string[] args) { Calls.Add("spawn " + tool + " " + string.Join(' ', args)); SinkUp = true; OnSpawn?.Invoke(); return SpawnedPid = 4242; }
+        // the same pid with another start time is another process that took the number
+        public bool IsOurs(int pid, string config, long? startTime) => SinkUp && pid == SpawnedPid && (startTime is null || startTime == Start);
+        public long? StartTime(int pid) => pid == SpawnedPid ? Start : null;
         public void Kill(int pid) { Calls.Add("kill " + pid); SinkUp = false; }
     }
 
-    private AudioEqualizer Make(FakeSystem system) => new(system, _dir, () => 1_000_000);
+    // the periodic look at the sound server runs at once here, so State() answers from a fresh look like before
+    private AudioEqualizer Make(FakeSystem system) => new(system, _dir, () => 1_000_000, work => work());
 
     [Theory]
     [InlineData(0, 0)]
@@ -173,5 +182,129 @@ public sealed class EqualizerTests : IDisposable
         var after = new FakeSystem();
         Make(after).RestoreIfWanted();
         Assert.DoesNotContain(after.Calls, c => c.StartsWith("spawn"));
+    }
+
+    [Fact]
+    public void TheStateIsNotHeldUpByAStartInProgress()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        // pw-dump hangs while the chain starts: a snapshot of the controls must still answer at once
+        using var release = new ManualResetEventSlim();
+        using var inDump = new ManualResetEventSlim();
+        var system = new FakeSystem { OnDump = () => { inDump.Set(); release.Wait(15000); } };
+        var eq = new AudioEqualizer(system, _dir, () => 1_000_000); // the real background look
+        // dedicated threads: a blocked start must not compete with the snapshot for a pool thread on a busy machine
+        var start = Task.Factory.StartNew(() => eq.Enable(), TaskCreationOptions.LongRunning);
+        Assert.True(inDump.Wait(10000));
+        var state = Task.Factory.StartNew(() => eq.State(), TaskCreationOptions.LongRunning);
+        Assert.True(state.Wait(4000), "State() waited for the start");
+        Assert.True(state.Result.Available);
+        release.Set();
+        Assert.True(start.Wait(15000));
+    }
+
+    [Fact]
+    public void AStartThatIsNeverConfirmedGivesUpAfterOneDeadlineAndStopsItsChain()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var system = new FakeSystem();
+        system.OnSpawn = () => system.SinkUp = false; // the chain starts but the sink never appears
+        var eq = Make(system);
+        var clock = Stopwatch.StartNew();
+        Assert.False(eq.Enable());
+        Assert.InRange(clock.ElapsedMilliseconds, 2500, 8000);
+        Assert.Contains("kill 4242", system.Calls);
+        Assert.NotEqual(AudioEqualizer.SinkName, system.DefaultSink);
+        Assert.False(eq.State().Enabled);
+    }
+
+    [Fact]
+    public void ARequestCancelledDuringTheStartStopsTheChainAndLeavesTheOutputAlone()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        using var cts = new CancellationTokenSource();
+        var system = new FakeSystem();
+        system.OnSpawn = () => cts.Cancel(); // the phone gave up while the chain was starting
+        var eq = Make(system);
+        Assert.False(eq.Enable(cts.Token));
+        Assert.Contains("kill 4242", system.Calls);
+        Assert.Equal("alsa_output.speakers", system.DefaultSink); // never made the default
+        Assert.False(eq.State().Enabled);
+        Assert.False(JsonDocument.Parse(File.ReadAllText(Path.Combine(_dir, "equalizer.json"))).RootElement.GetProperty("Enabled").GetBoolean());
+    }
+
+    [Fact]
+    public void ARecycledProcessIdIsNeverKilled()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var system = new FakeSystem();
+        var eq = Make(system);
+        Assert.True(eq.Enable());
+        Assert.Equal(777, JsonDocument.Parse(File.ReadAllText(Path.Combine(_dir, "equalizer.json"))).RootElement.GetProperty("PidStart").GetInt64());
+        system.Start = 999; // our chain is gone and another process now has the number
+        system.Calls.Clear();
+        Assert.True(eq.Disable());
+        Assert.DoesNotContain(system.Calls, c => c.StartsWith("kill"));
+    }
+
+    [Theory]
+    [InlineData("pipewire\0-c\0/data/equalizer.conf\0", true)]
+    [InlineData("/usr/bin/pipewire\0-c\0/data/equalizer.conf\0", true)]
+    [InlineData("vim\0/data/equalizer.conf\0", false)]
+    [InlineData("pipewire\0-c\0/data/equalizer.conf.bak\0", false)]
+    [InlineData("pipewire\0-c\0/other/equalizer.conf\0", false)]
+    [InlineData("pipewire\0--config\0/data/equalizer.conf\0", false)]
+    [InlineData("pipewire-pulse\0-c\0/data/equalizer.conf\0", false)]
+    [InlineData("", false)]
+    public void OnlyThePipewireChainRunWithTheExactConfigurationIsOurs(string cmdline, bool ours) =>
+        Assert.Equal(ours, RealEqualizerSystem.CommandLineIsOurs(cmdline, "/data/equalizer.conf"));
+
+    [Theory]
+    [InlineData("4242 (pipewire) S 1 4242 4242 0 -1 4194560 100 0 0 0 1 1 0 0 20 0 3 0 987654 1000 100", 987654L)]
+    [InlineData("4242 (my (odd) name) S 1 4242 4242 0 -1 4194560 100 0 0 0 1 1 0 0 20 0 3 0 55 1000 100", 55L)]
+    [InlineData("garbage", null)]
+    [InlineData("4242 (x) S 1 2", null)]
+    public void TheStartTimeIsFieldTwentyTwoOfProcStat(string stat, long? expected) =>
+        Assert.Equal(expected, RealEqualizerSystem.StartTicksIn(stat));
+
+    [Fact]
+    public void AnOffCommandThatArrivesWhileRestoringIsNotOverwritten()
+    {
+        if (!OperatingSystem.IsLinux()) return;
+        var first = new FakeSystem();
+        Assert.True(Make(first).Enable()); // saved as on
+        var later = new FakeSystem { DefaultSink = "alsa_output.speakers" }; // a new sound server: no sink yet
+        var eq = Make(later);
+        Task? off = null;
+        later.OnDump = () => { off ??= Task.Factory.StartNew(() => eq.Disable(), TaskCreationOptions.LongRunning); Thread.Sleep(200); }; // the off command comes in during the restore
+        eq.RestoreIfWanted();
+        Assert.NotNull(off);
+        Assert.True(off!.Wait(15000));
+        Assert.False(JsonDocument.Parse(File.ReadAllText(Path.Combine(_dir, "equalizer.json"))).RootElement.GetProperty("Enabled").GetBoolean());
+        Assert.False(eq.State().Enabled);
+    }
+
+    // a killed child can stay a zombie until it is reaped, and /proc/<pid> can vanish between two reads
+    private static bool Alive(int pid)
+    {
+        try { return !File.ReadAllText($"/proc/{pid}/stat").Contains(") Z"); }
+        catch { return false; }
+    }
+
+    [Fact]
+    public void AChainKeepsItsOutputPipesAndSurvivesWritingToThem()
+    {
+        if (!OperatingSystem.IsLinux() || Sh.Which("sh") is null) return;
+        var system = new RealEqualizerSystem();
+        // writes to stdout and stderr after the equalizer returned: with the pipes closed that is a SIGPIPE
+        var pid = system.Spawn("sh", "-c", "sleep 0.3; echo out; echo err >&2; sleep 30");
+        Assert.NotNull(pid);
+        try
+        {
+            Thread.Sleep(1000);
+            Assert.True(Alive(pid!.Value), "the chain died when it wrote to its pipes");
+        }
+        finally { system.Kill(pid!.Value); }
+        Assert.True(SpinWait.SpinUntil(() => !Alive(pid!.Value), 5000), "Kill did not stop the chain");
     }
 }

@@ -454,7 +454,7 @@ public sealed partial class ControlDeck : BackgroundService
                         "band" => int.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var band) && value is >= -(int)(AudioEqualizer.Limit * 10) and <= (int)(AudioEqualizer.Limit * 10)
                             && _equalizer.SetBand(band, value.Value / 10.0),
                         "reset" => _equalizer.Reset(),
-                        "on" => await Task.Run(_equalizer.Enable, ct),
+                        "on" => await Task.Run(() => _equalizer.Enable(ct), ct),
                         "off" => await Task.Run(_equalizer.Disable, ct),
                         _ => false,
                     };
