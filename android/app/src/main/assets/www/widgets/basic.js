@@ -363,7 +363,13 @@ W.media = {
         if (m.durMs > 0) {
           bar.setAttribute('aria-valuemax', Math.max(1, Math.round(m.durMs / 1000)));
           bar.setAttribute('aria-disabled', String(!m.canSeek));
-          if (media && !scrub) { ariaSec = Math.floor(nowMs() / 1000); paintAria(nowMs()); }
+          if (media && !scrub) {
+            const pos = nowMs();
+            q('.fill').style.width = (pos / m.durMs) * 100 + '%';
+            q('.m-pos').textContent = fmtTime(pos);
+            ariaSec = Math.floor(pos / 1000);
+            paintAria(pos);
+          }
         } else {
           // no known length (a live stream): no range to move on, and nothing left over from the song before
           bar.setAttribute('aria-valuemax', '0');
@@ -1598,7 +1604,10 @@ W.pomodoro = {
       if (!every) plan.push(focus, brk);
       else for (let i = 0; i < every; i++) plan.push(focus, i === every - 1 ? long : brk);
     }
-    const sig = plan.map((s) => `${s.kind[0]}${s.ms / 60_000}`).join(' ') + `/${rounds}`;
+    // "Start each step with a tap" (#1072): a finished step waits on the next one until ▶ is tapped
+    const tap = o.tapToStart === true;
+    // a timer that waits for a tap is not shared with one that doesn't; without the option the key stays as before
+    const sig = plan.map((s) => `${s.kind[0]}${s.ms / 60_000}`).join(' ') + `/${rounds}` + (tap ? '/tap' : '');
     const focusTotal = plan.filter((s) => s.kind === 'focus').length;
     const today = new Date().toDateString();
     let st = store.get(key, null);
@@ -1648,7 +1657,7 @@ W.pomodoro = {
       st.left = total();
       const finished = rounds > 0 && st.round >= rounds;
       if (finished) st.round = 0;
-      st.endsAt = manual || finished ? null : Date.now() + st.left;
+      st.endsAt = manual || finished || tap ? null : Date.now() + st.left;
       save();
       return finished;
     };

@@ -289,7 +289,7 @@
   function state(since) {
     const [title, artist, album, dur] = TRACKS[player.track];
     return {
-      update: null, ts: now(), host: 'DESK-PC', os: window.__demoOs || 'windows', cfgVersion: cfgVersion(), pushVersion, evSeq: seq, rules: ['music'], rulesPaused: rulesPaused > now() ? rulesPaused : null,
+      update: window.__demoUpdate || null, ts: now(), host: 'DESK-PC', os: window.__demoOs || 'windows', cfgVersion: cfgVersion(), pushVersion, evSeq: seq, rules: ['music'], rulesPaused: rulesPaused > now() ? rulesPaused : null,
       events: since == null ? [] : events.filter((e) => e.seq > since),
       pc: {
         cpu: Math.max(1, wave(37, 8, 46, 0, 6)), cpuName: 'AMD Ryzen 9 7950X 16-Core Processor', cpuTemp: wave(60, 52, 68), cpuPower: wave(41, 38, 96, 2, 4),
@@ -1034,6 +1034,22 @@
         name: String(p.name || '').trim() || 'Printer', state: k.enabled === true ? 'connected' : 'off', errorKind: null,
         updated: k.enabled === true ? now() - 2000 - i * 2000 : null, job: k.enabled === true ? jobs[i] || idle : null })) });
     }
+    // Website status: the agent's last check of each site (made up; never an address). The third one is down
+    if (path === '/api/websites/test' && method === 'POST') return json({ ok: true, code: 200, ms: 84, errorKind: null, fingerprint: null });
+    if (path === '/api/websites') {
+      const c = (await config()).websites || { enabled: true, sites: [{ name: 'Home Assistant' }, { name: 'Jellyfin' }, { name: 'Blog' }] };
+      const made = [{ state: 'up', code: 200, ms: 84, errorKind: null }, { state: 'up', code: 200, ms: 142, errorKind: null },
+        { state: 'down', code: 502, ms: 61, errorKind: 'status' }];
+      const used = new Set(); // the agent gives colliding fallback ids a number; the demo must pick the same ones
+      return json({ enabled: c.enabled === true, sites: (c.sites || []).slice(0, 8).map((s, i) => {
+        const name = String(s.name || '').trim() || 'Site';
+        const stem = s.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
+        let id = stem;
+        for (let n = 2; used.has(id); n++) id = `${stem}-${n}`;
+        used.add(id);
+        return c.enabled === true ? { id, name, ...made[i % 3], checked: now() - 20000 } : { id, name, state: 'off', code: null, ms: null, errorKind: null, checked: null };
+      }) });
+    }
     // Settings › OctoPrint printers › Test: OctoPrint's answer as a server with a connected printer would give it
     if (path === '/api/octoprint/test' && method === 'POST') return json({ ok: true, errorKind: null, version: '1.10.3', state: 'Operational' });
     // OctoPrint printers: the agent's last read of each printer, in the Klipper widget's shape (made up; never an address
@@ -1246,7 +1262,14 @@
     if (path === '/api/dictate' && method === 'POST') {
       if (panelWidget(await config(), q.get('widget'), 'dictate')?.options?.control !== true)
         return json({ error: 'typing is off: turn on "Type the text on the computer" in the dictation widget\'s settings' }, 403);
-      const text = String(q.get('text') || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
+      // a key of the widget's key row, like Dictation.Combo: only these names, each modifier once
+      if (q.has('key')) {
+        const mods = (q.get('mods') || '').split(',').map((m) => m.trim()).filter(Boolean);
+        const known = ['enter', 'backspace', 'esc', 'tab', 'up', 'down', 'left', 'right'].includes(q.get('key'))
+          && mods.every((m) => ['ctrl', 'alt', 'shift'].includes(m)) && new Set(mods).size === mods.length;
+        return known ? json({ ok: true }) : json({ error: 'not a key the dictation widget can press' }, 400);
+      }
+      const text =String(q.get('text') || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
       return text ? json({ ok: true }) : json({ error: 'nothing to type' }, 400);
     }
     // App console: the demo PC always has Photoshop in front; like AppConsole, only enabled pages count

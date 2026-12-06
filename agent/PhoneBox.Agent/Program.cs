@@ -158,6 +158,7 @@ AddMonitor<KlipperMonitor>(builder.Services);
 AddMonitor<GitHubStars>(builder.Services);
 AddMonitor<BambuMonitor>(builder.Services);
 AddMonitor<OctoPrintMonitor>(builder.Services);
+AddMonitor<WebsiteMonitor>(builder.Services);
 builder.Services.AddSingleton<SteamLibrary>();
 // covers from the Steam store for the games found outside Steam: asked only while a widget's option is on (checked per request)
 builder.Services.AddSingleton(sp => new GameCovers(sp.GetRequiredService<ILogger<GameCovers>>(),
@@ -419,6 +420,8 @@ app.MapGet("/api/update/changelog", async (UpdateService upd, HttpRequest req, C
         ? Results.Json(changelog)
         : Results.Json(new { error = "Could not read the release notes from GitHub." }, statusCode: StatusCodes.Status502BadGateway));
 app.MapPost("/api/update/apply", (UpdateService upd) => { _ = Task.Run(() => upd.ApplyAsync()); return Results.Accepted(); });
+// The phone app updating itself over the paired link (#1274); see UpdateService.PhoneApkResult.
+app.MapGet("/api/app/apk", (HttpRequest req, UpdateService upd) => UpdateService.PhoneApkResult(req, upd));
 
 app.MapPost("/api/restart", (IHostApplicationLifetime life) =>
 {
@@ -485,6 +488,9 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
     // (a printer's only for the printer at the address it was saved for), an empty one removes it
     if (ConfigStore.KeepWriteOnly(proposed, cfg.Get()))
         body = JsonSerializer.Serialize(proposed, ConfigStore.WriteOpts);
+    // a typed site that cannot be used must not be dropped on save: report it while the user can still fix it
+    if (WebsiteConfig.Invalid(proposed?.Websites) is { } siteError)
+        return Results.BadRequest(new { error = siteError });
     if (proposed?.Steam is { } steam)
     {
         steam.SteamId = string.IsNullOrWhiteSpace(steam.SteamId) ? null : steam.SteamId.Trim();
@@ -700,7 +706,7 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true)
     var push = sp.GetRequiredService<PushStore>();
     return new
     {
-        update = upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate } : null,
+        update = upd.Status(includeAndroid) is { } u && (u.AppUpdate || u.AgentUpdate) ? new { latest = u.Latest, app = u.AppUpdate, agent = u.AgentUpdate, wifiApk = includeAndroid && upd.WifiApk } : null,
         ts = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         host = Environment.MachineName,
         os = AppPaths.Os, // the Trackpad's gesture vibration is only for the computers that act on a gesture (macOS)
@@ -825,6 +831,15 @@ app.MapGet("/api/octoprint", (OctoPrintMonitor octo, ConfigStore cfg) =>
 });
 app.MapPost("/api/octoprint/test", async (OctoPrintPrinter body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await OctoPrintMonitor.TestTypedAsync(body, cfg.Get().OctoPrint, ct)));
+// Website status: each site's id, name and last result, for the Website status widget (never the address, which can carry
+// a token). The test, which checks the address typed in Settings, stays local.
+app.MapGet("/api/websites", (WebsiteMonitor sites, ConfigStore cfg) =>
+{
+    var w = cfg.Get().Websites; // one read: the switch and the sites come from the same save
+    return Results.Json(new { enabled = w.Enabled, sites = sites.Snapshot(w) });
+});
+app.MapPost("/api/websites/test", async (WebsiteSite body, CancellationToken ct) =>
+    Results.Json(await WebsiteMonitor.TestAsync(body, ct)));
 app.MapPost("/api/mqtt/test", async (MqttConfig body, ConfigStore cfg, CancellationToken ct) =>
     Results.Json(await MqttConnection.TestAsync(MqttConfig.ForTest(body, cfg.Get().Mqtt), ct)));
 
@@ -839,9 +854,13 @@ app.MapPost("/api/immich/albums", async (ImmichAlbumsRequest body, PhotoFrame ph
 // Dictation (widget): text the phone recognized, typed into the app in front (only if that widget allows it).
 // The text is in the query: the phone's WebView sees no request bodies, so its transport (USB and Wi-Fi) sends POSTs
 // without one, like every other panel request. Kestrel's request line (16 KB) bounds it; request URLs aren't logged.
-app.MapPost("/api/dictate", async (string? widget, string? text, HttpRequest req, Dictation dictation, CancellationToken ct) =>
+// With key= (and mods=) instead of text=, it presses one key of the widget's key row (Dictation.Keys, Dictation.Mods).
+app.MapPost("/api/dictate", async (string? widget, string? text, string? key, string? mods, HttpRequest req, Dictation dictation, CancellationToken ct) =>
 {
-    var (status, error) = await dictation.TypeAsync(req.Headers["X-PhoneBox-Device"].ToString(), widget, text, ct);
+    var device = req.Headers["X-PhoneBox-Device"].ToString();
+    var (status, error) = key is null
+        ? await dictation.TypeAsync(device, widget, text, ct)
+        : await dictation.PressAsync(device, widget, key, mods, ct);
     return error is null ? Results.Ok(new { ok = true }) : Results.Json(new { error }, statusCode: status);
 });
 

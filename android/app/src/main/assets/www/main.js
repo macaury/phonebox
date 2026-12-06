@@ -28,6 +28,8 @@ import './widgets/klipper.js';
 import './widgets/github-stars.js';
 import './widgets/bambu.js';
 import './widgets/octoprint.js';
+import './widgets/websites.js';
+import './widgets/pet.js';
 import './widgets/phoneapps.js';
 
 // PhoneBox desk panel. Pages are grids of widgets, designed in the agent's settings page.
@@ -77,7 +79,7 @@ export const $ = (id) => document.getElementById(id);
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setBrightness', 'setHomeScreen', 'setOrientation',
   'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'setTorch',
-  'phoneApps', 'launchApp'];
+  'phoneApps', 'launchApp', 'updateApp'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__phoneboxKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
@@ -944,7 +946,34 @@ export function providersFor(o = {}) {
   return Array.isArray(cfg.codexBar?.providers) ? cfg.codexBar.providers : ALL_PROVIDERS;
 }
 
+// The app's own update over the paired link (#1274): what the phone is doing, shown in place of the notice while it lasts.
+// The phone clears it itself ("idle" when the panel comes back from the installer, or after a while); the timer is only a
+// last resort for a phone that never reports again.
+let appUpdateNote = '';
+let appUpdateNoteTimer = 0;
+const APP_UPDATE_NOTES = { downloading: 'appUpdate.downloading', confirm: 'appUpdate.confirm' };
+const APP_UPDATE_TOASTS = { permission: ['appUpdate.permission', '', 8], pinned: ['appUpdate.pinned', 'warn', 8], preparing: ['appUpdate.preparing', '', 6],
+  none: ['appUpdate.none', '', 2.6], failed: ['appUpdate.failed', 'err', 6] };
+window.onAppUpdate = (state) => {
+  clearTimeout(appUpdateNoteTimer);
+  appUpdateNote = APP_UPDATE_NOTES[state] ? t(APP_UPDATE_NOTES[state]) : '';
+  if (appUpdateNote) appUpdateNoteTimer = setTimeout(() => window.onAppUpdate('idle'), 180_000);
+  const note = APP_UPDATE_TOASTS[state];
+  if (note) toast(t(note[0]), note[1], '', note[2]);
+  document.querySelectorAll('.status').forEach((el) => { if (el.pbStatusOptions) renderStatus(el, el.pbStatusOptions); });
+};
+
+/** a is an older version than b ("0.10.2" < "0.10.12"); a version that can't be read counts as older. */
+export function olderVersion(a, b) {
+  const parse = (v) => String(v).split('-')[0].split('.').map((n) => (/^\d+$/.test(n) ? Number(n) : NaN));
+  const x = parse(a), y = parse(b);
+  if (x.some(Number.isNaN) || y.some(Number.isNaN)) return true;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
+  return false;
+}
+
 export function renderStatus(el, o = {}) {
+  el.pbStatusOptions = o; // for onAppUpdate, which redraws the line at once
   const via = transport();
   const name = online ? (D.state?.host || 'PC') + (via === 'wifi' ? ' · ' + t('status.wiFi') : via === 'usb' ? ' · ' + t('status.usb') : '') : online === false ? t('panel.pcNotConnected') : t('panel.connecting');
   const kids = [h('span', 'dot ' + (online ? 'on' : online === false ? 'off' : '')), h('span', null, name)];
@@ -960,8 +989,41 @@ export function renderStatus(el, o = {}) {
   const waiting = (D.work?.sessions || []).filter((s) => s.status === 'waiting').length;
   if (waiting) kids.push(h('span', 'sep', '·'), h('span', 'smini', t('status.waitingCount', { n: waiting })));
   const u = D.state?.update;
-  if (u) kids.push(h('span', 'sep', '·'), h('span', 'upd', rich(u.app && via !== 'usb' ? t('status.updateUsb', { version: u.latest }) : t('status.updateAvailable', { version: u.latest }))));
+  // u.app follows whichever phone spoke to the agent last: this phone decides by its own version where it can tell
+  let mine = '';
+  try { mine = bridge?.version?.() || ''; } catch (_) {}
+  const appOld = u ? (mine ? olderVersion(mine, u.latest) : !!u.app) : false;
+  if (u && (appOld || u.agent)) {
+    // a phone not on USB (its port may only charge) gets the app from the agent itself when tapped (#1274), when the agent
+    // can hand it over (u.wifiApk: a release with SHA256SUMS, and an agent that has the path); otherwise it still says to
+    // plug in USB
+    const tap = appOld && via !== 'usb' && !!u.wifiApk && !!bridge?.updateApp;
+    const text = appUpdateNote || (!appOld || via === 'usb' ? t('status.updateAvailable', { version: u.latest })
+      : t(tap ? 'status.updateTap' : 'status.updateUsb', { version: u.latest }));
+    const s = h('span', 'upd' + (tap ? ' tap' : ''), rich(text));
+    if (tap) { s.dataset.appUpdate = '1'; s.setAttribute('role', 'button'); s.tabIndex = 0; }
+    kids.push(h('span', 'sep', '·'), s);
+    if (!el.dataset.appUpdateTap) {
+      // on the line itself, which is rebuilt every 30 seconds and on each state update, so a tap between two rebuilds
+      // still counts; Enter and Space work it from a keyboard too, like a button
+      el.dataset.appUpdateTap = '1';
+      const update = (ev) => {
+        ev.stopPropagation();
+        haptic();
+        try { bridge?.updateApp?.(); } catch (_) {}
+      };
+      el.addEventListener('click', (ev) => { if (ev.target.closest?.('[data-app-update]')) update(ev); });
+      el.addEventListener('keydown', (ev) => {
+        if ((ev.key !== 'Enter' && ev.key !== ' ') || !ev.target.closest?.('[data-app-update]')) return;
+        ev.preventDefault();
+        update(ev);
+      });
+    }
+  }
+  // the rebuild replaces the update notice: a keyboard that was on it stays on it
+  const hadFocus = el.contains(document.activeElement) && document.activeElement.matches('[data-app-update]');
   el.replaceChildren(...kids);
+  if (hadFocus) el.querySelector('[data-app-update]')?.focus();
   // Too long for the widget: drop the quota summaries, the most dispensable part.
   while (el.scrollWidth > el.clientWidth + 1 && el.querySelector('.qm')) [...el.querySelectorAll('.qm')].pop().remove();
 }
@@ -1193,15 +1255,45 @@ export const setMediaState = (m, fresh = true) => {
 // The state frame carries the agent's last media reading; it reads the players every second only while someone asks.
 // A Now playing or Synced lyrics widget on the page on screen asks every few seconds (#523: on macOS each reading
 // starts a process, so a panel that is merely on screen must not keep it reading).
-let mediaAsked = 0;
-async function watchMedia(now = false) {
-  if (!online || idle() || nightOn || !pageOf('media')) return;
+let mediaAsked = 0, mediaInflight = false, mediaRetryTimer = 0, mediaForcedInflight = false;
+let mediaEpoch = 0, mediaInflightEpoch = -1, mediaRefreshAfter = false;
+function clearMediaRetry() { clearTimeout(mediaRetryTimer); mediaRetryTimer = 0; }
+function invalidateMediaFlight() { mediaEpoch++; clearMediaRetry(); }
+async function watchMedia(now = false, retry = false) {
+  if (!online || idle() || nightOn || !pageOf('media')) { clearMediaRetry(); return; }
+  if (mediaInflight) {
+    if (now) {
+      if (mediaInflightEpoch !== mediaEpoch) mediaRefreshAfter = true;
+      else mediaForcedInflight = true;
+    }
+    return;
+  }
   if (!now && Date.now() - mediaAsked < 4000) return;
+  clearMediaRetry();
+  const epoch = mediaEpoch;
   mediaAsked = Date.now();
+  mediaInflight = true;
+  mediaInflightEpoch = epoch;
+  mediaForcedInflight = now;
+  mediaRefreshAfter = false;
+  let ok = false;
   try {
     const res = await api('/media');
-    if (res && typeof res === 'object' && 'media' in res) setMediaState(res.media);
-  } catch (_) {}
+    if (epoch === mediaEpoch && res && typeof res === 'object' && 'media' in res) setMediaState(res.media);
+    ok = true;
+  } catch (_) {
+    if (epoch === mediaEpoch) mediaAsked = 0; // a failed read must not hold back the next scheduled tick or retry
+  } finally {
+    const stale = epoch !== mediaEpoch;
+    const followUp = mediaRefreshAfter && online && !idle() && !nightOn && pageOf('media');
+    const shouldRetry = !stale && !ok && mediaForcedInflight && !retry && online && !idle() && !nightOn && pageOf('media');
+    mediaInflight = false;
+    mediaInflightEpoch = -1;
+    mediaForcedInflight = false;
+    mediaRefreshAfter = false;
+    if (followUp) watchMedia(true);
+    else if (shouldRetry) mediaRetryTimer = setTimeout(() => { mediaRetryTimer = 0; watchMedia(true, true); }, 500);
+  }
 }
 // The background glow: the accent colour (Settings › Display), or the album art's colour while music plays.
 export let DEFAULT_AMBIENT = '45, 212, 191';
@@ -2015,9 +2107,9 @@ export function handleEvent(e) {
   else if (e.kind === 'reload') location.reload();
 }
 
-export const WIDGET_ICONS = { equalizer: '🎚️', phoneapps: '📱', camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', discord: '💬', 'discord-bar': '🔊', 'discord-chat': '🗨️', 'discord-pings': '📣', steam: '👥', 'steam-activity': '🔔', slack: '💼', bambu: '🖨️', klipper: '🖨️', octoprint: '🖨️', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', clipboard: '📋', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙',
+export const WIDGET_ICONS = { equalizer: '🎚️', phoneapps: '📱', camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', discord: '💬', 'discord-bar': '🔊', 'discord-chat': '🗨️', 'discord-pings': '📣', steam: '👥', 'steam-activity': '🔔', slack: '💼', bambu: '🖨️', klipper: '🖨️', octoprint: '🖨️', websites: '🌐', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', clipboard: '📋', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙',
   github: '🐙', 'github-stars': '⭐', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻',
-  push: '📡', mqtt: '🛰️', inbox: '📬', label: '🔤', analog: '🕰️', progress: '📆', stopwatch: '⏱️', timer: '⏲️', alarm: '⏰', counter: '🔢', breathe: '🫁', quote: '💬',
+  push: '📡', mqtt: '🛰️', inbox: '📬', label: '🔤', analog: '🕰️', progress: '📆', stopwatch: '⏱️', timer: '⏲️', alarm: '⏰', counter: '🔢', pet: '💧', breathe: '🫁', quote: '💬',
   checklist: '✅', battery: '🔋', topprocs: '🔥', quotaring: '🎯', volume: '🔊', sun: '🌅', air: '🍃', 'prayer-times': '🕌', hackernews: '📰', hadash: '🏡', feeds: '🗞️', photos: '🖼️', exchange: '💱', crypto: '🪙', image: '🖼️', pcswitch: '🖥️', pagebuttons: '🧭', 'plex-queue': '🎛️', 'plex-playlists': '🎶' };
 
 // ================================================================= pages
@@ -3369,6 +3461,8 @@ export function setNight(on) {
   refreshBatteryReminder?.();
   if (!on) setTorch(false); // the flashlight belongs to the night screen and never outlasts it
   applyBrightness(true);
+  if (on) invalidateMediaFlight();
+  else watchMedia(true);
 }
 
 /** Turns AOD on (the night screen now, until turned off) or off (back to the page, like a tap on the night screen). */
@@ -3869,6 +3963,8 @@ export function setOnline(on) {
   if (on && changed) unreachableSince = 0;
   online = on;
   reconcileUnreachableNight();
+  if (!on && changed) invalidateMediaFlight();
+  if (on && changed) watchMedia(true);
   if (changed) emit('state');
 }
 
@@ -3951,11 +4047,11 @@ export const idle = () => appPaused || document.hidden;
 window.onAppPause = (paused) => {
   const was = idle();
   appPaused = !!paused;
-  if (appPaused) { clearActiveInput(); setTorch(false); }
+  if (appPaused) { clearActiveInput(); setTorch(false); invalidateMediaFlight(); }
   if (was && !idle()) wokeUp();
 };
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearActiveInput();
+  if (document.hidden) { clearActiveInput(); invalidateMediaFlight(); }
   else if (!appPaused) wokeUp();
 });
 // what the paused panel skipped is fetched at once, not at the next interval

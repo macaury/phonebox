@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+**New widget:** Website status, in the Web & data category: whether your websites are up, with each one's response time
+or, when it is down, its status code and why. Add it from the page editor's catalog.
+
+- Website status (#979): sites set in Settings › General › Website status (name and address, optionally an expected
+  status, a word the page must contain and, for a self-signed site, a pinned certificate) are checked by the agent with a
+  plain GET, only while a Website status widget or an enabled **a website is down** rule uses them, every 60 s by default
+  (at least 30 s). No cookies, at most 3 redirects, the certificate always checked. The phone gets the names and results,
+  never the addresses. The widget can hide itself while every site it shows is up. See docs/WEBSITES.md.
+- Phone app updates over Wi-Fi: on a phone that isn't on USB (one whose port only charges, say), the update notice
+  reads "tap to update". A tap gets the new app from the computer over the paired link and hands it to Android's
+  installer, which asks to confirm. The agent serves only the latest release's APK, verified against its SHA256SUMS,
+  only to an older app, and fetches it ahead while an app update is pending. The first time, Android 8 and later ask
+  to allow installs from PhoneBox; a pinned panel says to unpin it first. On USB nothing changes (#1274, #1277, by
+  [robsonbaioco](https://github.com/robsonbaioco)).
+- Power controls widget: choose which of the sleep, restart and shutdown buttons it shows (part of #1308, request by
+  [muditdua](https://github.com/muditdua)).
 - Equalizer widget (Linux, PipeWire): a ten-band graphic equalizer (31 Hz to 16 kHz, ±12 dB in half-dB steps) for
   everything the computer plays. Turning it on starts a PipeWire filter chain as an output named "PhoneBox EQ", plays
   it into the output that was the default and makes it the default; turning it off gives that output back. A fader
