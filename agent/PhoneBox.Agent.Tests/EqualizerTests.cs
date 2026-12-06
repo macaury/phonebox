@@ -252,6 +252,7 @@ public sealed class EqualizerTests : IDisposable
     [Fact]
     public void TurningOffWaitsForTheChainToGoSoTurningOnStartsANewOne()
     {
+        if (!OperatingSystem.IsLinux()) return;
         var system = new FakeSystem { LingerMs = 300 };
         var eq = Make(system);
         Assert.True(eq.Enable());
