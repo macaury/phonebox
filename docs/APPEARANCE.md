@@ -85,6 +85,24 @@ at the default teal the theme uses phosphor green; a chosen accent is kept. With
 animations) nothing blinks and the scanlines are left out. With **e-ink** on (Settings › Display), the scanlines,
 vignette and glow are left out.
 
+## Rosé theme
+
+**Settings › Display › Theme › Rosé** gives the panel a dark plum-black background lit by soft pink neon.
+
+- **Colours.** Pink-tinted cards, lines and grey text. The accent and the glow behind the pages are pink, with a violet
+  glow in the opposite corner; album art still tints the glow while music plays. CPU charts turn pink and swap
+  fuchsia. Status colours keep their meaning.
+- **Neon.** The clock glows like a neon sign, widget titles and labels carry a faint glow, and each card has a soft
+  pink rim. Every glow is static: nothing pulses.
+- **Rounded.** Cards, keys, AI quota cards, the album cover, chips and sessions get rounder corners; meters are pills
+  that glow in their own colour.
+- **Media.** The play button is a pink-to-fuchsia gradient, and so is the position bar. Sliders fill in pink.
+- **Keys.** Shortcut keys glow in their own colour, a little brighter while pressed.
+
+With the accent left at the default teal the theme uses its pink; a chosen accent is kept. A surface chosen under
+Appearance (Glass, Flat, Seamless…) and a set radius, border or shadow win over the theme's cards. With **e-ink** on,
+the glow, gradients and backdrop are left out.
+
 ## Wallpaper
 
 **Settings › Display › Wallpaper** puts a picture of your own (JPEG, PNG or WEBP, up to 4 MB) behind every page.

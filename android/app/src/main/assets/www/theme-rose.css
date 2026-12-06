@@ -1,0 +1,163 @@
+/* Rosé theme (Settings › Display › Theme): a dark plum-black panel lit by soft pink neon. Rounded cards with a glowing
+   rim, a neon clock, pink-to-fuchsia bars and a lit play button. Every glow is static: nothing pulses, so it costs
+   nothing between redraws and burns nothing in.
+   The selectors sit on <html> because widgets read the metric colours with getComputedStyle(document.documentElement),
+   so a theme on <body> would not reach their charts.
+   This file targets Chromium 83 like the rest of the panel: no :is(), selector lists in :not() or inset; each
+   color-mix() comes after a plain colour that a WebView without it keeps, and container units after a plain fallback. */
+
+html[data-theme="rose"] {
+  --bg: #0d0709;
+  --card: rgba(255, 140, 190, 0.06);
+  --card-hi: rgba(255, 140, 190, 0.1);
+  --line: rgba(255, 150, 200, 0.16);
+  --text: #fbeff5;
+  --muted: #b597a8;
+  --dim: #77606d;
+  /* CPU turns pink like the accent; swap moves to fuchsia so the two stay apart */
+  --cpu: #ff6eb4;
+  --swap: #e879f9;
+  --ambient: 255, 110, 180;
+  --rose: #ff6eb4;
+  --rose-hi: #ffc2e0;
+  --fuchsia: #e879f9;
+  /* the neon: a thin bright core and a wide faint halo */
+  --rose-glow: 0 0 14px rgba(255, 110, 180, .16), 0 0 1px rgba(255, 150, 200, .35);
+  --rose-glow-hi: 0 0 22px rgba(255, 110, 180, .32), 0 0 2px rgba(255, 170, 215, .6);
+  --rose-radius: 18px;
+}
+
+/* ---------- backdrop: the accent glow top right (the album colour still tints it) and a violet one bottom left ---------- */
+html[data-theme="rose"] body::before {
+  background:
+    radial-gradient(60% 80% at 82% 18%, rgba(var(--ambient), .2), transparent 70%),
+    radial-gradient(55% 65% at 8% 100%, rgba(168, 85, 247, .14), transparent 70%);
+}
+
+/* ---------- cards: rounder, a faint pink sheen from the top and a neon rim. Shortcuts, Processes and AI quotas draw
+   their keys, rows and cards instead; Note, Image, the Discord bar and a bare Custom HTML keep their own look; and a
+   widget whose surface was chosen under Appearance (glass, flat, …) keeps that surface ---------- */
+html[data-theme="rose"] .card:not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html):not([data-widget-surface]) {
+  background: linear-gradient(165deg, rgba(255, 130, 195, .1), rgba(255, 130, 195, .035) 55%, rgba(168, 85, 247, .05));
+  border: 1px solid var(--line);
+  border-radius: var(--rose-radius);
+  border-radius: clamp(14px, 9cqmin, 26px);
+  box-shadow: var(--rose-glow), inset 0 1px 0 rgba(255, 220, 240, .07);
+}
+
+/* ---------- type: titles and labels glow faintly in their own colour ---------- */
+html[data-theme="rose"] .w-title,
+html[data-theme="rose"] .t-label,
+html[data-theme="rose"] .g-label {
+  text-shadow: 0 0 8px rgba(255, 110, 180, .45);
+}
+/* a title keeps its own colour (a metric, a pushed level); one without reads pale pink */
+html[data-theme="rose"] .w-title { color: var(--c, var(--rose-hi)); }
+
+/* the clock is the neon sign */
+html[data-theme="rose"] .clock {
+  color: #fff3f9;
+  text-shadow: 0 0 2px rgba(255, 200, 230, .7), 0 0 16px rgba(255, 110, 180, .55), 0 0 42px rgba(255, 110, 180, .28);
+}
+html[data-theme="rose"] .clock .sec,
+html[data-theme="rose"] .clock .ap { color: var(--rose); text-shadow: none; }
+html[data-theme="rose"] #nClock { color: #fff3f9; text-shadow: 0 0 14px rgba(255, 110, 180, .5); }
+
+/* ---------- stat tiles: the reading keeps its dark halo over the chart and gains a faint pink one ---------- */
+html[data-theme="rose"] .w-stat canvas { opacity: .45; }
+html[data-theme="rose"] .w-stat .t-val { text-shadow: 0 1px 6px rgba(0, 0, 0, .9), 0 0 14px rgba(255, 110, 180, .3); }
+
+/* ---------- dials: a pink-tinted track; the stock glow around the value stays ---------- */
+html[data-theme="rose"] .g-dial .bg,
+html[data-theme="rose"] .q-dial .bg { stroke: rgba(255, 150, 200, .1); }
+
+/* ---------- meters: rounded pills; the fill bleeds a soft glow of its own colour into the empty part ---------- */
+html[data-theme="rose"] .track { height: 7px; border-radius: 999px; background: rgba(255, 150, 200, .1); }
+html[data-theme="rose"] .track i { border-radius: 999px; box-shadow: 0 0 8px var(--c, var(--cpu)); }
+
+/* ---------- media: a rounder cover lit by its own colour, a neon play button and a pink-to-fuchsia position ---------- */
+html[data-theme="rose"] .art-wrap {
+  border-radius: 18px;
+  border-radius: clamp(12px, 9cqh, 26px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5), 0 0 26px rgba(var(--ambient), .3);
+}
+html[data-theme="rose"] .ic.play {
+  background: linear-gradient(135deg, var(--rose), var(--fuchsia));
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 110, 180, .55), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+html[data-theme="rose"] .bar::before { border-radius: 999px; background: rgba(255, 150, 200, .16); }
+html[data-theme="rose"] .fill {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rose), var(--fuchsia));
+  box-shadow: 0 0 10px rgba(255, 110, 180, .6);
+}
+html[data-theme="rose"] .fill::after { background: #fff; box-shadow: 0 0 10px var(--rose), 0 0 2px var(--rose); }
+html[data-theme="rose"] .bar.scrubbing .fill::after { box-shadow: 0 0 0 4px rgba(255, 110, 180, .25), 0 0 14px var(--rose); }
+/* on its own: a WebView without :focus-visible drops a whole rule that names it */
+html[data-theme="rose"] .bar:focus-visible .fill::after { box-shadow: 0 0 0 4px rgba(255, 110, 180, .25), 0 0 14px var(--rose); }
+
+/* sliders (volume and friends): pink up to the value */
+html[data-theme="rose"] input[type="range"]::-webkit-slider-runnable-track {
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--rose) var(--p, 50%), rgba(255, 150, 200, .16) var(--p, 50%));
+}
+html[data-theme="rose"] input[type="range"]::-webkit-slider-thumb {
+  background: #fff;
+  box-shadow: 0 0 10px var(--rose), 0 1px 4px rgba(0, 0, 0, .5);
+}
+
+/* ---------- shortcut keys: rounder, glowing in the shortcut's own colour, brighter while pressed ---------- */
+html[data-theme="rose"] .key {
+  border-radius: 20px;
+  border-radius: clamp(14px, 10cqmin, 24px);
+  box-shadow: 0 0 14px rgba(255, 110, 180, .14);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--k) 22%, transparent);
+}
+html[data-theme="rose"] .key:active {
+  transform: scale(.96);
+  filter: brightness(1.2);
+  box-shadow: 0 0 22px rgba(255, 110, 180, .4);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--k) 50%, transparent);
+}
+/* a cover key's picture fills it: no halo over the picture's edge */
+html[data-theme="rose"] .key.k-cover { box-shadow: none; }
+
+/* ---------- AI quotas: rounder cards with the same rim ---------- */
+html[data-theme="rose"] .q-card {
+  border-radius: 22px;
+  border-color: var(--line);
+  box-shadow: var(--rose-glow);
+}
+html[data-theme="rose"] .q-plan { border-radius: 999px; }
+
+/* ---------- small rounded bits ---------- */
+html[data-theme="rose"] .chip,
+html[data-theme="rose"] .mini-btn { border-radius: 999px; }
+html[data-theme="rose"] .sess { border-radius: 14px; }
+html[data-theme="rose"] .ov-tile { border-radius: 18px; }
+
+/* ---------- page dots: the current one is a lit pink pill ---------- */
+html[data-theme="rose"] #dots i { background: rgba(255, 150, 200, .25); }
+html[data-theme="rose"] #dots i.on { background: var(--rose); box-shadow: 0 0 8px rgba(255, 110, 180, .7); }
+html[data-theme="rose"] #dots.paused i.on { background: var(--warn); box-shadow: none; }
+html[data-theme="rose"] #dots.pagebar .dot.on { box-shadow: 0 0 12px rgba(255, 110, 180, .3); }
+
+/* ---------- e-ink: no glow, gradient or backdrop; the stock e-ink rules already drop text shadows ---------- */
+html[data-theme="rose"] body.e-ink::before { display: none; }
+html[data-theme="rose"] body.e-ink .card:not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html):not([data-widget-surface]) {
+  background: var(--card);
+  box-shadow: none;
+}
+html[data-theme="rose"] body.e-ink .key,
+html[data-theme="rose"] body.e-ink .key:active,
+html[data-theme="rose"] body.e-ink .q-card,
+html[data-theme="rose"] body.e-ink .track i,
+html[data-theme="rose"] body.e-ink .art-wrap,
+html[data-theme="rose"] body.e-ink .fill,
+html[data-theme="rose"] body.e-ink .fill::after,
+html[data-theme="rose"] body.e-ink #dots i.on,
+html[data-theme="rose"] body.e-ink #dots.pagebar .dot.on,
+html[data-theme="rose"] body.e-ink input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
+html[data-theme="rose"] body.e-ink .ic.play { background: var(--rose); box-shadow: none; }
+html[data-theme="rose"] body.e-ink .fill { background: var(--rose); }
