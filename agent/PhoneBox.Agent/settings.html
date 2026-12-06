@@ -479,6 +479,9 @@ nav a.on::before { color: var(--accent); }
 .idx-title[aria-expanded="false"]::after, .idx-sub[aria-expanded="false"]::after { transform: rotate(-45deg); }
 [dir="rtl"] .idx-title[aria-expanded="false"]::after, [dir="rtl"] .idx-sub[aria-expanded="false"]::after { transform: rotate(135deg); }
 .idx-links[hidden] { display: none; }
+/* General's title opens #general (its four cards together) instead of folding the group: no chevron, marked like a row */
+.idx-title.idx-home::after { display: none; }
+.idx-title.idx-home.on { background: color-mix(in srgb, var(--accent) 13%, var(--panel)); color: var(--text); }
 .idx-group a { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 13px; }
 .idx-group a .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .idx-group a .st { flex: none; font-size: 11px; color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5965,8 +5968,21 @@ function indexRow(href, slug, title) {
   return a;
 }
 
+// The General group's title is not a fold: it opens #general, the visual interface with its four cards together, and
+// its rows stay listed underneath.
+const HOME_GROUP = 'general';
 function indexGroup(id, title, more = false) {
   const items = h('div', { class: 'idx-links', id: 'idx-links-' + id });
+  if (id === HOME_GROUP) {
+    const home = h('button', { type: 'button', class: 'idx-title idx-home', id: 'idx-toggle-' + id }, title);
+    home.addEventListener('click', () => {
+      if (location.hash === '#general') route(); else location.hash = '#general';
+      window.scrollTo(0, 0); // a page of its own, opened from the top like any other
+    });
+    const group = h('div', { class: 'idx-group' }, home, items);
+    group.dataset.area = id;
+    return { group, items };
+  }
   const toggle = h('button', { type: 'button', class: more ? 'idx-sub' : 'idx-title',
     id: 'idx-toggle-' + id, 'aria-controls': items.id }, title);
   toggle.addEventListener('click', () => {
@@ -6045,6 +6061,12 @@ function markIndex({ reveal = true } = {}) {
     a.classList.toggle('on', current);
     if (current) { a.setAttribute('aria-current', 'page'); row = a; } else a.removeAttribute('aria-current');
   });
+  const home = $('idx-toggle-' + HOME_GROUP);
+  if (home) {
+    const current = r.legacy === 'general';
+    home.classList.toggle('on', current);
+    if (current) home.setAttribute('aria-current', 'page'); else home.removeAttribute('aria-current');
+  }
   if (row && reveal) {
     const group = row.closest('[data-area]');
     const query = $('idxFilter')?.value || '';
@@ -6083,6 +6105,11 @@ function filterIndex(query) {
       if (hit) visible++;
     });
     group.hidden = visible === 0;
+    if (group.dataset.area === HOME_GROUP) { // a link, not a fold: its rows are always listed
+      group.querySelector('.idx-links').hidden = false;
+      shown += visible;
+      return;
+    }
     const expanded = !!needle || group.dataset.area === revealedIndexGroup || !collapsedIndexGroups.has(group.dataset.area);
     // Keep matches open during search and preserve the manual state for when the filter clears.
     toggle.setAttribute('aria-expanded', String(expanded));

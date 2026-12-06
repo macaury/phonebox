@@ -127,6 +127,28 @@ test('the breadcrumb names the card\'s own area', async ({ page }) => {
   }
 });
 
+test('clicking the General title opens the four cards together, and the group stays listed', async ({ page }) => {
+  await page.goto('/settings/#s/connections/mqtt');
+  const home = page.locator('#idx-toggle-general');
+  // a link to the page, not a fold
+  await expect(home).not.toHaveAttribute('aria-expanded', /.*/);
+  await home.click();
+  await expect(page).toHaveURL(/#general$/);
+  expect(await shownSlugs(page)).toEqual(VISUAL);
+  await expect(page.locator('#crumb')).toBeHidden();
+  await expect(home).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#idx-links-general a[data-slug]')).toHaveCount(4);
+  // clicked again it stays open, and the four rows stay listed
+  await home.click();
+  expect(await shownSlugs(page)).toEqual(VISUAL);
+  await expect(page.locator('#idx-links-general a[data-slug]:visible')).toHaveCount(4);
+  // a row opens one card alone, and the title is no longer the current page
+  await page.locator('#idx-links-general a[data-slug="night"]').click();
+  await expect(page).toHaveURL(/#s\/general\/night$/);
+  expect(await shownSlugs(page)).toEqual(['night']);
+  await expect(home).not.toHaveAttribute('aria-current', /.*/);
+});
+
 test('"All sections" lists Webhooks and Advanced, and no longer a General row', async ({ page }) => {
   await page.goto('/settings/#s/layout');
   await expect(page.locator('#nav .idx-rest a')).toHaveText(['Webhooks', 'Advanced']);
