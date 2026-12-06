@@ -1285,6 +1285,7 @@ public class DisplayThemeConfigTests
     [Theory]
     [InlineData("""{"display":{"theme":"white"}}""", "white")]
     [InlineData("""{"display":{"theme":"graphite"}}""", "graphite")]
+    [InlineData("""{"display":{"theme":"rose"}}""", "rose")]
     [InlineData("""{"display":{"theme":"instrument"}}""", "instrument")]
     [InlineData("""{"display":{"theme":"terminal"}}""", "terminal")]
     [InlineData("""{"display":{"theme":"unknown"}}""", "default")]

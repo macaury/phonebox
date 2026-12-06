@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rosé theme (Settings › Display › Theme): a dark plum-black panel with pink-tinted cards and a pink accent; CPU
+  charts turn pink and swap fuchsia. A colour chosen under Accent is kept.
 - Phone app updates over Wi-Fi: on a phone that isn't on USB (one whose port only charges, say), the update notice
   reads "tap to update". A tap gets the new app from the computer over the paired link and hands it to Android's
   installer, which asks to confirm. The agent serves only the latest release's APK, verified against its SHA256SUMS,

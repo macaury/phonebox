@@ -569,6 +569,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.theme.midnight": "Půlnoční modrá",
       "s.display.theme.warm": "Teplo",
       "s.display.theme.graphite": "Grafit",
+      "s.display.theme.rose": "Růžový",
       "s.display.theme.white": "Bílý",
       "s.display.eInk": "Displej s elektronickým inkoustem",
       "s.display.theme.instrument": "Přístroj",
