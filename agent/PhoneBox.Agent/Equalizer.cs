@@ -47,6 +47,7 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
     {
         if (Sh.Which(tool) is not { } path) return null;
         Process? process = null;
+        var pid = 0; // read once: the exit handler may dispose the process at any moment after it starts
         try
         {
             var psi = new ProcessStartInfo(path) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true,
@@ -54,7 +55,7 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
             foreach (var a in args) psi.ArgumentList.Add(a);
             process = Process.Start(psi);
             if (process is null) return null;
-            var id = process.Id;
+            var id = pid = process.Id;
             _children[id] = process; // before the exit handler can look for it
             // nobody reads these pipes: the sound server's chatter must not fill them and stall it
             process.OutputDataReceived += static (_, _) => { };
@@ -63,13 +64,14 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
             // the handler is there before the events are on, and the pipes are set up before it can dispose the process
             process.Exited += (_, _) => Release(id);
             process.EnableRaisingEvents = true;
-            if (process.HasExited) Release(id); // it may have exited before the events were on
+            // it may have exited before the events were on; if the handler already released it there is nothing left to do
+            try { if (process.HasExited) Release(id); } catch (InvalidOperationException) { }
             return id;
         }
         catch
         {
             try { process?.Kill(); } catch { }
-            if (process is not null) { _children.TryRemove(process.Id, out _); process.Dispose(); }
+            if (process is not null) { _children.TryRemove(pid, out _); process.Dispose(); }
             return null;
         }
     }
